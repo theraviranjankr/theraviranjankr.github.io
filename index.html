@@ -42,13 +42,15 @@ button,input,textarea{min-height:44px}
 nav{flex-wrap:wrap;gap:0 16px;justify-content:center}h2{text-align:center}
 summary{cursor:pointer;font-weight:600;min-height:32px}
 article p{white-space:pre-wrap}
+.me{width:min(100%,300px);height:auto;border-radius:16px;margin-bottom:12px}
 </style>
 </head>
 <body>
 <nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#skillsH">Skills</a><a href="#education">Education</a><a href="#blog">Blog</a><a href="#contactH">Contact</a></nav>
 <main>
 <div id="home">
-<header class="hero"><p class="hi">Hi, I'm</p>
+<header class="hero"><img class="me" src="photo.jpg" alt="Photo of Raviranjan Kumar" width="700" height="1106">
+<p class="hi">Hi, I'm</p>
 <h1>Raviranjan Kumar</h1>
 <p class="mut" id="tag">Bachelor's student in Germany | Math, physics, computer science and cybersecurity</p>
 <p><a class="btn" href="#projects">Projects</a><a class="btn ghost" href="#blog">Blog</a><a class="btn ghost" href="https://github.com/theraviranjankr">GitHub</a></p>
@@ -72,15 +74,15 @@ This is where I write down what I learn.</p>
 </main>
 <script>
 function route(){const h=location.hash.slice(1),blog=h==="blog";
-document.getElementById("home").hidden=blog;document.getElementById("blogView").hidden=!blog;
-if(blog||!h)scrollTo(0,0);else document.getElementById(h)?.scrollIntoView()}
+ document.getElementById("home").hidden=blog;document.getElementById("blogView").hidden=!blog;
+ if(blog||!h)scrollTo(0,0);else document.getElementById(h)?.scrollIntoView()}
 addEventListener("hashchange",route);route();
 fetch("posts.txt",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(text=>{
-const box=document.getElementById("posts");box.textContent="";
-text.replace(/\r/g,"").split(/^===\s*$/m).map(p=>p.trim()).filter(Boolean).forEach((p,i)=>{
-const [title,date,...body]=p.split("\n"),a=document.createElement("article"),d=document.createElement("details"),sum=document.createElement("summary"),t=document.createElement("p");
-a.className="card";d.open=i===0;sum.textContent=title+" · "+(date||"");t.textContent=body.join("\n").trim();
-d.append(sum,t);a.append(d);box.append(a)});
+ const box=document.getElementById("posts");box.textContent="";
+ text.replace(/\r/g,"").split(/^===\s*$/m).map(p=>p.trim()).filter(Boolean).forEach((p,i)=>{
+  const [title,date,...body]=p.split("\n"),a=document.createElement("article"),d=document.createElement("details"),sum=document.createElement("summary"),t=document.createElement("p");
+  a.className="card";d.open=i===0;sum.textContent=title+" · "+(date||"");t.textContent=body.join("\n").trim();
+  d.append(sum,t);a.append(d);box.append(a)});
 }).catch(()=>document.getElementById("posts").textContent="The posts could not load.");
 </script>
 </body>
