@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raviranjan Kumar – Portfolio</title>
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--fg:#17201c;--mut:#5d6a63;--line:#dfe3dc;--acc:#0f6b4f;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#111513;--card:#1a201d;--fg:#e8ede9;--mut:#9aa8a0;--line:#2c3531;--acc:#5fd0a8;--on:#08130e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+main,nav{max-width:720px;margin:auto;padding:0 20px}
+nav{display:flex;gap:18px;padding-top:16px}a{color:var(--acc)}
+h1{text-transform:uppercase;font-size:2rem;overflow-wrap:anywhere;line-height:1.15;margin:40px 0 8px}h2{margin:44px 0 12px}h3{margin:0 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+.mut{color:var(--mut)}.pre{white-space:pre-wrap}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin:0 6px 8px 0}
+input,textarea{width:100%;font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:4px 0 12px}
+button{font:inherit;background:var(--acc);color:var(--on);border:0;border-radius:8px;padding:9px 16px;margin:0 8px 8px 0;cursor:pointer}
+button.alt{background:none;color:var(--acc);border:1px solid var(--line)}
+[hidden]{display:none!important}
+nav{position:sticky;top:0;z-index:1;background:var(--bg);padding-bottom:8px;border-bottom:1px solid var(--line)}
+nav a{padding:8px 0;text-decoration:none;font-weight:600}
+h1{font-size:clamp(1.7rem,7vw,3rem)}h2{scroll-margin-top:64px}
+button,input,textarea{min-height:44px}
+#projList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+#projList .card{margin:0}
+@media(min-width:900px){body{font-size:17px}main,nav{max-width:920px;padding-left:32px;padding-right:32px}h1{margin-top:64px}.card{padding:22px}#aboutText{max-width:68ch}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero,#about,#aboutText,#skills{animation:up .6s ease both}
+#tag{animation-delay:.1s}#about{animation-delay:.2s}#aboutText{animation-delay:.3s}#skills{animation-delay:.4s}
+.card{animation:up .5s ease both;transition:translate .2s,box-shadow .2s}
+.chip{transition:translate .2s,border-color .2s}button{transition:scale .15s}
+.card:hover{translate:0 -3px;box-shadow:0 8px 24px #0002}.chip:hover{translate:0 -2px;border-color:var(--acc)}button:active{scale:.96}
+@supports(animation-timeline:view()){main>h2:not(#about),#projList,#contact{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}
+}
+.hero{text-align:center;padding:48px 0 16px;border-bottom:1px solid var(--line)}.hero h1{margin:0 0 8px}
+.hi{margin:0;color:var(--acc);font-size:1.3rem;font-weight:600}
+.btn{display:inline-block;background:var(--acc);color:var(--on);border:1px solid var(--acc);border-radius:8px;padding:9px 18px;margin:4px;text-decoration:none}
+.btn.ghost{background:none;color:var(--acc)}
+nav{flex-wrap:wrap;gap:0 16px;justify-content:center}h2{text-align:center}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+article p{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#skillsH">Skills</a><a href="#education">Education</a><a href="#blog">Blog</a><a href="#contactH">Contact</a></nav>
+<main>
+<div id="home">
+<header class="hero"><p class="hi">Hi, I'm</p>
+<h1>Raviranjan Kumar</h1>
+<p class="mut" id="tag">Bachelor's student in Germany | Math, physics, computer science and cybersecurity</p>
+<p><a class="btn" href="#projects">Projects</a><a class="btn ghost" href="#blog">Blog</a><a class="btn ghost" href="https://github.com/theraviranjankr">GitHub</a></p>
+</header>
+<h2 id="about">About me</h2><p class="pre" id="aboutText">Hi, I'm Raviranjan, from India, now doing my Bachelor's in Germany.
+
+I love math, physics and computers. Cybersecurity is what I'm most curious about right now. I like taking a hard problem and staying with it until it makes sense.
+
+This is where I write down what I learn.</p>
+<h2 id="projects">Projects</h2>
+<div id="projList">
+<!-- To add a project, copy one whole "card" block and change the text -->
+<div class="card"><h3>Telegram Assistant Bot</h3><div>Sends one German or English welcome message when someone new writes to me on Telegram, then leaves the rest of the chat to me. It doesn't store message text.</div><small class="mut">Made with: Python (standard library only), Telegram Bot API</small><br><a href="https://github.com/theraviranjankr/telegram-assistant-bot">Code</a></div>
+</div>
+<h2 id="skillsH">Skills</h2><div id="skills"><span class="chip">Mathematics</span><span class="chip">Physics</span><span class="chip">Computer Science</span><span class="chip">Cybersecurity</span><span class="chip">Problem solving</span><span class="chip">Curiosity</span></div>
+<h2 id="education">Education</h2><p class="card">Bachelor's studies, Germany</p>
+<h2 id="contactH">Contact</h2>
+<p id="contact"><a href="mailto:theraviranjankr1@gmail.com">theraviranjankr1@gmail.com</a><br><a href="https://github.com/theraviranjankr">github.com/theraviranjankr</a></p>
+</div>
+<div id="blogView" hidden><h2>Blog</h2><div id="posts">Loading…</div></div>
+</main>
+<script>
+function route(){const h=location.hash.slice(1),blog=h==="blog";
+document.getElementById("home").hidden=blog;document.getElementById("blogView").hidden=!blog;
+if(blog||!h)scrollTo(0,0);else document.getElementById(h)?.scrollIntoView()}
+addEventListener("hashchange",route);route();
+fetch("posts.txt",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(text=>{
+const box=document.getElementById("posts");box.textContent="";
+text.replace(/\r/g,"").split(/^===\s*$/m).map(p=>p.trim()).filter(Boolean).forEach((p,i)=>{
+const [title,date,...body]=p.split("\n"),a=document.createElement("article"),d=document.createElement("details"),sum=document.createElement("summary"),t=document.createElement("p");
+a.className="card";d.open=i===0;sum.textContent=title+" · "+(date||"");t.textContent=body.join("\n").trim();
+d.append(sum,t);a.append(d);box.append(a)});
+}).catch(()=>document.getElementById("posts").textContent="The posts could not load.");
+</script>
+</body>
+</html>
