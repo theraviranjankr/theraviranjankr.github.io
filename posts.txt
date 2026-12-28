@@ -1,0 +1,10 @@
+A small bot that says hello
+28 December 2026
+
+When someone new messages me on Telegram, I don't always see it right away. So this project has a simple job: send them one short welcome, in German or English, and then stay quiet.
+
+The part I like is what it doesn't do. It doesn't keep chatting for me, and it doesn't save what people write. It only remembers enough to avoid greeting the same person again and again.
+
+It's written in plain Python, without extra libraries. One thing worth remembering with any bot: keep the token out of your code. Whoever has it controls your bot.
+
+Small project, but a good one to start this blog with.
