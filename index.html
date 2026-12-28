@@ -44,6 +44,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 article p{white-space:pre-wrap}
 .badge{background:var(--acc);color:var(--on);border-radius:99px;font-size:.75rem;padding:2px 10px;margin-right:8px}
 .card.new{border:2px solid var(--acc)}
+nav a .badge{font-size:.65rem;padding:1px 6px}
 </style>
 </head>
 <body>
@@ -62,8 +63,8 @@ I love math, physics and computers. Cybersecurity is what I'm most curious about
 This is where I write down what I learn.</p>
 <h2 id="projects">Projects</h2>
 <div id="projList">
-<!-- To add a project, copy one whole "card" block and change the text -->
-<div class="card"><h3>Telegram Assistant Bot</h3><div>Sends one German or English welcome message when someone new writes to me on Telegram, then leaves the rest of the chat to me. It doesn't store message text.</div><small class="mut">Made with: Python (standard library only), Telegram Bot API</small><br><a href="https://github.com/theraviranjankr/telegram-assistant-bot">Code</a></div>
+<!-- To add a project, copy one whole "card" block, change the text and set data-date to the day you add it -->
+<div class="card" data-date="28 December 2026"><h3>Telegram Assistant Bot</h3><div>Sends one German or English welcome message when someone new writes to me on Telegram, then leaves the rest of the chat to me. It doesn't store message text.</div><small class="mut">Made with: Python (standard library only), Telegram Bot API</small><br><a href="https://github.com/theraviranjankr/telegram-assistant-bot">Code</a></div>
 </div>
 <h2 id="skillsH">Skills</h2><div id="skills"><span class="chip">Mathematics</span><span class="chip">Physics</span><span class="chip">Computer Science</span><span class="chip">Cybersecurity</span><span class="chip">Problem solving</span><span class="chip">Curiosity</span></div>
 <h2 id="learning">Currently learning</h2><p class="card">Linux, networking and web security. I practise on <a href="https://tryhackme.com/p/theraviranjankr">TryHackMe</a>, and I'm interested in ethical hacking and defending systems.</p>
@@ -74,18 +75,25 @@ This is where I write down what I learn.</p>
 <div id="blogView" hidden><h2>Blog</h2><div id="posts">Loading…</div></div>
 </main>
 <script>
+const isNew=d=>Date.now()-new Date(d).getTime()<14*864e5;
+function mark(sel,on){document.querySelectorAll(sel).forEach(a=>{a.querySelector(".badge")?.remove();
+ if(on){const n=document.createElement("span");n.className="badge";n.textContent="NEW";n.style.margin="0 0 0 6px";a.append(n)}})}
+let newProject=false;
+document.querySelectorAll("#projList .card[data-date]").forEach(c=>{if(isNew(c.dataset.date)){newProject=true;c.classList.add("new");const n=document.createElement("span");n.className="badge";n.textContent="NEW";c.querySelector("h3").prepend(n)}});
+mark('nav a[href="#projects"]',newProject);
 function route(){const h=location.hash.slice(1),blog=h==="blog";
  document.getElementById("home").hidden=blog;document.getElementById("blogView").hidden=!blog;
  if(blog||!h)scrollTo(0,0);else document.getElementById(h)?.scrollIntoView()}
 addEventListener("hashchange",route);route();
 fetch("posts.txt",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(text=>{
- const box=document.getElementById("posts");box.textContent="";
+ const box=document.getElementById("posts");box.textContent="";let newPost=false;
  text.replace(/\r/g,"").split(/^===\s*$/m).map(p=>p.trim()).filter(Boolean).forEach((p,i)=>{
   const [title,date,...body]=p.split("\n"),a=document.createElement("article"),d=document.createElement("details"),sum=document.createElement("summary"),t=document.createElement("p");
   a.className="card";d.open=i===0;sum.textContent=title+" · "+(date||"");t.textContent=body.join("\n").trim();
   const age=Date.now()-new Date(date).getTime();
- if(age<14*864e5){a.classList.add("new");const n=document.createElement("span");n.className="badge";n.textContent="NEW";sum.prepend(n)}
+ if(age<14*864e5){newPost=true;a.classList.add("new");const n=document.createElement("span");n.className="badge";n.textContent="NEW";sum.prepend(n)}
  d.append(sum,t);a.append(d);box.append(a)});
+ mark('nav a[href="#blog"]',newPost);
 }).catch(()=>document.getElementById("posts").textContent="The posts could not load.");
 </script>
 </body>
