@@ -42,10 +42,12 @@ button,input,textarea{min-height:44px}
 nav{flex-wrap:wrap;gap:0 16px;justify-content:center}h2{text-align:center}
 summary{cursor:pointer;font-weight:600;min-height:32px}
 article p{white-space:pre-wrap}
+.badge{background:var(--acc);color:var(--on);border-radius:99px;font-size:.75rem;padding:2px 10px;margin-right:8px}
+.card.new{border:2px solid var(--acc)}
 </style>
 </head>
 <body>
-<nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#skillsH">Skills</a><a href="#education">Education</a><a href="#blog">Blog</a><a href="#contactH">Contact</a></nav>
+<nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#skillsH">Skills</a><a href="#learning">Learning</a><a href="#education">Education</a><a href="#blog">Blog</a><a href="#contactH">Contact</a></nav>
 <main>
 <div id="home">
 <header class="hero"><p class="hi">Hi, I'm</p>
@@ -64,9 +66,10 @@ This is where I write down what I learn.</p>
 <div class="card"><h3>Telegram Assistant Bot</h3><div>Sends one German or English welcome message when someone new writes to me on Telegram, then leaves the rest of the chat to me. It doesn't store message text.</div><small class="mut">Made with: Python (standard library only), Telegram Bot API</small><br><a href="https://github.com/theraviranjankr/telegram-assistant-bot">Code</a></div>
 </div>
 <h2 id="skillsH">Skills</h2><div id="skills"><span class="chip">Mathematics</span><span class="chip">Physics</span><span class="chip">Computer Science</span><span class="chip">Cybersecurity</span><span class="chip">Problem solving</span><span class="chip">Curiosity</span></div>
+<h2 id="learning">Currently learning</h2><p class="card">Linux, networking and web security. I practise on <a href="https://tryhackme.com/p/theraviranjankr">TryHackMe</a>, and I'm interested in ethical hacking and defending systems.</p>
 <h2 id="education">Education</h2><p class="card">Bachelor's studies, Germany</p>
 <h2 id="contactH">Contact</h2>
-<p id="contact"><a href="mailto:theraviranjankr1@gmail.com">theraviranjankr1@gmail.com</a><br><a href="https://github.com/theraviranjankr">github.com/theraviranjankr</a></p>
+<p id="contact"><a href="mailto:theraviranjankr1@gmail.com">theraviranjankr1@gmail.com</a><br><a href="https://github.com/theraviranjankr">github.com/theraviranjankr</a><br><a href="https://tryhackme.com/p/theraviranjankr">tryhackme.com/p/theraviranjankr</a></p>
 </div>
 <div id="blogView" hidden><h2>Blog</h2><div id="posts">Loading…</div></div>
 </main>
@@ -80,7 +83,9 @@ fetch("posts.txt",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()}
  text.replace(/\r/g,"").split(/^===\s*$/m).map(p=>p.trim()).filter(Boolean).forEach((p,i)=>{
   const [title,date,...body]=p.split("\n"),a=document.createElement("article"),d=document.createElement("details"),sum=document.createElement("summary"),t=document.createElement("p");
   a.className="card";d.open=i===0;sum.textContent=title+" · "+(date||"");t.textContent=body.join("\n").trim();
-  d.append(sum,t);a.append(d);box.append(a)});
+  const age=Date.now()-new Date(date).getTime();
+ if(age<14*864e5){a.classList.add("new");const n=document.createElement("span");n.className="badge";n.textContent="NEW";sum.prepend(n)}
+ d.append(sum,t);a.append(d);box.append(a)});
 }).catch(()=>document.getElementById("posts").textContent="The posts could not load.");
 </script>
 </body>

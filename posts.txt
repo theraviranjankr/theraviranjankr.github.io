@@ -1,3 +1,15 @@
+Starting with TryHackMe: attack and defence
+28 December 2026
+
+I've started on TryHackMe with the two sides of security: offensive and defensive.
+
+Offensive security means thinking like an attacker and looking for weak spots, but only where you have permission. Defensive security is the other side: watching, noticing when something is wrong and fixing it.
+
+I want to understand both. It's hard to protect a system if you don't know how someone might try to break it.
+
+Next on my list: Linux and networking basics.
+===
+
 A small bot that says hello
 28 December 2026
 
