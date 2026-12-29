@@ -465,3 +465,25 @@ setTimeout(teaser,700);setTimeout(teaser,2000);
 <style>@media(min-width:900px){#home>.t-contact{grid-column:span 12}.t-contact .icon-row{justify-content:flex-start;gap:18px}.foot-grid{grid-template-columns:1.2fr 1fr;align-items:start}.foot-links{display:flex;flex-wrap:wrap;gap:8px 22px}}</style>
 </style>
 <script src="cyber-bg.js" defer></script>
+<style>
+/* Balanced desktop tile grid: every row fills all 12 columns, paired
+   tiles stretch to equal height, so there are no empty blocks or
+   left/right holes. Mobile layout (below 900px) is untouched. */
+@media (min-width:900px){
+  #home{align-items:stretch}
+  #home>.tile{height:100%}
+  #home>.t-about{grid-column:1/8}
+  #home>.t-projects{grid-column:8/13}
+  #home>.t-popularx{grid-column:1/-1}
+  #home>.t-skills{grid-column:1/7}
+  #home>.t-languages{grid-column:7/13}
+  #home>.t-experience{grid-column:1/8}
+  #home>.t-achievements{grid-column:8/13}
+  #home>.t-learning{grid-column:1/6}
+  #home>.t-education{grid-column:6/13}
+  #home>.t-blog{grid-column:1/-1}
+  #home>.t-contact{grid-column:1/-1}
+  .t-popularx .xgrid article{display:flex;flex-direction:column}
+  .t-popularx .xgrid article a{margin-top:auto;padding-top:12px}
+}
+</style>
