@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://theraviranjankr.github.io/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://theraviranjankr.github.io/blog.html">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="blog-media.css">
 <script>if(location.hash.indexOf('#post-')===0){location.replace('post.html?post='+encodeURIComponent(location.hash.slice(6)))}</script>
 <style>
 :root{--bg:#f2efe6;--card:#fffdf8;--fg:#16211b;--mut:#3d4f45;--line:#b3c2b5;--acc:#0a5a40;--on:#fff}
@@ -66,7 +66,7 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 <div id="posts"><p class="sub">Loading posts...</p></div>
 </main>
 <footer>&copy; <span id="yr"></span> Raviranjan Kumar</footer>
-<script src="cyber-bg.js" defer></script>
+<script src="cyber-bg.js" defer></script><script src="blog-media.js"></script>
 <script>
 var lang=localStorage.getItem('lang')||'en';
 var theme=localStorage.getItem('theme')||'dark';
@@ -79,8 +79,8 @@ function postUrl(p){return 'post.html?post='+encodeURIComponent(p.slug)}
 function applyTheme(){document.documentElement.setAttribute('data-theme',theme);document.body.classList.toggle('light',theme==='light');document.getElementById('themeBtn').textContent=theme==='dark'?'Light':'Dark';localStorage.setItem('theme',theme)}
 function applyLang(){document.documentElement.lang=lang;document.getElementById('langBtn').textContent=lang==='en'?'DE':'EN';localStorage.setItem('lang',lang);document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)});document.getElementById('intro').textContent=T[lang].intro;if(posts.length)render()}
 function render(){var t=T[lang];var box=document.getElementById('posts');if(!posts.length){box.innerHTML='<p class="sub">'+t.none+'</p>';return}
-var p=posts[0];var url=location.origin+location.pathname.replace(/blog\.html$/,'')+postUrl(p);var enc=encodeURIComponent(url);var et=encodeURIComponent(p.title);var ex=(p.paras[0]||'');if(ex.length>300)ex=ex.slice(0,300).trim()+'...';
-var html='<article class="post reveal"><span class="badge">'+t.newest+'</span><span class="date">'+esc(p.date)+'</span><h2><a href="'+postUrl(p)+'">'+esc(p.title)+'</a></h2><p class="excerpt">'+esc(ex)+'</p><a class="btn" href="'+postUrl(p)+'">'+t.read+'</a><div class="share"><span>'+t.share+':</span><button type="button" id="copyBtn">'+t.copy+'</button><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+et+'&url='+enc+'">X</a><a target="_blank" rel="noopener" href="https://wa.me/?text='+et+'%20'+enc+'">WhatsApp</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url='+enc+'&text='+et+'">Telegram</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url='+enc+'">LinkedIn</a></div></article>';
+var p=posts[0];var url=location.origin+location.pathname.replace(/blog\.html$/,'')+postUrl(p);var enc=encodeURIComponent(url);var et=encodeURIComponent(p.title);var ex=window.BlogMedia?BlogMedia.strip(p.paras.join(' ')):(p.paras[0]||'');var fi=window.BlogMedia?BlogMedia.firstImage(p.paras.join(' ')):null;var thumb=fi?'<a href="'+postUrl(p)+'"><img class="post-thumb" src="'+BlogMedia.esc(fi.src)+'" alt="'+BlogMedia.esc(fi.alt)+'" loading="lazy"></a>':'';if(ex.length>300)ex=ex.slice(0,300).trim()+'...';
+var html='<article class="post reveal"><span class="badge">'+t.newest+'</span><span class="date">'+esc(p.date)+'</span><h2><a href="'+postUrl(p)+'">'+esc(p.title)+'</a></h2>'+thumb+'<p class="excerpt">'+esc(ex)+'</p><a class="btn" href="'+postUrl(p)+'">'+t.read+'</a><div class="share"><span>'+t.share+':</span><button type="button" id="copyBtn">'+t.copy+'</button><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+et+'&url='+enc+'">X</a><a target="_blank" rel="noopener" href="https://wa.me/?text='+et+'%20'+enc+'">WhatsApp</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url='+enc+'&text='+et+'">Telegram</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url='+enc+'">LinkedIn</a></div></article>';
 if(posts.length>1){html+='<h2 class="older">'+t.older+'</h2>';posts.slice(1).forEach(function(o){html+='<div class="old reveal"><a class="title" href="'+postUrl(o)+'">'+esc(o.title)+'</a><span class="meta"><span class="date">'+esc(o.date)+'</span><a class="read" href="'+postUrl(o)+'">'+t.readMore+' \u2192</a></span></div>'})}
 box.innerHTML=html;
 document.getElementById('copyBtn').onclick=function(){var b=this;navigator.clipboard.writeText(url).then(function(){b.textContent=t.copied;setTimeout(function(){b.textContent=t.copy},2000)})};
