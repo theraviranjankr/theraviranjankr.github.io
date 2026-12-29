@@ -1,22 +1,8 @@
-Starting with TryHackMe: attack and defence
-28 December 2026
+From physics problems to security
+29 December 2026
 
-I've started on TryHackMe with the two sides of security: offensive and defensive.
+From October 2021 to October 2025, I solved students' advanced physics problems as a Subject Matter Expert at Chegg India.
 
-Offensive security means thinking like an attacker and looking for weak spots, but only where you have permission. Defensive security is the other side: watching, noticing when something is wrong and fixing it.
+Now I'm curious about cybersecurity. I'm learning Linux, networking and web security, and practising on TryHackMe.
 
-I want to understand both. It's hard to protect a system if you don't know how someone might try to break it.
-
-Next on my list: Linux and networking basics.
-===
-
-A small bot that says hello
-28 December 2026
-
-When someone new messages me on Telegram, I don't always see it right away. So this project has a simple job: send them one short welcome, in German or English, and then stay quiet.
-
-The part I like is what it doesn't do. It doesn't keep chatting for me, and it doesn't save what people write. It only remembers enough to avoid greeting the same person again and again.
-
-It's written in plain Python, without extra libraries. One thing worth remembering with any bot: keep the token out of your code. Whoever has it controls your bot.
-
-Small project, but a good one to start this blog with.
+I'll write here about what I learn.
