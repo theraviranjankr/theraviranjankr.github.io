@@ -1,0 +1,13 @@
+/* Shared site footer - master design from projects.html, used on every page */
+footer{border-top:1px solid var(--line);padding:34px 20px 26px;text-align:center;color:var(--mut);position:relative;z-index:1}
+footer a{text-decoration:none}
+footer .fname{font-weight:800;color:var(--tx,var(--fg));font-size:17px}
+footer .icons{display:flex;justify-content:center;gap:12px;margin:18px 0 14px;flex-wrap:wrap}
+footer .icon-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--card);color:var(--tx,var(--fg));transition:border-color .2s,transform .2s}
+footer .icon-btn:hover{border-color:var(--acc);transform:translateY(-2px)}
+footer .icon-btn svg{width:20px;height:20px;fill:currentColor}
+footer .qlinks{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0 16px}
+footer .qlinks a{padding:6px 12px;border-radius:999px;font-size:14px;color:var(--mut)}
+footer .qlinks a:hover{color:var(--tx,var(--fg));background:var(--card)}
+@media(max-width:640px){footer{padding:28px 14px 22px}footer .icons{gap:8px}footer .icon-btn{width:40px;height:40px}footer .qlinks{gap:2px}footer .qlinks a{padding:5px 9px}}
+@media (prefers-reduced-motion:reduce){footer .icon-btn{transition:none}footer .icon-btn:hover{transform:none}}
