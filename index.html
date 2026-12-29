@@ -487,3 +487,13 @@ setTimeout(teaser,700);setTimeout(teaser,2000);
   .t-popularx .xgrid article a{margin-top:auto;padding-top:12px}
 }
 </style>
+<style>
+/* Fill the taller paired tiles: inner cards spread over the full
+   tile height instead of leaving an empty block at the bottom. */
+@media (min-width:900px){
+  .t-projects,.t-achievements{display:flex;flex-direction:column}
+  .t-projects .grid{flex:1;grid-template-columns:1fr;align-content:space-between}
+  .t-achievements .grid{flex:1;align-content:space-between}
+  .t-projects>a{margin-top:18px}
+}
+</style>
