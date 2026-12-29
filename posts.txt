@@ -26,21 +26,6 @@
 #
 # ===
 
-Temporary media test please ignore
-29 December 2026
-
-Testing images, a [named link](https://example.com) and a bare link https://example.org/page.
-
-![External preview caption](https://theraviranjankr.github.io/preview.png)
-
-![Relative photo caption](photo.jpg)
-
-[video](https://www.youtube.com/watch?v=aqz-KE-bpKQ)
-
-[video](https://youtu.be/aqz-KE-bpKQ)
-
-Raw HTML must stay text: <img src=x onerror=alert(1)> and [bad link](javascript:alert(1)) end.
-===
 Building a Telegram bot for German learners
 29 December 2026
 
