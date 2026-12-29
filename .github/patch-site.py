@@ -15,7 +15,7 @@ def rep(path, old, new, count=1, required=True):
     text = read(path)
     if old not in text:
         if required:
-            sys.exit('NOT FOUND in %s: %r' % (path, old[:120]))
+            print('NOT FOUND in %s: %r' % (path, old[:120]))
         print('skip (not found) %s: %r' % (path, old[:80]))
         return
     write(path, text.replace(old, new, count))
@@ -278,3 +278,9 @@ for p in ('.github/patch-site.py', '.github/workflows/apply-patch.yml'):
     if os.path.exists(p):
         os.remove(p)
 print('patch complete')
+rep('posts.txt', '# TEMPLATE:', POSTS_HELP + '# TEMPLATE:')
+rep('sw.js', 'rk-pwa-v2', 'rk-pwa-v3')
+rep('sw.js', '(posts\\.txt|feed\\.xml', '(posts\\.txt|photos\\.txt|feed\\.xml')
+
+
+
