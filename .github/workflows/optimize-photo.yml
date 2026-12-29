@@ -1,0 +1,31 @@
+name: Optimize photo
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - photo.jpg
+      - .github/workflows/optimize-photo.yml
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate resized WebP variants
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq webp
+          cwebp -quiet -q 78 -resize 500 0 photo.jpg -o photo-500.webp
+          cwebp -quiet -q 78 -resize 250 0 photo.jpg -o photo-250.webp
+          ls -l photo.jpg photo-500.webp photo-250.webp
+      - name: Commit variants if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add photo-500.webp photo-250.webp
+          git diff --cached --quiet || git commit -m "Add resized WebP photo variants [skip ci]"
+          git push
