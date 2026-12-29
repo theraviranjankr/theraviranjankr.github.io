@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Pillow
-        run: pip install --quiet pillow
+        run: pip install --quiet pillo
       - name: Apply improvements
         run: |
           python3 <<'PY'
@@ -91,7 +91,7 @@ jobs:
               s = rep(s, '</head>', rss_link + '\n</head>', 'blog rss')
           if 'function readingMinutes' not in s:
               s = rep(s, 'function render(){', "function readingMinutes(p){var w=(p.paras||[]).join(' ').trim().split(/\\s+/).filter(Boolean).length;return Math.max(1,Math.round(w/200));}\nfunction render(){", 'blog helper')
-              s = rep(s, "function postUrl(p){return 'post.html?post='+encodeURIComponent(p.slug);}", "function postUrl(p){return 'posts/'+p.slug+'.html';}", 'blog postUrl')
+              s = rep(s, "function postUrl(p){return 'post.html?post='+encodeURIComponent(p.slug)}", "function postUrl(p){return 'posts/'+p.slug+'.html';}", 'blog postUrl')
               s = rep(s, "'<span class=\"date\">'+esc(p.date)+'</span>'", "'<span class=\"date\">'+esc(p.date)+' &middot; '+readingMinutes(p)+' '+(lang==='de'?'Min. Lesezeit':'min read')+'</span>'", 'blog newest reading time')
               s = rep(s, "'<span class=\"date\">'+esc(o.date)+'</span>'", "'<span class=\"date\">'+esc(o.date)+' &middot; '+readingMinutes(o)+' '+(lang==='de'?'Min. Lesezeit':'min read')+'</span>'", 'blog older reading time')
           if 'feed.xml" data-en' not in s:
