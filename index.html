@@ -56,15 +56,31 @@ h2 .badge{font-size:.65rem;vertical-align:middle;margin:0 0 0 8px;padding:1px 8p
 #contact strong{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 #contact a{display:block;text-decoration:none;font-weight:600}
 footer{max-width:720px;margin:48px auto 0;padding:16px 20px 32px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:.9rem}footer p{margin:4px 0}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.shield{width:96px;height:96px;fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.term{font:600 .95rem/1.6 ui-monospace,monospace;color:var(--acc);min-height:3.2em;margin:8px 0}
+.term::after{content:"_"}
+nav{backdrop-filter:blur(8px)}
+@media(prefers-reduced-motion:no-preference){
+.shield path,.shield rect{stroke-dasharray:300;animation:draw 2s ease both}
+.shield{animation:glow 3s ease-in-out 2s infinite}
+.term::after{animation:blink 1s steps(1) infinite}
+@keyframes draw{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px var(--acc))}}
+@keyframes blink{50%{opacity:0}}
+}
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
 <nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#skillsH">Skills</a><a href="#learning">Learning</a><a href="#education">Education</a><a href="#blog">Blog</a><a href="#contactH">Contact</a></nav>
 <main>
 <div id="home">
-<header class="hero"><p class="hi">Hi, I'm</p>
+<header class="hero"><svg class="shield" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 86 20v26c0 24-16 40-36 48C30 86 14 70 14 46V20Z"/><rect x="34" y="46" width="32" height="24" rx="4"/><path d="M40 46v-8a10 10 0 0 1 20 0v8M50 55v7"/></svg>
+<p class="hi">Hi, I'm</p>
 <h1>Raviranjan Kumar</h1>
 <p class="mut" id="tag">Bachelor's student in Germany | Math, physics, computer science and cybersecurity</p>
+<p class="term" id="term" aria-label="Learning Linux, networking and web security"></p>
 <p><a class="btn" href="#projects">Projects</a><a class="btn ghost" href="#blog">Blog</a><a class="btn ghost" href="https://github.com/theraviranjankr">GitHub</a></p>
 </header>
 <h2 id="about">About me</h2><p class="pre" id="aboutText">Hi, I'm Raviranjan, from India, now doing my Bachelor's in Germany.
@@ -112,6 +128,26 @@ fetch("posts.txt",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()}
  d.append(sum,t);a.append(d);box.append(a)});
  mark('.hero a[href="#blog"]',newPost);
 }).catch(()=>document.getElementById("posts").textContent="The posts could not load.");
+</script>
+<script>
+(()=>{const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const term=document.getElementById("term"),words=["learning Linux","studying networking","exploring web security","practising ethical hacking"];
+if(calm)term.textContent="> learning Linux, networking and web security";
+else{let w=0,n=0,dir=1;(function type(){term.textContent="> "+words[w].slice(0,n);let wait=dir>0?80:35;
+ if(dir>0&&n===words[w].length){dir=-1;wait=1400}else if(dir<0&&n===0){dir=1;w=(w+1)%words.length;wait=300}else n+=dir;setTimeout(type,wait)})()}
+const c=document.getElementById("fx"),x=c.getContext("2d");let W,H,dots=[],bits=[],last=0;
+function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+ dots=Array.from({length:Math.min(70,W*H/14000|0)},()=>({x:Math.random()*W,y:Math.random()*H,a:(Math.random()-.5)*.6,b:(Math.random()-.5)*.6}));
+ bits=Array.from({length:W/48|0},(_,i)=>({x:i*48+20,y:Math.random()*H,v:.6+Math.random()}))}
+function draw(t){if(!calm)requestAnimationFrame(draw);if(t-last<33&&!calm)return;last=t;
+ x.clearRect(0,0,W,H);x.fillStyle=x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--acc").trim();
+ x.font="13px monospace";
+ for(const b of bits){if(!calm)b.y=(b.y+b.v)%(H+120);for(let k=0;k<6;k++){x.globalAlpha=.14-k*.02;x.fillText((b.x+k+(b.y/16|0))%2,b.x,b.y-k*16)}}
+ dots.forEach((p,i)=>{if(!calm){p.x=(p.x+p.a+W)%W;p.y=(p.y+p.b+H)%H}
+  x.globalAlpha=.4;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill();
+  for(const q of dots.slice(i+1)){const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.globalAlpha=.22*(1-d/120);x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
+ x.globalAlpha=1}
+addEventListener("resize",()=>{size();if(calm)draw(0)});size();draw(100)})();
 </script>
 </body>
 </html>
