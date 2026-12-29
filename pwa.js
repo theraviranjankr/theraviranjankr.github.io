@@ -8,7 +8,7 @@
       window.location.protocol === 'https:' &&
       window.location.hostname === 'theraviranjankr.github.io') {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {
+      navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(function () {
         /* Offline support is optional; the site works without it. */
       });
     });
