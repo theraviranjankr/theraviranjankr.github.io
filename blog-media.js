@@ -357,3 +357,6 @@ new MutationObserver(function(){updateLabels();})
 .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.BlogMedia={esc:esc,safeUrl:safeUrl,youtubeId:youtubeId,renderBody:renderBody,strip:strip,plainText:strip,firstImage:firstImage};
 })();
+
+/* Static posts use <base href=../>, so hash links must be handled here. */
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('.post-toc a[href^="#"],a.skip-link[href^="#"]'):null;if(!a)return;var id=a.getAttribute('href').slice(1);var el=document.getElementById(id);if(!el)return;e.preventDefault();var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(el.id==='main'&&el.focus)el.focus({preventScroll:true});try{history.replaceState(null,'','#'+id);}catch(_){}});
