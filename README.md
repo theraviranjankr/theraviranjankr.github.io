@@ -39,3 +39,5 @@ Write here...
 
 ===
 ```
+- `post.html` - single article page, auto-generated from `posts.txt` (example: `post.html?post=my-post-title`); clicking a post opens it alone, with share buttons and giscus comments/reactions
+- `light-mode.css` - shared light-mode contrast fixes for all pages (dark mode unchanged)
