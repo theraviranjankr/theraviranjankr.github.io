@@ -382,3 +382,20 @@ function labels(){const de=document.documentElement.lang==="de";sec.querySelecto
 addEventListener("langchange",labels);labels();
 })();
 </script>
+<script>
+(function(){
+document.querySelectorAll('a[href="#blog"]').forEach(a=>a.href="blog.html");
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc=s=>s.replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function labels(){const de=document.documentElement.lang==="de";document.querySelectorAll(".t-blog [data-en]").forEach(el=>{el.textContent=de?el.dataset.de:el.dataset.en})}
+addEventListener("langchange",labels);
+fetch("posts.txt").then(r=>r.text()).then(t=>{
+ const posts=t.split(/^===$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const[title,date,...body]=s.split("\n");return{title,date,body:body.join("\n").trim()}}).slice(0,2);
+ const tile=document.querySelector("#home>.t-blog");if(!tile)return;
+ tile.innerHTML='<h2 id="blog"><span data-en="Latest from the blog" data-de="Neuestes aus dem Blog">Latest from the blog</span></h2>'
+ +posts.map(p=>'<article class="card"><h3><a href="blog.html#post-'+slug(p.title)+'">'+esc(p.title)+'</a></h3><div class="mut">'+esc(p.date)+'</div><p>'+esc(p.body.split(/\n\s*\n/)[0].slice(0,220))+'…</p><a href="blog.html#post-'+slug(p.title)+'"><span data-en="Read post" data-de="Beitrag lesen">Read post</span></a></article>').join("")
+ +'<p><a class="btn primary" href="blog.html"><span data-en="All blog posts" data-de="Alle Blogbeiträge">All blog posts</span></a></p>';
+ labels();
+}).catch(()=>{});
+})();
+</script>
