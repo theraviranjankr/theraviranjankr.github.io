@@ -99,7 +99,7 @@
     document.head.appendChild(style);
   }
 
-  function loadPosts() {
+  function parsePosts(text) { return text.split(/^===$/m).map(function (block) { var lines = block.split('\n'); var i = 0; while (i < lines.length && (lines[i].trim() === '' || lines[i].trim().charAt(0) === '#')) i++; if (i >= lines.length) return null; var title = lines[i].trim(); var date = (lines[i + 1] || '').trim(); var body = lines.slice(i + 2).join('\n').trim(); if (!title || !body) return null; return { title: title, date: date, body: body, slug: slugify(title) }; }).filter(Boolean); } function loadPosts() {
     return fetch('/posts.txt').then(function (r) {
       if (!r.ok) throw new Error('posts.txt ' + r.status);
       return r.text();
@@ -175,8 +175,8 @@
       var q = input.value.trim();
       clear.hidden = !q;
       if (!q) {
-        searching = false;
-        if (snapshot) container.innerHTML = snapshot;
+        var wasSearching = searching; searching = false;
+        if (wasSearching && snapshot) container.innerHTML = snapshot;
         status.textContent = '';
         return;
       }
