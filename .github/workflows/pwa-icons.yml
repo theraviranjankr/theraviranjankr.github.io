@@ -1,0 +1,74 @@
+name: Generate PWA icons
+
+# Draws the RK app icons (512px + maskable) in the favicon style
+# (#0f6b4f rounded square, white RK) and commits them if they change.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pwa-icons.yml'
+      - 'favicon.svg'
+      - 'manifest.webmanifest'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pillow
+        run: pip install --quiet pillow
+      - name: Generate icons
+        run: |
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          import os
+
+          GREEN = (15, 107, 79, 255)   # #0f6b4f, same as favicon.svg
+          WHITE = (255, 255, 255, 255)
+          FONT_PATHS = [
+              '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
+              '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
+          ]
+
+          def font(size):
+              for path in FONT_PATHS:
+                  if os.path.exists(path):
+                      return ImageFont.truetype(path, size)
+              return ImageFont.load_default(size=size)
+
+          def make(size, maskable, out):
+              img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+              draw = ImageDraw.Draw(img)
+              if maskable:
+                  # Full-bleed background; keep RK inside the safe zone.
+                  draw.rectangle([0, 0, size, size], fill=GREEN)
+                  text_size = int(size * 0.34)
+              else:
+                  radius = int(size * 0.22)
+                  draw.rounded_rectangle([0, 0, size - 1, size - 1], radius=radius, fill=GREEN)
+                  text_size = int(size * 0.44)
+              draw.text((size / 2, size / 2), 'RK', font=font(text_size),
+                        fill=WHITE, anchor='mm')
+              img.save(out, 'PNG')
+              print('wrote', out, img.size)
+
+          make(512, False, 'icon-512.png')
+          make(512, True, 'icon-maskable-512.png')
+          make(192, True, 'icon-maskable-192.png')
+          PY
+      - name: Commit icons if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add icon-512.png icon-maskable-512.png icon-maskable-192.png
+          if git diff --cached --quiet; then
+            echo 'Icons unchanged.'
+          else
+            git commit -m 'Generate PWA icons [skip ci]'
+            git push
+          fi
