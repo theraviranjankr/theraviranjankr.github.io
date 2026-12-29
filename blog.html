@@ -149,3 +149,11 @@ if(location.hash==='#'+art.id){if(readBtn&&rest&&rest.hidden)readBtn.click();set
 (function(){function fix(){document.querySelectorAll('a[href="index.html#contactH"]').forEach(function(a){a.setAttribute('href','index.html#contact')});document.querySelectorAll('a[href="index.html#projects"],a[href="#projects"]').forEach(function(a){a.setAttribute('href','projects.html')});document.querySelectorAll('footer a[href^="mailto:"]').forEach(function(a){if(a.textContent.indexOf('@')>-1)a.remove()})}fix();setTimeout(fix,800);addEventListener('langchange',function(){setTimeout(fix,60)})})();
 </script>
 <script src="cyber-bg.js" defer></script>
+<style>
+/* Equal-height post cards with actions pinned to the bottom,
+   so shorter cards do not show an empty block. Desktop only. */
+@media (min-width:900px){
+  main article{display:flex;flex-direction:column;height:100%}
+  main article .post-actions{margin-top:auto;padding-top:14px}
+}
+</style>
