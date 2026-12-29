@@ -48,3 +48,19 @@ body.light .rk-ficons a{background:#ffffff !important;border:1px solid #a3b8a5 !
 body.light .xmeta,body.light .xrank,body.light #term,body.light .small,body.light small{color:#33473c!important;opacity:1!important}
 body.light input::placeholder,body.light textarea::placeholder{color:#44584d!important;opacity:1!important}
 
+/* Dark-mode crisp text (projects/blog/article): no backdrop blur or glow on text containers, solid card surfaces over the cyber canvas, brighter muted text, reveal/entrance animations settle at opacity 1 with no retained transform/filter layer. Scoped to dark; light untouched. Slide/fade and hover lift preserved. */
+html[data-theme="dark"] body:not(.light){--mut:#b8c4bb;-webkit-font-smoothing:subpixel-antialiased;text-rendering:auto}
+html[data-theme="dark"] body:not(.light) .site-header .nav-inner,html[data-theme="dark"] body:not(.light) nav{background:#0d100e!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="dark"] body:not(.light) .card,html[data-theme="dark"] body:not(.light) article.post,html[data-theme="dark"] body:not(.light) .post{background:#171c19!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none;text-shadow:none;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+html[data-theme="dark"] body:not(.light) main:has(article){background:#101511;border:1px solid #2b352c;border-radius:18px;margin-top:1.5rem;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="dark"] body:not(.light) h1,html[data-theme="dark"] body:not(.light) h2,html[data-theme="dark"] body:not(.light) h3{text-shadow:none!important;color:#f2f5f2}
+html[data-theme="dark"] body:not(.light) .card p,html[data-theme="dark"] body:not(.light) .post p,html[data-theme="dark"] body:not(.light) .excerpt,html[data-theme="dark"] body:not(.light) .post-body,html[data-theme="dark"] body:not(.light) article p{color:#c9d4cb;text-shadow:none}
+html[data-theme="dark"] body:not(.light) .sub,html[data-theme="dark"] body:not(.light) .meta,html[data-theme="dark"] body:not(.light) .tech,html[data-theme="dark"] body:not(.light) .note,html[data-theme="dark"] body:not(.light) .byline,html[data-theme="dark"] body:not(.light) .date,html[data-theme="dark"] body:not(.light) .mut,html[data-theme="dark"] body:not(.light) .xmeta{color:#bcc8bf!important;font-weight:500;text-shadow:none;opacity:1}
+html[data-theme="dark"] body:not(.light) .chip,html[data-theme="dark"] body:not(.light) .tag,html[data-theme="dark"] body:not(.light) .tags span{background:#1e2620!important;color:#cfe3d3!important;backdrop-filter:none!important}
+html[data-theme="dark"] body:not(.light) .visual,html[data-theme="dark"] body:not(.light) .demo{background:#0a0d0b!important;filter:none}
+html[data-theme="dark"] body:not(.light) .visual svg,html[data-theme="dark"] body:not(.light) .card img,html[data-theme="dark"] body:not(.light) .post img{filter:none!important}
+html[data-theme="dark"] body:not(.light) .reveal.in{opacity:1;transform:none;filter:none}
+html[data-theme="dark"] body:not(.light) .card.reveal.in:hover{transform:translateY(-4px)}
+html[data-theme="dark"] body:not(.light) .post.reveal.in:hover{transform:translateY(-3px)}
+html[data-theme="dark"] body:not(.light) main>h1,html[data-theme="dark"] body:not(.light) main>.sub,html[data-theme="dark"] body:not(.light) article{animation-fill-mode:backwards}
+html[data-theme="dark"] body:not(.light) input,html[data-theme="dark"] body:not(.light) textarea{background:#0d100e!important;color:#eef3ee!important;backdrop-filter:none!important}
