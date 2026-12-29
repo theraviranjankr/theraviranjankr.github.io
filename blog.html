@@ -1,167 +1,95 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Blog – Raviranjan Kumar</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog - Raviranjan Kumar</title>
 <meta name="description" content="Blog of Raviranjan Kumar: computer science, physics, cybersecurity and building in public.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Blog – Raviranjan Kumar">
+<meta property="og:title" content="Blog - Raviranjan Kumar">
 <meta property="og:description" content="Blog of Raviranjan Kumar: computer science, physics, cybersecurity and building in public.">
 <meta property="og:url" content="https://theraviranjankr.github.io/blog.html">
 <meta property="og:image" content="https://theraviranjankr.github.io/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://theraviranjankr.github.io/blog.html">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>if(location.hash.indexOf('#post-')===0){location.replace('post.html?post='+encodeURIComponent(location.hash.slice(6)))}</script>
 <style>
-:root{--bg:#f6f5f0;--card:#fff;--fg:#17201c;--mut:#5d6a63;--line:#dfe3dc;--acc:#0f6b4f;--on:#fff}
-html[data-theme=dark]{--bg:#0d100e;--card:#171c19;--fg:#e9eee9;--mut:#a7b3ab;--line:#2b332e;--acc:#54d9a5;--on:#06130c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Archivo,"Segoe UI",system-ui,sans-serif;transition:background .3s,color .3s}
-main,nav{max-width:1120px;margin:auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:1;display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding-top:16px;padding-bottom:8px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
-nav a{color:var(--fg);text-decoration:none;font-weight:650;border-radius:99px;padding:8px 12px}
-nav a:hover{background:var(--card);color:var(--acc)}
-nav .logo{font-weight:820;font-size:1.05rem;padding-left:0}
-nav .sp{flex:1}
-#langBtn,#themeBtn{font:inherit;font-weight:650;min-height:40px;padding:8px 14px;border-radius:99px;background:none;color:var(--fg);border:1px solid var(--line);cursor:pointer}
-h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.02;text-transform:uppercase;margin:48px 0 8px}
-h2{margin:0 0 8px}.mut{color:var(--mut)}.pre{white-space:pre-wrap}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:16px 0;scroll-margin-top:80px;overflow-wrap:anywhere}
-.badge{display:inline-block;background:var(--acc);color:var(--on);border-radius:99px;padding:1px 10px;font-size:.72rem;font-weight:700;vertical-align:2px;margin-right:6px}
-.post-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.pbtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:650;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg);text-decoration:none;cursor:pointer}
-.pbtn:hover{border-color:var(--acc);color:var(--acc)}
-.share-menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.giscus{margin-top:16px}
-footer{border-top:1px solid var(--line);margin-top:56px;padding:20px 0 32px;color:var(--mut)}
-footer a{color:var(--mut)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
-@font-face{font-family:Archivo;src:url(https://fonts.gstatic.com/s/archivo/v19/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLySOxK-vA.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--bg:#f2efe6;--card:#fffdf8;--fg:#16211b;--mut:#3d4f45;--line:#b3c2b5;--acc:#0a5a40;--on:#fff}
+html[data-theme="dark"]{--bg:#0d100e;--card:#171c19;--fg:#e9eee9;--mut:#a7b3ab;--line:#2b332e;--acc:#54d9a5;--on:#06130c}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.65;transition:background .3s,color .3s}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:14px 22px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;color:var(--fg);font-size:1.05rem;margin-right:auto}.logo:hover{text-decoration:none;color:var(--acc)}
+nav a{color:var(--fg);font-weight:600;font-size:.95rem}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:700;font-size:.85rem}
+.pill:hover{border-color:var(--acc);color:var(--acc)}
+main{max-width:860px;margin:0 auto;padding:38px 20px 70px;position:relative;z-index:1}
+h1{font-size:2.2rem;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 28px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 3px 14px rgba(0,0,0,.06)}
+.badge{display:inline-block;background:var(--acc);color:var(--on);font-size:.72rem;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:3px 10px;margin-right:8px;vertical-align:2px}
+.date{color:var(--mut);font-size:.9rem}
+.post h2{margin:8px 0 10px;font-size:1.45rem;line-height:1.3}.post h2 a{color:var(--fg)}.post h2 a:hover{color:var(--acc);text-decoration:none}
+.excerpt{color:var(--mut);margin:0 0 16px}
+.btn{display:inline-block;background:var(--acc);color:var(--on);font-weight:700;border-radius:999px;padding:9px 18px;border:1px solid var(--acc)}
+.btn:hover{text-decoration:none;opacity:.92}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.share span{font-weight:700;margin-right:2px}
+.share button,.share a{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 13px;cursor:pointer;font-weight:600;font-size:.86rem;font-family:inherit}
+.share button:hover,.share a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+h2.older{font-size:1.25rem;margin:34px 0 14px}
+.old{display:flex;justify-content:space-between;align-items:baseline;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:10px}
+.old a.title{color:var(--fg);font-weight:700}.old a.title:hover{color:var(--acc);text-decoration:none}
+.old .meta{display:flex;gap:14px;align-items:baseline;white-space:nowrap}
+.old .read{font-weight:700;font-size:.9rem}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}body{transition:none}}
+footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px solid var(--line);font-size:.9rem;position:relative;z-index:1}
+@media(max-width:640px){nav{flex-wrap:wrap;justify-content:center;gap:8px 14px;padding:10px 12px}.logo{width:100%;text-align:center;margin:0}nav a{font-size:.88rem}.pill{padding:5px 10px}main{padding:26px 16px 56px}.old{flex-direction:column;gap:4px}}
 </style>
+<link rel="stylesheet" href="light-mode.css">
 </head>
 <body>
-<nav><a class="logo" href="index.html" aria-label="Home">RK</a><a href="index.html#about" data-en="About" data-de="Über mich">About</a><a href="index.html#projects" data-en="Projects" data-de="Projekte">Projects</a><a href="index.html#skills" data-en="Skills" data-de="Kenntnisse">Skills</a><a href="index.html#experience" data-en="Experience" data-de="Erfahrung">Experience</a><a href="blog.html">Blog</a><a href="index.html#contactH" data-en="Contact" data-de="Kontakt">Contact</a><span class="sp"></span><button id="langBtn" type="button">DE</button><button id="themeBtn" type="button">Light</button></nav>
+<nav>
+<a class="logo" href="index.html">Raviranjan Kumar</a>
+<a href="index.html#about" data-en="About" data-de="Ueber mich">About</a>
+<a href="projects.html" data-en="Projects" data-de="Projekte">Projects</a>
+<a href="blog.html">Blog</a>
+<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>
+<button class="pill" id="langBtn" type="button">DE</button>
+<button class="pill" id="themeBtn" type="button">Light</button>
+</nav>
 <main>
 <h1>Blog</h1>
-<p class="mut" data-en="Posts are in English." data-de="Beiträge sind auf Englisch (EN).">Posts are in English.</p>
-<div id="posts">Loading…</div>
-<footer>© 2026 Raviranjan Kumar · <a href="https://github.com/theraviranjankr">GitHub</a> · <a href="mailto:theraviranjankr1@gmail.com" data-en="Email" data-de="E-Mail">Email</a> · <a href="https://discord.com/users/990243123991040050">Discord</a> · <a href="index.html" data-en="Back to home" data-de="Zur Startseite">Back to home</a></footer>
+<p class="sub" id="intro">Notes on computer science, physics, cybersecurity and building in public.</p>
+<div id="posts"><p class="sub">Loading posts...</p></div>
 </main>
+<footer>&copy; <span id="yr"></span> Raviranjan Kumar</footer>
+<script src="cyber-bg.js" defer></script>
 <script>
-const GISCUS={repo:"theraviranjankr/theraviranjankr.github.io",repoId:"R_kgDOWlf55Q",category:"Blog Comments",categoryId:"DIC_kwDOWlf55c4D0pP1"};
-let lang=localStorage.getItem("lang")||"en",theme=localStorage.getItem("theme")||"dark";
-function labels(){document.querySelectorAll("[data-en]").forEach(el=>{el.textContent=lang==="de"?el.dataset.de:el.dataset.en})}
-function apply(){document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;document.getElementById("langBtn").textContent=lang==="de"?"EN":"DE";document.getElementById("themeBtn").textContent=lang==="de"?(theme==="dark"?"Hell":"Dunkel"):(theme==="dark"?"Light":"Dark");labels();const f=document.querySelector("iframe.giscus-frame");if(f)f.contentWindow.postMessage({giscus:{setConfig:{theme:theme==="dark"?"dark":"light",lang:lang}}},"https://giscus.app")}
-document.getElementById("langBtn").onclick=()=>{lang=lang==="de"?"en":"de";localStorage.setItem("lang",lang);apply()};
-document.getElementById("themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark";localStorage.setItem("theme",theme);apply()};
-const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const esc=s=>s.replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const isNew=d=>{const t=Date.parse(d);return t&&Date.now()-t<14*864e5};
-fetch("posts.txt").then(r=>r.text()).then(t=>{
- 
- const posts=t.split(/^===$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const[title,date,...body]=s.split("\n");return{title,date,body:body.join("\n").trim()}});
- document.getElementById("posts").innerHTML=posts.map(p=>{
-  const id="post-"+slug(p.title),paras=p.body.split(/\n\s*\n/),long=p.body.length>600||paras.length>4;
-  const url=location.origin+location.pathname+"#"+id;
-  return '<article class="card post" id="'+id+'" data-slug="'+slug(p.title)+'" data-title="'+esc(p.title)+'" data-url="'+url+'">'
-  +'<h2>'+(isNew(p.date)?'<span class="badge" data-en="NEW" data-de="NEU">NEW</span>':"")+esc(p.title)+'</h2><div class="mut">'+esc(p.date)+'</div>'
-  +'<p class="pre">'+esc(paras[0]||"")+'</p>'
-  +(long?'<div class="post-rest" hidden>'+paras.slice(1).map(x=>'<p class="pre">'+esc(x)+'</p>').join("")+'</div><button type="button" class="pbtn readmore" aria-expanded="false"><span data-en="Read more" data-de="Weiterlesen">Read more</span></button>':paras.slice(1).map(x=>'<p class="pre">'+esc(x)+'</p>').join(""))
-  +'<div class="post-actions"><button type="button" class="pbtn sharebtn" aria-expanded="false"><span data-en="Share" data-de="Teilen">Share</span></button>'
-  +'<button type="button" class="pbtn commentsbtn" aria-expanded="false"><span data-en="Comments &amp; reactions" data-de="Kommentare &amp; Reaktionen">Comments &amp; reactions</span></button></div>'
-  +'<div class="share-menu" hidden></div><p class="mut share-feedback" aria-live="polite"></p><div class="giscus-box"></div></article>'}).join("")||"No posts yet.";
- document.querySelectorAll(".post").forEach(art=>{
-  const title=art.dataset.title,url=art.dataset.url,fb=art.querySelector(".share-feedback"),menu=art.querySelector(".share-menu");
-  const readBtn=art.querySelector(".readmore"),rest=art.querySelector(".post-rest");
-  if(readBtn)readBtn.onclick=()=>{const open=rest.hidden;rest.hidden=!open;readBtn.setAttribute("aria-expanded",String(open));const s=readBtn.querySelector("span");s.dataset.en=open?"Read less":"Read more";s.dataset.de=open?"Weniger anzeigen":"Weiterlesen";labels()};
-  menu.innerHTML=(navigator.share?'<button type="button" class="pbtn nativeshare"><span data-en="Share…" data-de="Teilen…">Share…</span></button>':"")
-   +'<button type="button" class="pbtn copylink"><span data-en="Copy link" data-de="Link kopieren">Copy link</span></button>'
-   +'<a class="pbtn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(title+" "+url)+'">X</a>'
-   +'<a class="pbtn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(title+" "+url)+'">WhatsApp</a>'
-   +'<a class="pbtn" target="_blank" rel="noopener" href="https://t.me/share/url?url='+encodeURIComponent(url)+"&text="+encodeURIComponent(title)+'">Telegram</a>';
-  const shareBtn=art.querySelector(".sharebtn");
-  shareBtn.onclick=()=>{menu.hidden=!menu.hidden;shareBtn.setAttribute("aria-expanded",String(!menu.hidden))};
-  const native=menu.querySelector(".nativeshare");if(native)native.onclick=()=>navigator.share({title:title,url:url}).catch(()=>{});
-  menu.querySelector(".copylink").onclick=async()=>{try{await navigator.clipboard.writeText(url);fb.textContent=lang==="de"?"Link kopiert":"Link copied"}catch(e){fb.textContent=url}};
-  const cBtn=art.querySelector(".commentsbtn"),box=art.querySelector(".giscus-box");
-  cBtn.onclick=()=>{
-   document.querySelectorAll(".giscus-box").forEach(b=>{if(b!==box)b.innerHTML=""});
-   document.querySelectorAll(".commentsbtn").forEach(b=>{if(b!==cBtn)b.setAttribute("aria-expanded","false")});
-   if(box.innerHTML){box.innerHTML="";cBtn.setAttribute("aria-expanded","false");return}
-   cBtn.setAttribute("aria-expanded","true");
-   const s=document.createElement("script");s.src="https://giscus.app/client.js";
-   s.dataset.repo=GISCUS.repo;s.dataset.repoId=GISCUS.repoId;s.dataset.category=GISCUS.category;s.dataset.categoryId=GISCUS.categoryId;
-   s.dataset.mapping="specific";s.dataset.term=art.dataset.slug;s.dataset.strict="0";s.dataset.reactionsEnabled="1";
-   s.dataset.emitMetadata="0";s.dataset.inputPosition="bottom";s.dataset.theme=theme==="dark"?"dark":"light";
-   s.dataset.lang=lang;s.dataset.loading="lazy";s.crossOrigin="anonymous";s.async=true;
-   box.append(s)};
-  if(location.hash==="#"+art.id){if(readBtn&&rest&&rest.hidden)readBtn.click();setTimeout(()=>art.scrollIntoView(),50)}
- });
-t=t.split("\n").filter(l=>!/^\s*#/.test(l)).join("\n"); apply();
-}).catch(()=>{document.getElementById("posts").textContent="Could not load posts."});
-apply();
+var lang=localStorage.getItem('lang')||'en';
+var theme=localStorage.getItem('theme')||'dark';
+var posts=[];
+var T={en:{intro:'Notes on computer science, physics, cybersecurity and building in public.',newest:'NEW',read:'Read post',readMore:'Read more',older:'Older posts',share:'Share',copy:'Copy link',copied:'Link copied!',none:'No posts yet.'},de:{intro:'Notizen zu Informatik, Physik, Cybersicherheit und dem Bauen in der Oeffentlichkeit.',newest:'NEU',read:'Beitrag lesen',readMore:'Weiterlesen',older:'Aeltere Beitraege',share:'Teilen',copy:'Link kopieren',copied:'Link kopiert!',none:'Noch keine Beitraege.'}};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function slugify(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function parsePosts(txt){return txt.split(/^===$/m).map(function(b){return b.trim()}).filter(function(b){return b&&b[0]!=='#'}).map(function(b){var lines=b.split('\n');var title=(lines[0]||'').trim();var date='';var start=1;if(lines[1]&&/^\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}$/.test(lines[1].trim())){date=lines[1].trim();start=2}return{title:title,date:date,slug:slugify(title),paras:lines.slice(start).join('\n').split(/\n\s*\n/).map(function(p){return p.trim()}).filter(Boolean)}}).filter(function(p){return p.title})}
+function postUrl(p){return 'post.html?post='+encodeURIComponent(p.slug)}
+function applyTheme(){document.documentElement.setAttribute('data-theme',theme);document.body.classList.toggle('light',theme==='light');document.getElementById('themeBtn').textContent=theme==='dark'?'Light':'Dark';localStorage.setItem('theme',theme)}
+function applyLang(){document.documentElement.lang=lang;document.getElementById('langBtn').textContent=lang==='en'?'DE':'EN';localStorage.setItem('lang',lang);document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)});document.getElementById('intro').textContent=T[lang].intro;if(posts.length)render()}
+function render(){var t=T[lang];var box=document.getElementById('posts');if(!posts.length){box.innerHTML='<p class="sub">'+t.none+'</p>';return}
+var p=posts[0];var url=location.origin+location.pathname.replace(/blog\.html$/,'')+postUrl(p);var enc=encodeURIComponent(url);var et=encodeURIComponent(p.title);var ex=(p.paras[0]||'');if(ex.length>300)ex=ex.slice(0,300).trim()+'...';
+var html='<article class="post reveal"><span class="badge">'+t.newest+'</span><span class="date">'+esc(p.date)+'</span><h2><a href="'+postUrl(p)+'">'+esc(p.title)+'</a></h2><p class="excerpt">'+esc(ex)+'</p><a class="btn" href="'+postUrl(p)+'">'+t.read+'</a><div class="share"><span>'+t.share+':</span><button type="button" id="copyBtn">'+t.copy+'</button><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+et+'&url='+enc+'">X</a><a target="_blank" rel="noopener" href="https://wa.me/?text='+et+'%20'+enc+'">WhatsApp</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url='+enc+'&text='+et+'">Telegram</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url='+enc+'">LinkedIn</a></div></article>';
+if(posts.length>1){html+='<h2 class="older">'+t.older+'</h2>';posts.slice(1).forEach(function(o){html+='<div class="old reveal"><a class="title" href="'+postUrl(o)+'">'+esc(o.title)+'</a><span class="meta"><span class="date">'+esc(o.date)+'</span><a class="read" href="'+postUrl(o)+'">'+t.readMore+' \u2192</a></span></div>'})}
+box.innerHTML=html;
+document.getElementById('copyBtn').onclick=function(){var b=this;navigator.clipboard.writeText(url).then(function(){b.textContent=t.copied;setTimeout(function(){b.textContent=t.copy},2000)})};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}
+document.getElementById('themeBtn').onclick=function(){theme=theme==='dark'?'light':'dark';applyTheme()};
+document.getElementById('langBtn').onclick=function(){lang=lang==='en'?'de':'en';applyLang()};
+document.getElementById('yr').textContent=new Date().getFullYear();
+applyTheme();applyLang();
+fetch('posts.txt',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(txt){posts=parsePosts(txt);render()});
 </script>
 </body>
 </html>
-<script>(function(){
-var st=document.createElement('style');st.textContent='.share-menu[hidden]{display:none!important}.post-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:650;cursor:pointer}.post-toggle:hover{border-color:var(--acc);color:var(--acc)}.old-body[hidden]{display:none}.icon-row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid var(--line);border-radius:14px;color:var(--ink);transition:transform .15s,border-color .15s}.icon-btn:hover{transform:translateY(-3px);border-color:var(--acc)}.foot-grid{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}.foot-links{display:flex;flex-direction:column;gap:6px}';document.head.appendChild(st);
-var ICONS={Email:'<path d="M2 5h20v14H2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/>',GitHub:'<path fill="currentColor" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 1.3.4.7 1.6 0 1.1v2.6c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/>',X:'<path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.4l7.3-8.3L2.7 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/>',Telegram:'<path fill="currentColor" d="M21.9 3.3L2.7 10.7c-.9.4-.9 1.7.1 2l4.8 1.5 1.9 5.7c.2.7 1.1 1 1.8.5l2.6-2.5 4.8 3.5c.8.6 2 .2 2.2-.8l2.8-15.4c.2-1.1-.9-2-1.8-1.9zM8.6 13.4l9.7-6.1c.2-.1.4.2.2.3l-8.2 7.4-.3 3.1-1.4-4.7z"/>',Discord:'<path fill="currentColor" d="M20.3 4.4A19 19 0 0 0 15.4 3l-.2.4a13 13 0 0 1 4.3 2.2 15 15 0 0 0-13 0A13 13 0 0 1 10.8 3.4L10.6 3a19 19 0 0 0-4.9 1.5C2.6 9.1 2.1 13.6 2.5 18a19 19 0 0 0 5.9 3l.5-.8a12 12 0 0 1-1.9-.9l.5-.4a14 14 0 0 0 11 0l.5.4c-.6.4-1.2.7-1.9.9l.5.8a19 19 0 0 0 5.9-3c.5-5.1-.8-9.5-3.2-13.6zM8.7 15.3c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3zm6.6 0c-1.1 0-2-1-2-2.3s.9-2.3 2-2.3 2 1 2 2.3-.9 2.3-2 2.3z"/>',TryHackMe:'<path fill="currentColor" d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3zm-1 14.5l6-6-1.4-1.4L11 13.7l-2.6-2.6L7 12.5l4 4z"/>',LinkedIn:'<path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.2 8h4.6v14H.2V8zm7.6 0h4.4v1.9h.1c.6-1.2 2.1-2.4 4.4-2.4 4.7 0 5.6 3.1 5.6 7.1V22h-4.6v-6.5c0-1.6 0-3.6-2.2-3.6s-2.6 1.7-2.6 3.5V22H7.8V8z"/>'};
-var PROFILES=[['Email','mailto:theraviranjankr1@gmail.com'],['GitHub','https://github.com/theraviranjankr'],['X','https://x.com/theraviranjankr'],['Telegram','https://t.me/theraviranjankr'],['Discord','https://discord.com/users/990243123991040050'],['TryHackMe','https://tryhackme.com/p/theraviranjankr'],['LinkedIn','https://www.linkedin.com/in/theraviranjankr']];
-function iconRow(){return '<div class="icon-row">'+PROFILES.map(function(p){return '<a class="icon-btn" href="'+p[1]+'" aria-label="'+p[0]+'" title="'+p[0]+'"'+(p[1].indexOf('mailto:')===0?'':' target="_blank" rel="noopener"')+'><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">'+ICONS[p[0]]+'</svg></a>'}).join('')+'</div>'}
-var foot=document.querySelector('footer');
-if(foot){foot.innerHTML='<div class="foot-grid"><div><strong>Raviranjan Kumar</strong><p class="mut"><span data-en="Computer science, physics and cybersecurity — Bavaria, Germany." data-de="Informatik, Physik und Cybersecurity — Bayern, Deutschland.">Computer science, physics and cybersecurity — Bavaria, Germany.</span></p>'+iconRow()+'<p><a href="mailto:theraviranjankr1@gmail.com">theraviranjankr1@gmail.com</a></p></div>'
-+'<nav class="foot-links" aria-label="Footer"><a href="index.html#about"><span data-en="About" data-de="Über mich">About</span></a><a href="index.html#projects"><span data-en="Projects" data-de="Projekte">Projects</span></a><a href="index.html#popularx">Popular on X</a><a href="blog.html">Blog</a><a href="index.html#contact"><span data-en="Contact" data-de="Kontakt">Contact</span></a><a href="cv.pdf"><span data-en="Download CV" data-de="Lebenslauf herunterladen">Download CV</span></a></nav></div>'
-+'<p class="mut">© 2026 Raviranjan Kumar · <a href="#top"><span data-en="Back to top" data-de="Nach oben">Back to top</span></a></p>'}
-function labels(){var de=document.documentElement.lang==='de';document.querySelectorAll('footer [data-en],.post-toggle [data-en]').forEach(function(e){e.textContent=de?e.dataset.de:e.dataset.en})}
-function setup(){var arts=document.querySelectorAll('#posts article.post');if(arts.length<2)return;arts.forEach(function(art,i){if(i===0||art.dataset.oldSetup)return;art.dataset.oldSetup='1';var h=art.querySelector('h2');var date=art.querySelector('.mut');var body=document.createElement('div');body.className='old-body';body.hidden=true;Array.prototype.slice.call(art.children).forEach(function(ch){if(ch!==h&&ch!==date)body.appendChild(ch)});var btn=document.createElement('button');btn.type='button';btn.className='post-toggle';btn.setAttribute('aria-expanded','false');btn.innerHTML='<span aria-hidden="true">▸</span> <span data-en="Show post" data-de="Beitrag anzeigen">Show post</span>';function toggle(force){var open=typeof force==='boolean'?force:body.hidden;body.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.firstChild.textContent=open?'▾':'▸';var s=btn.querySelector('[data-en]');s.dataset.en=open?'Hide post':'Show post';s.dataset.de=open?'Beitrag ausblenden':'Beitrag anzeigen';labels()}btn.onclick=function(){toggle()};if(h){h.style.cursor='pointer';h.onclick=function(){toggle()}}art.appendChild(btn);art.appendChild(body);art._expand=function(){toggle(true)};if(location.hash==='#'+art.id){toggle(true);setTimeout(function(){art.scrollIntoView()},80)}});labels()}
-new MutationObserver(function(){setup()}).observe(document.getElementById('posts'),{childList:true});setup();
-addEventListener('hashchange',function(){var a=document.querySelector(location.hash);if(a&&a._expand){a._expand();a.scrollIntoView()}});
-addEventListener('langchange',labels);labels();
-})();</script>
-<script>(function(){var GH='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z';document.querySelectorAll('a[aria-label="GitHub"] svg').forEach(function(s){s.innerHTML='<path fill="currentColor" d="'+GH+'"/>'});setTimeout(function(){fetch('posts.txt').then(function(r){return r.text()}).then(function(t){var clean=t.split('\n').filter(function(l){return !/^\s*#/.test(l)}).join('\n');if(clean!==t&&typeof parse==='function'&&typeof render==='function'){render(parse(clean));if(typeof apply==='function')apply()}}).catch(function(){})},600)})();</script>
-<script>(function(){fetch('posts.txt').then(function(r){return r.text()}).then(function(t){var clean=t.split('\n').filter(function(l){return !/^\s*#/.test(l)}).join('\n');if(clean===t)return;var posts=clean.split(/^===\s*$/m).map(function(s){return s.trim()}).filter(Boolean).map(function(s){var lines=s.split('\n');return{title:(lines[0]||'').trim(),date:(lines[1]||'').trim(),body:lines.slice(2).join('\n').trim()}});
-document.getElementById('posts').innerHTML=posts.map(function(p){var id='post-'+slug(p.title),paras=p.body.split(/\n\s*\n/),long=p.body.length>600||paras.length>4,url=location.origin+location.pathname+'#'+id;return '<article class="card post" id="'+id+'" data-slug="'+slug(p.title)+'" data-title="'+esc(p.title)+'" data-url="'+url+'">'
-+'<h2>'+(isNew(p.date)?'<span class="badge" data-en="NEW" data-de="NEU">NEW</span> ':'')+esc(p.title)+'</h2><p class="mut">'+esc(p.date)+'</p>'
-+'<p class="pre">'+esc(paras[0]||'')+'</p>'
-+(long?'<div class="post-rest" hidden>'+paras.slice(1).map(function(x){return '<p class="pre">'+esc(x)+'</p>'}).join('')+'</div><button type="button" class="pbtn readmore" aria-expanded="false"><span data-en="Read more" data-de="Weiterlesen">Read more</span></button>':paras.slice(1).map(function(x){return '<p class="pre">'+esc(x)+'</p>'}).join(''))
-+'<div class="post-actions"><button type="button" class="pbtn sharebtn" aria-expanded="false"><span data-en="Share" data-de="Teilen">Share</span></button>'
-+'<button type="button" class="pbtn commentsbtn" aria-expanded="false"><span data-en="Comments &amp; reactions" data-de="Kommentare &amp; Reaktionen">Comments &amp; reactions</span></button></div>'
-+'<div class="share-menu" hidden></div><p class="mut share-feedback" aria-live="polite"></p><div class="giscus-box"></div></article>'}).join('');
-document.querySelectorAll('.post').forEach(function(art){var title=art.dataset.title,url=art.dataset.url,fb=art.querySelector('.share-feedback'),menu=art.querySelector('.share-menu');var readBtn=art.querySelector('.readmore'),rest=art.querySelector('.post-rest');
-if(readBtn)readBtn.onclick=function(){var open=rest.hidden;rest.hidden=!open;readBtn.setAttribute('aria-expanded',String(open));var s=readBtn.querySelector('span');s.dataset.en=open?'Read less':'Read more';s.dataset.de=open?'Weniger anzeigen':'Weiterlesen';labels()};
-menu.innerHTML=(navigator.share?'<button type="button" class="pbtn nativeshare"><span data-en="Share…" data-de="Teilen…">Share…</span></button>':'')+'<button type="button" class="pbtn copylink"><span data-en="Copy link" data-de="Link kopieren">Copy link</span></button>'
-+'<a class="pbtn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(title+' '+url)+'">X</a>'
-+'<a class="pbtn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(title+' '+url)+'">WhatsApp</a>'
-+'<a class="pbtn" target="_blank" rel="noopener" href="https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title)+'">Telegram</a>';
-var shareBtn=art.querySelector('.sharebtn');shareBtn.onclick=function(){menu.hidden=!menu.hidden;shareBtn.setAttribute('aria-expanded',String(!menu.hidden))};
-var native=menu.querySelector('.nativeshare');if(native)native.onclick=function(){navigator.share({title:title,url:url})};
-menu.querySelector('.copylink').onclick=function(){navigator.clipboard.writeText(url).then(function(){fb.textContent=lang==='de'?'Link kopiert':'Link copied'})};
-var cBtn=art.querySelector('.commentsbtn'),box=art.querySelector('.giscus-box');
-cBtn.onclick=function(){document.querySelectorAll('.giscus-box').forEach(function(b){if(b!==box)b.innerHTML=''});document.querySelectorAll('.commentsbtn').forEach(function(b){if(b!==cBtn)b.setAttribute('aria-expanded','false')});if(box.innerHTML){box.innerHTML='';cBtn.setAttribute('aria-expanded','false');return}cBtn.setAttribute('aria-expanded','true');var s=document.createElement('script');s.src='https://giscus.app/client.js';s.dataset.repo=GISCUS.repo;s.dataset.repoId=GISCUS.repoId;s.dataset.category=GISCUS.category;s.dataset.categoryId=GISCUS.categoryId;s.dataset.mapping='specific';s.dataset.term=art.dataset.slug;s.dataset.strict='0';s.dataset.reactionsEnabled='1';s.dataset.emitMetadata='0';s.dataset.inputPosition='bottom';s.dataset.theme=theme==='dark'?'dark':'light';s.dataset.lang=lang;s.dataset.loading='lazy';s.crossOrigin='anonymous';s.async=true;box.append(s)};
-if(location.hash==='#'+art.id){if(readBtn&&rest&&rest.hidden)readBtn.click();setTimeout(function(){art.scrollIntoView()},80)}});apply()}).catch(function(){})})();</script>
-<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var st=document.createElement('style');st.textContent='@keyframes slideIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}main>h1,main>.mut{animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) both}main>.mut{animation-delay:.15s}.reveal{opacity:0;transform:translateY(28px)}.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.card{transition:transform .25s ease,border-color .25s ease}.card:hover{transform:translateY(-3px)}.old-body:not([hidden]),.post-rest:not([hidden]),.share-menu:not([hidden]){animation:slideIn .45s cubic-bezier(.2,.7,.2,1) both}.giscus-box:not(:empty){animation:slideIn .5s ease both}.pbtn,.post-toggle,.icon-btn,nav a{transition:all .2s ease}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}';document.head.appendChild(st);function watch(){var els=document.querySelectorAll('article.post,footer');if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.05});els.forEach(function(el,i){if(!el.classList.contains('reveal')){el.classList.add('reveal');el.style.transitionDelay=((i%3)*80)+'ms';io.observe(el)}});setTimeout(function(){els.forEach(function(el){el.classList.add('in')})},3000)}watch();new MutationObserver(function(){watch()}).observe(document.getElementById('posts'),{childList:true})})();</script>
-<style>@media(max-width:640px){nav{flex-wrap:wrap!important;justify-content:center!important;align-items:center;gap:2px!important;padding:8px 6px!important;row-gap:2px}nav .sp{display:none!important}nav a{display:inline-flex;align-items:center;min-height:38px;padding:6px 7px!important;font-size:.84rem!important}nav .logo{font-size:1rem!important;padding:6px 8px!important}nav button{min-height:38px;padding:6px 10px!important;font-size:.84rem!important}main>h1,main>.mut{text-align:center}html{scroll-padding-top:96px}}</style>
-<style id="desktop-wide">
-@media(min-width:900px){main,nav{max-width:1240px;padding-left:32px;padding-right:32px}main{padding-top:36px;padding-bottom:48px}#posts{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.post{margin:0}footer{max-width:1240px;margin-left:auto;margin-right:auto}}
-</style>
-<script>
-(function(){function fix(){document.querySelectorAll('a[href="index.html#contactH"]').forEach(function(a){a.setAttribute('href','index.html#contact')});document.querySelectorAll('a[href="index.html#projects"],a[href="#projects"]').forEach(function(a){a.setAttribute('href','projects.html')});document.querySelectorAll('footer a[href^="mailto:"]').forEach(function(a){if(a.textContent.indexOf('@')>-1)a.remove()})}fix();setTimeout(fix,800);addEventListener('langchange',function(){setTimeout(fix,60)})})();
-</script>
-<script src="cyber-bg.js" defer></script>
-<style>
-/* Equal-height post cards with actions pinned to the bottom,
-   so shorter cards do not show an empty block. Desktop only. */
-@media (min-width:900px){
-  main article{display:flex;flex-direction:column;height:100%}
-  main article .post-actions{margin-top:auto;padding-top:14px}
-}
-</style>
-<style>@media (min-width:900px){main article details{margin-top:auto;padding-top:14px}}</style></style>
-<style>@media (min-width:900px){main article>button{margin-top:auto}}</style></style>
-<style>@media (min-width:900px){#posts article.post{margin:0}#posts article.post>*:last-child{margin-top:auto}}</style>
-</style>
-<style>@media (min-width:900px){#posts article.post{display:flex;flex-direction:column;height:100%}}</style>
-</style>
-<style>@media (min-width:900px){#posts article.post>button{margin-top:auto}#posts article.post .giscus-box,#posts article.post .share-feedback{margin-top:0}}</style>
-</style>
