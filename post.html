@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blog post - Raviranjan Kumar</title>
 <meta name="description" content="A blog post by Raviranjan Kumar.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="blog-media.css">
 <style>
 :root{--bg:#f2efe6;--card:#fffdf8;--fg:#16211b;--mut:#3d4f45;--line:#b3c2b5;--acc:#0a5a40;--on:#fff}
 html[data-theme="dark"]{--bg:#0d100e;--card:#171c19;--fg:#e9eee9;--mut:#a7b3ab;--line:#2b332e;--acc:#54d9a5;--on:#06130c}
@@ -50,7 +50,7 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 </nav>
 <main id="main"><p id="loading">Loading post...</p></main>
 <footer>&copy; <span id="yr"></span> Raviranjan Kumar</footer>
-<script src="cyber-bg.js" defer></script>
+<script src="cyber-bg.js" defer></script><script src="blog-media.js"></script>
 <script>
 var lang=localStorage.getItem('lang')||'en';
 var theme=localStorage.getItem('theme')||'dark';
@@ -64,8 +64,8 @@ function applyLang(){document.documentElement.lang=lang;document.getElementById(
 function articleUrl(){return location.origin+location.pathname+'?post='+encodeURIComponent(post.slug)}
 function render(){var t=T[lang];var url=articleUrl();var enc=encodeURIComponent(url);var et=encodeURIComponent(post.title);
 document.title=post.title+' - Raviranjan Kumar';
-var m=document.querySelector('meta[name="description"]');if(m&&post.paras[0])m.setAttribute('content',post.paras[0].slice(0,155));
-document.getElementById('main').innerHTML='<a class="back" href="blog.html">'+t.back+'</a><article><h1>'+esc(post.title)+'</h1><div class="byline">'+t.by+' <strong>Raviranjan Kumar</strong>'+(post.date?' &middot; '+esc(post.date):'')+'</div><div class="body">'+post.paras.map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join('')+'</div><div class="share"><span>'+t.share+':</span><button type="button" id="copyBtn">'+t.copy+'</button><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+et+'&url='+enc+'">X</a><a target="_blank" rel="noopener" href="https://wa.me/?text='+et+'%20'+enc+'">WhatsApp</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url='+enc+'&text='+et+'">Telegram</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url='+enc+'">LinkedIn</a></div></article><section class="comments"><h2>'+t.comments+'</h2><p class="sub">'+t.csub+'</p><div id="giscus"></div></section>';
+var m=document.querySelector('meta[name="description"]');if(m&&post.paras[0])m.setAttribute('content',(window.BlogMedia?BlogMedia.strip(post.paras.join(' ')):post.paras[0]).slice(0,155));
+document.getElementById('main').innerHTML='<a class="back" href="blog.html">'+t.back+'</a><article><h1>'+esc(post.title)+'</h1><div class="byline">'+t.by+' <strong>Raviranjan Kumar</strong>'+(post.date?' &middot; '+esc(post.date):'')+'</div><div class="body">'+post.paras.map(function(p){return window.BlogMedia?BlogMedia.renderBody(p):'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join('')+'</div><div class="share"><span>'+t.share+':</span><button type="button" id="copyBtn">'+t.copy+'</button><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+et+'&url='+enc+'">X</a><a target="_blank" rel="noopener" href="https://wa.me/?text='+et+'%20'+enc+'">WhatsApp</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url='+enc+'&text='+et+'">Telegram</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url='+enc+'">LinkedIn</a></div></article><section class="comments"><h2>'+t.comments+'</h2><p class="sub">'+t.csub+'</p><div id="giscus"></div></section>';
 document.getElementById('copyBtn').onclick=function(){var b=this;navigator.clipboard.writeText(url).then(function(){b.textContent=t.copied;setTimeout(function(){b.textContent=t.copy},2000)})};
 loadGiscus()}
 function loadGiscus(){var box=document.getElementById('giscus');if(!box)return;box.innerHTML='';var s=document.createElement('script');s.src='https://giscus.app/client.js';s.setAttribute('data-repo','theraviranjankr/theraviranjankr.github.io');s.setAttribute('data-repo-id','R_kgDOQ5qE2w');s.setAttribute('data-category','General');s.setAttribute('data-category-id','DIC_kwDOQ5qE284C0hX_');s.setAttribute('data-mapping','specific');s.setAttribute('data-term',post.slug);s.setAttribute('data-strict','0');s.setAttribute('data-reactions-enabled','1');s.setAttribute('data-emit-metadata','0');s.setAttribute('data-input-position','bottom');s.setAttribute('data-theme',theme==='light'?'light':'dark_dimmed');s.setAttribute('data-lang',lang);s.setAttribute('data-loading','lazy');s.crossOrigin='anonymous';s.async=true;box.appendChild(s)}
