@@ -5,7 +5,8 @@
    Lightweight: particle count scales with screen size (fewer on mobile),
    devicePixelRatio is capped, animation pauses when the tab is hidden, and
    prefers-reduced-motion gets a single static frame. Colours follow the
-   site palette and adapt to the dark/light theme (html[data-theme]). */
+   site palette and adapt to the dark/light theme (html[data-theme] on the
+   home/blog pages, body.light on the projects page). */
 (function () {
   'use strict';
   if (window.__cyberBg) return;
@@ -32,7 +33,9 @@
   var raf = 0, running = false, last = 0, nextPulse = 0, nextPacket = 0;
 
   function isDark() {
-    return document.documentElement.getAttribute('data-theme') !== 'light';
+    if (document.documentElement.getAttribute('data-theme') === 'light') return false;
+    if (document.body && document.body.classList.contains('light')) return false;
+    return true;
   }
   function palette() {
     return isDark()
@@ -287,14 +290,21 @@
     resizeTimer = setTimeout(resize, 180);
   });
 
-  /* Follow the site's dark/light toggle. */
-  new MutationObserver(function () {
+  /* Follow the site's dark/light toggle on every page. */
+  function onThemeChange() {
     pal = palette();
     glow = makeGlow();
     if (reduced.matches) draw(performance.now());
-  }).observe(document.documentElement, {
+  }
+  var themeObserver = new MutationObserver(onThemeChange);
+  themeObserver.observe(document.documentElement, {
     attributes: true, attributeFilter: ['data-theme']
   });
+  if (document.body) {
+    themeObserver.observe(document.body, {
+      attributes: true, attributeFilter: ['class']
+    });
+  }
 
   if (reduced.addEventListener) {
     reduced.addEventListener('change', function () {
