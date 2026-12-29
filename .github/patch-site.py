@@ -76,7 +76,7 @@ return '<nav class="prev-next" aria-label="'+(de?'Weitere Beiträge':'More posts
 +card(newer,de?'Nächster Beitrag \u2192':'Next post \u2192','next')+'</nav>';}
 '''
 rep('post.html', 'function render(){', PREV_NEXT + 'function render(){')
-rep('post.html', "+'</div><div class=\"share\">'", "+'</div>'+prevNextHtml()+'<div class=\"share\">'")
+rep('post.html', "+'</div><div class=\"share\">","+'</div>'+prevNextHtml()+'<div class=\"share\">")
 
 # 4) Search excerpts: strip math/code markers too (both copies in the file).
 rep('blog-enhance.js', ".replace(/[#>*`_~-]/g, ' ')",
