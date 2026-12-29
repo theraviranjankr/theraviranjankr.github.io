@@ -1,19 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="/feed.xsl"?>
+<?xml-stylesheet type="text/xsl" href="feed.xsl"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Raviranjan Kumar – Blog</title>
+    <title>Raviranjan Kumar — Blog</title>
     <link>https://theraviranjankr.github.io/blog.html</link>
-    <description>Articles on computer science, physics, and cybersecurity by Raviranjan Kumar.</description>
+    <description>Notes on computer science, physics, cybersecurity and building things.</description>
     <language>en</language>
     <atom:link href="https://theraviranjankr.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 23:16:47 GMT</lastBuildDate>
+    <item>
+      <title>Temporary test post - math, code and contents</title>
+      <link>https://theraviranjankr.github.io/posts/temporary-test-post-math-code-and-contents.html</link>
+      <guid isPermaLink="true">https://theraviranjankr.github.io/posts/temporary-test-post-math-code-and-contents.html</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[This temporary post verifies the new blog features. Inline math E = mc^2, inline code print(), a link and prices 5 and 10 that must stay plain text.]]></description>
+      <content:encoded><![CDATA[This temporary post verifies the new blog features. Inline math E = mc^2, inline code print(), a link and prices 5 and 10 that must stay plain text.
+
+First section
+
+A display equation on its own lines:
+
+\int_0^1 x^2 \, dx = \frac{1}{3}
+
+Code example
+
+# comment inside code is kept
+
+def energy(m, c=299_792_458):
+
+    return m * c ** 2  # <raw> & "quotes" stay escaped
+
+print(energy(1))
+
+Long equation
+
+\frac{-b \pm \sqrt{b^2 - 4ac}}{2a} + \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6} + \alpha + \beta + \gamma + \delta + \epsilon + \zeta + \eta + \theta
+
+Filler paragraph one. Reading progress, text size and back-to-top need a reasonably long article, so this temporary post repeats a few neutral paragraphs. The quick brown fox jumps over the lazy dog while the reader scrolls through the article.
+
+Filler paragraph two. Headings above should appear in the contents box, the active section should highlight while scrolling, and the previous-post card below should point to the newest real article.
+
+Filler paragraph three. Equations should be readable in dark and light mode, code should keep its colours and copy button, and long equations should scroll sideways on a narrow screen instead of breaking the layout.
+
+Filler paragraph four. This post is temporary and will be removed again after verification, leaving the three real posts unchanged.]]></content:encoded>
+    </item>
     <item>
       <title>Is an electric rocket possible? My most popular reply, revisited</title>
       <link>https://theraviranjankr.github.io/posts/is-an-electric-rocket-possible-my-most-popular-reply-revisited.html</link>
       <guid isPermaLink="true">https://theraviranjankr.github.io/posts/is-an-electric-rocket-possible-my-most-popular-reply-revisited.html</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-      <description>In January 2023, I saw a question on X: &quot;Is an electric rocket possible?&quot;</description>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[In January 2023, I saw a question on X: "Is an electric rocket possible?"]]></description>
       <content:encoded><![CDATA[In January 2023, I saw a question on X: "Is an electric rocket possible?"
 
 I replied within a minute, the way you do on the internet. My reply was something like: Not possible. A rocket engine that uses only electricity is not possible because electricity does not have mass. A rocket throws its exhaust backward to push itself forward, and that exhaust is made of stuff that has mass.
@@ -56,8 +92,6 @@ If your exhaust is ten times faster, the same change in velocity needs dramatica
 
 This video explains ion engines better than I can in text, so watch it before reading further:
 
-[video](https://www.youtube.com/watch?v=6H0qsqZjLW0)
-
 Now the obvious question: if ion thrusters are so efficient, why do rockets still launch with fire and smoke? Why is there no electric Falcon 9?
 
 Because efficiency and thrust are different things, and this is where most internet discussions go wrong.
@@ -96,14 +130,14 @@ My 2023 reply was not wrong. It was a first sentence pretending to be the whole 
 
 That is the answer I wish I had written three years ago. It would not have fit in a tweet. Maybe that is exactly why it needed a blog post.
 
-You can read my original reply here: [my reply on X](https://x.com/theraviranjankr/status/1611845903249276929)]]></content:encoded>
+You can read my original reply here: my reply on X]]></content:encoded>
     </item>
     <item>
       <title>Building a Telegram bot for German learners</title>
       <link>https://theraviranjankr.github.io/posts/building-a-telegram-bot-for-german-learners.html</link>
       <guid isPermaLink="true">https://theraviranjankr.github.io/posts/building-a-telegram-bot-for-german-learners.html</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-      <description>My German Notes community on Telegram has grown to more than 15,600 channel subscribers and 2,000 group members. Answering every new member by hand was…</description>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[My German Notes community on Telegram has grown to more than 15,600 channel subscribers and 2,000 group members. Answering every new member by hand was impossible, so I built a small Python bot that says hello for me.]]></description>
       <content:encoded><![CDATA[My German Notes community on Telegram has grown to more than 15,600 channel subscribers and 2,000 group members. Answering every new member by hand was impossible, so I built a small Python bot that says hello for me.
 
 It has grown since then. The bot now tags members with their German level, runs a weekly grammar quiz with a ranking, and posts a Wort des Tages every morning. The hardest part was not the code — it was making it run quietly, 24/7, without disturbing the group.
@@ -114,8 +148,8 @@ It runs on a small cloud server and the code is public on my GitHub. Building so
       <title>From physics problems to security</title>
       <link>https://theraviranjankr.github.io/posts/from-physics-problems-to-security.html</link>
       <guid isPermaLink="true">https://theraviranjankr.github.io/posts/from-physics-problems-to-security.html</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-      <description>From October 2021 to October 2025, I solved students&#x27; advanced physics problems as a Subject Matter Expert at Chegg India.</description>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[From October 2021 to October 2025, I solved students' advanced physics problems as a Subject Matter Expert at Chegg India.]]></description>
       <content:encoded><![CDATA[From October 2021 to October 2025, I solved students' advanced physics problems as a Subject Matter Expert at Chegg India.
 
 Now I'm curious about cybersecurity. I'm learning Linux, networking and web security, and practising on TryHackMe.
