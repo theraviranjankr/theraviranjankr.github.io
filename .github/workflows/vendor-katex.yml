@@ -1,0 +1,42 @@
+# Downloads a pinned KaTeX release and commits it into vendor/katex/ so the
+# site serves math rendering (JS, CSS and fonts) itself - no CDN at runtime.
+# Run manually from the Actions tab whenever KaTeX should be updated.
+name: Vendor KaTeX
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "KaTeX version to vendor (without leading v)"
+        required: true
+        default: "0.16.11"
+permissions:
+  contents: write
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack KaTeX
+        env:
+          KATEX_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/katex.tar.gz "https://github.com/KaTeX/KaTeX/releases/download/v${KATEX_VERSION}/katex.tar.gz"
+          mkdir -p /tmp/katex-dist vendor/katex/fonts
+          tar -xzf /tmp/katex.tar.gz -C /tmp/katex-dist
+          cp /tmp/katex-dist/katex/katex.min.js vendor/katex/katex.min.js
+          cp /tmp/katex-dist/katex/katex.min.css vendor/katex/katex.min.css
+          cp /tmp/katex-dist/katex/fonts/* vendor/katex/fonts/
+          curl -fsSL -o vendor/katex/LICENSE "https://raw.githubusercontent.com/KaTeX/KaTeX/v${KATEX_VERSION}/LICENSE"
+          echo "${KATEX_VERSION}" > vendor/katex/VERSION
+          ls vendor/katex vendor/katex/fonts
+      - name: Commit vendored KaTeX
+        env:
+          KATEX_VERSION: ${{ inputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendor/katex
+          if git diff --cached --quiet; then echo "KaTeX already up to date"; exit 0; fi
+          git commit -m "Vendor KaTeX ${KATEX_VERSION} (self-hosted math rendering)"
+          git push
