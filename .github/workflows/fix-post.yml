@@ -8,25 +8,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Make contents links absolute to the article path
+      - name: Bump service worker cache
         run: |
           python3 <<'PYEOF'
-          text = open('blog-media.js', encoding='utf-8').read()
-          if 'rewriteHashLinks' not in text:
-              text += "\n/* Static posts use <base href=../>: point hash links at this page. */\n"
-              text += "(function(){var rewriteHashLinks=function(){document.querySelectorAll('.post-toc a[href^=\"#\"],a.skip-link[href^=\"#\"]').forEach(function(a){a.setAttribute('href',location.pathname+location.search+a.getAttribute('href'));});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rewriteHashLinks);rewriteHashLinks();new MutationObserver(rewriteHashLinks).observe(document.documentElement,{childList:true,subtree:true});})();\n"
-              open('blog-media.js', 'w', encoding='utf-8').write(text)
+          text = open('sw.js', encoding='utf-8').read()
+          text = text.replace('rk-pwa-v3', 'rk-pwa-v4')
+          open('sw.js', 'w', encoding='utf-8').write(text)
           for fn in ('post.html', 'blog.html'):
               text = open(fn, encoding='utf-8').read()
-              text = text.replace('?v=20261230d"', '?v=20261230e"')
+              text = text.replace('?v=20261230e"', '?v=20261230f"')
               open(fn, 'w', encoding='utf-8').write(text)
-          print('hash links rewritten')
+          print('cache bumped')
           PYEOF
-          node --check blog-media.js
+          node --check sw.js
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add blog-media.js post.html blog.html
-          git commit -m "Point contents links at the article page itself"
+          git add sw.js post.html blog.html
+          git commit -m "Bump service worker cache for blog updates"
           git push
