@@ -1,3 +1,15 @@
+# HOW TO WRITE A NEW POST (only edit this file):
+# 1. Copy the template below, paste it at the very top (above the newest post, below these instructions), remove the # signs
+# 2. Write title, date, blank line, your text
+# 3. Keep === after your post, then Commit changes — blog updates automatically in ~1 minute
+# TEMPLATE:
+# My new post title
+# 1 January 2027
+#
+# Write here...
+#
+# ===
+
 Building a Telegram bot for German learners
 29 December 2026
 
