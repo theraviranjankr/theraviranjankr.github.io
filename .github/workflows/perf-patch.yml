@@ -1,0 +1,74 @@
+name: Performance patch (temporary)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/perf-patch.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply exact-match performance edits
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          pages = ['index.html','projects.html','blog.html','post.html','impressum.html','datenschutz.html']
+          perf = '<style>/*perf: reserve final layout, keep above-fold visible*/body>nav:not(.rk-nav){display:none!important}main>footer:not(.rk-footer),body>footer:not(.rk-footer){display:none!important}.hero.reveal,.hero .reveal,.stats.reveal,.stats .reveal{opacity:1!important;transform:none!important;transition:none!important}main>.hero,main>.stats{animation:none!important}.hero img.casual{display:none!important}img.casual{aspect-ratio:700/1105;height:auto}#posts,.t-blog{min-height:220px}</style>'
+          for name in pages:
+              p = pathlib.Path(name); s = p.read_text(); orig = s; head = []
+              if 'name="referrer"' not in s:
+                  head.append('<meta name="referrer" content="strict-origin-when-cross-origin">')
+              for css in ['header.css','footer.css','light-mode.css','blog-media.css']:
+                  pat = re.compile(r'<link[^>]*href="' + re.escape(css) + r'"[^>]*>\s*')
+                  if pat.search(s):
+                      s = pat.sub('', s)
+                      head.append('<link rel="stylesheet" href="' + css + '">')
+              m = re.search(r'https://fonts\.gstatic\.com/[^"\') ]+\.woff2', s)
+              if m and 'rel="preload" as="font"' not in s:
+                  head.append('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>')
+                  head.append('<link rel="preload" as="font" type="font/woff2" crossorigin href="' + m.group(0) + '">')
+              if '/*perf:' not in s:
+                  head.append(perf)
+              if head:
+                  assert '</head>' in s, name
+                  s = s.replace('</head>', '\n'.join(head) + '\n</head>', 1)
+              s = re.sub(r'<script src="(cyber-bg|header|footer|blog-media)\.js">', r'<script defer src="\1.js">', s)
+              for btn in ['langBtn','themeBtn']:
+                  s = s.replace('document.getElementById("' + btn + '").', '(document.getElementById("' + btn + '")||{}).')
+              if s != orig:
+                  p.write_text(s); print('patched', name)
+          p = pathlib.Path('index.html'); s = p.read_text()
+          assert 'review.png' in s
+          s = s.replace('https://theraviranjankr.github.io/review.png', 'https://theraviranjankr.github.io/preview.png')
+          old_img = '<img class="casual" src="photo.jpg" alt="Portrait of Raviranjan Kumar">'
+          assert old_img in s, 'photo tag not found'
+          s = s.replace(old_img, '<img class="casual" src="photo-500.webp" srcset="photo-250.webp 250w, photo-500.webp 500w" sizes="240px" width="700" height="1105" loading="lazy" decoding="async" fetchpriority="low" alt="Portrait of Raviranjan Kumar">')
+          p.write_text(s); print('patched index photo/og')
+          for name in ['footer.js','header.js']:
+              p = pathlib.Path(name); s = p.read_text(); orig = s
+              s = s.replace('1.3.4.7 1.6 0 1.1v2.6c0 .4.2.7.8.6', '1.3-.4.7-1.6 0-1.1v-2.6c0-.4-.2-.7-.8-.6')
+              s = s.replace('<svg viewBox', '<svg aria-hidden="true" focusable="false" viewBox')
+              if s != orig:
+                  p.write_text(s); print('patched', name)
+          p = pathlib.Path('blog-media.css'); s = p.read_text()
+          if 'aspect-ratio' not in s:
+              p.write_text(s + '\n.post-thumb{aspect-ratio:16/9}.post-img{height:auto}\n'); print('patched blog-media.css')
+          for name in ['header.css','footer.css']:
+              p = pathlib.Path(name); s = p.read_text()
+              if ':focus-visible' not in s:
+                  p.write_text(s + '\n:focus-visible{outline:2px solid #2fd48c;outline-offset:2px}\n'); print('patched', name)
+          PY
+          git diff --stat
+      - name: Commit performance edits
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html projects.html blog.html post.html impressum.html datenschutz.html footer.js header.js blog-media.css header.css footer.css
+          git diff --cached --quiet || git commit -m "Performance: defer scripts, move CSS to head, reserve layout, use WebP photo"
+          git push
