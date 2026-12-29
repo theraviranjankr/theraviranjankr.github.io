@@ -96,7 +96,9 @@ if(fam==='html')return highlightHtml(code);
 var kw=wordSet(KEYWORDS[fam]||KEYWORDS.generic);
 var comment=fam==='python'||fam==='bash'?'#[^\\n]*':'\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/';
 if(fam==='css')comment='\\/\\*[\\s\\S]*?\\*\\/';
-var re=new RegExp('('+comment+')|("""[\\s\\S]*?"""|\\'\\'\\'[\\s\\S]*?\\'\\'\\'|"(?:\\\\.|[^"\\\\\\n])*"|\\'(?:\\\\.|[^\\'\\\\\\n])*\\'|`(?:\\\\.|[^`\\\\])*`)|(\\b0[xX][0-9a-fA-F]+\\b|\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b)|(@[A-Za-z_][\\w.]*)|(\\b[A-Za-z_$][\\w$]*)','g');
+    var q=String.fromCharCode(39),dq=String.fromCharCode(34),bt=String.fromCharCode(96);
+    var strPat=dq+dq+dq+'[\\s\\S]*?'+dq+dq+dq+'|'+q+q+q+'[\\s\\S]*?'+q+q+q+'|'+dq+'(?:\\\\.|[^'+dq+'\\\\])*'+dq+'|'+q+'(?:\\\\.|[^'+q+'\\\\])*'+q+'|'+bt+'(?:\\\\.|[^'+bt+'\\\\])*'+bt;
+    var re=new RegExp('('+comment+')|('+strPat+')|(\\b0[xX][0-9a-fA-F]+\\b|\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b)|(@[A-Za-z_][\\w.]*)|(\\b[A-Za-z_$][\\w$]*)','g');
 var out='',last=0,m;
 while((m=re.exec(code))!==null){
 out+=esc(code.slice(last,m.index));
