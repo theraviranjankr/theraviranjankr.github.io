@@ -83,10 +83,7 @@ rep('blog-enhance.js', ".replace(/[#>*`_~-]/g, ' ')",
     r".replace(/\\\$/g,' ').replace(/[#>*`_~$-]/g, ' ')", count=10)
 
 # 5) Footer: Photography link (nav stays uncrowded on mobile).
-rep('footer.js',
-    r"+'<a href=\"blog.html\" data-en=\"Blog\" data-de=\"Blog\">Blog</a>'",
-    r"+'<a href=\"blog.html\" data-en=\"Blog\" data-de=\"Blog\">Blog</a>'" + '\n' +
-    r"+'<a href=\"photography.html\" data-en=\"Photography\" data-de=\"Fotografie\">Photography</a>'")
+
 
 # 6) Skip-to-content link (added by header.js on every page).
 append('header.js', '''
@@ -113,6 +110,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media print{nav.site-header,footer,.skip-link{display:none!important}body{background:#fff;color:#000}}
 ''')
 
+rep('footer.js', "+'<a href=\"blog.html\">Blog</a>'",
+    "+'<a href=\"blog.html\">Blog</a>'\n+'<a href=\"photography.html\" data-en=\"Photography\" data-de=\"Fotografie\">Photography</a>'")
 # 7) Service worker: new cache version, photography assets, fresh photos.txt.
 regex_rep('sw.js', r'rk-v\d+', 'rk-v4', required=False)
 rep('sw.js', "'/blog.html',", "'/blog.html','/photography.html','/photos.txt',", required=False)
