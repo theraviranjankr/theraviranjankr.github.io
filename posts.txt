@@ -2,6 +2,8 @@
 # 1. Copy the template below, paste it at the very top (above the newest post, below these instructions), remove the # signs
 # 2. Write title, date, blank line, your text
 # 3. Keep === after your post, then Commit changes — blog updates automatically in ~1 minute
+# 4. Fully automatic: blog list, article page and sitemap.xml update themselves after you commit.
+#    Google/Bing find the new post via the sitemap and blog links (indexing still takes days).
 # TEMPLATE:
 # My new post title
 # 1 January 2027
