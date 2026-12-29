@@ -34,7 +34,13 @@ I replied within a minute, the way you do on the internet. My reply was somethin
 
 That small reply was seen by almost 50,000 people. It is still my most popular reply on X. At that time I was happy with it. It sounded clean. It sounded final.
 
-Now, three years later, I read it again and I feel a little uncomfortable. Not because it is fully wrong. It is not. But because it is incomplete in a way that hides the most beautiful part of the story.
+Then something funny happened. About an hour after my reply, Elon Musk answered the same original question. His complete answer was five words: "Lol no, Newton's Third Law." That reply was seen by almost 19 million people. Mine was seen by 49,000. Same physics, slightly different reach.
+
+The replies under my comment were a mixture, and honestly, they were more interesting than my original answer. Some people were kind. One person thanked me for the explanation and pointed out that the SpaceX boss had only answered "LOL". Another called it the best explanation. But many people pushed back, and they were right to. One person wrote that a battery and an LED emitting photons will generate a reaction — not much, but something. Another explained that you can ionise air or onboard propellant and thrust it with an electric field, and that the real problem is battery energy density. Someone asked why we cannot use electricity to boil water and make a steam jet. One person corrected me that electrons do have mass. And one person simply wrote "Stupid", which is also a kind of peer review, I suppose.
+
+At that time I defended my answer in the replies. Now I think those critics were teaching me the better version of the physics, for free, in public. This post is my late reply to them.
+
+Now, three years later, I read my old reply again and I feel a little uncomfortable. Not because it is fully wrong. It is not. But because it is incomplete in a way that hides the most beautiful part of the story.
 
 Electric rockets are real. They are flying right now. And understanding why my short answer was both right and wrong taught me more physics than the answer itself.
 
@@ -105,7 +111,6 @@ My 2023 reply was not wrong. It was a first sentence pretending to be the whole 
 That is the answer I wish I had written three years ago. It would not have fit in a tweet. Maybe that is exactly why it needed a blog post.
 
 You can read my original reply here: [my reply on X](https://x.com/theraviranjankr/status/1611845903249276929)
-
 ===
 Building a Telegram bot for German learners
 29 December 2026
