@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscribe via RSS - Raviranjan Kumar</title>
+<meta name="description" content="Subscribe to Raviranjan Kumar's blog via RSS. Copy the feed URL into your RSS reader.">
+<link rel="alternate" type="application/rss+xml" title="Raviranjan Kumar - Blog" href="https://theraviranjankr.github.io/feed.xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="light-mode.css">
+<style>
+:root{--bg:#0d100e;--card:#171c19;--line:#2b352c;--txt:#e9eee9;--mut:#bcc8bf;--acc:#54d9a5;--code:#0a0d0b}
+body.light{--bg:#f4f6f4;--card:#ffffff;--line:#cfd8cf;--txt:#17211a;--mut:#3d4a40;--acc:#0a5a40;--code:#eef2ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.65}
+main{position:relative;z-index:1;max-width:760px;margin:2rem auto 4rem;padding:2.2rem 1.6rem;background:var(--card);border:1px solid var(--line);border-radius:18px}
+@media(max-width:820px){main{margin:1rem;padding:1.6rem 1.2rem}}
+h1{font-size:2.1rem;line-height:1.2;margin:.2rem 0 .8rem}
+p{color:var(--mut);font-weight:500}
+strong{color:var(--txt)}
+a{color:var(--acc);font-weight:700;text-decoration:none}
+a:hover{text-decoration:underline}
+code{display:block;margin:1rem 0;padding:.85rem 1rem;background:var(--code);border:1px solid var(--line);border-radius:10px;color:var(--acc);font-size:1rem;font-weight:700;word-break:break-all;user-select:all}
+button{background:var(--acc);color:#0d100e;border:0;border-radius:10px;padding:.7rem 1.2rem;font:inherit;font-weight:800;cursor:pointer}
+body.light button{color:#ffffff}
+.rss-icon{vertical-align:-3px;color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="blog.html" data-en="Back to the blog" data-de="Zurueck zum Blog">Back to the blog</a></p>
+<h1><svg class="rss-icon" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.7" fill="currentColor" stroke="none"/></svg> <span data-en="Subscribe via RSS" data-de="Per RSS abonnieren">Subscribe via RSS</span></h1>
+<p data-en="This blog has an RSS feed. Copy this feed URL into your RSS reader and you will see every new post there automatically - no account, no newsletter." data-de="Dieser Blog hat einen RSS-Feed. Kopiere diese Feed-URL in deinen RSS-Reader und du siehst dort jeden neuen Beitrag automatisch - ohne Konto, ohne Newsletter.">This blog has an RSS feed. Copy this feed URL into your RSS reader and you will see every new post there automatically - no account, no newsletter.</p>
+<code id="feed-url">https://theraviranjankr.github.io/feed.xml</code>
+<p><button id="copy-btn" type="button" data-en="Copy feed URL" data-de="Feed-URL kopieren">Copy feed URL</button> <span id="copy-msg" role="status"></span></p>
+<p><strong data-en="How it works:" data-de="So geht es:">How it works:</strong> <span data-en="Open your RSS reader (for example Feedly, Inoreader, NetNewsWire or Thunderbird), choose Add feed / Subscribe, and paste the URL above." data-de="Oeffne deinen RSS-Reader (zum Beispiel Feedly, Inoreader, NetNewsWire oder Thunderbird), waehle Feed hinzufuegen / Abonnieren und fuege die URL oben ein.">Open your RSS reader (for example Feedly, Inoreader, NetNewsWire or Thunderbird), choose Add feed / Subscribe, and paste the URL above.</span></p>
+<p><a href="feed.xml" data-en="Open the raw feed (feed.xml)" data-de="Rohen Feed oeffnen (feed.xml)">Open the raw feed (feed.xml)</a></p>
+</main>
+<script>
+function applyTheme(t){document.documentElement.dataset.theme=t;document.body.classList.toggle('light',t==='light');try{localStorage.setItem('theme',t)}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light')}
+function applyLang(l){document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=l==='de'?el.dataset.de:el.dataset.en});try{localStorage.setItem('lang',l)}catch(e){}}
+function toggleLang(){applyLang(document.documentElement.lang==='de'?'en':'de')}
+try{applyTheme(localStorage.getItem('theme')||'dark');applyLang(localStorage.getItem('lang')||'en')}catch(e){}
+document.getElementById('copy-btn').addEventListener('click',function(){
+var url=document.getElementById('feed-url').textContent.trim();
+var msg=document.getElementById('copy-msg');
+function done(){msg.textContent=document.documentElement.lang==='de'?'Kopiert.':'Copied.'}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){msg.textContent=url})}else{msg.textContent=url}
+});
+</script>
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="cyber-bg.js"></script>
+</body>
+</html>
