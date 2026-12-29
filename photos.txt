@@ -1,0 +1,13 @@
+# Photography gallery - one photo per line:
+#   filename | caption | place / date (optional)
+#
+# 1. Upload the image file to the images/photography/ folder
+#    (GitHub: open that folder -> Add file -> Upload files).
+#    WebP or JPG both work; roughly 1600px wide is plenty.
+# 2. Add one line below per photo, for example:
+#   sunset.webp | Sunset over the Neckar | Heidelberg, June 2026
+#   station.jpg | Night train
+# 3. Commit. The photo appears on photography.html automatically,
+#    in the order listed here. Lines starting with # are ignored.
+#
+# No photos are listed yet, so the page shows "Photos coming soon".

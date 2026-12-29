@@ -6,14 +6,14 @@
    are never intercepted. Bump VERSION to invalidate old caches. */
 'use strict';
 
-var VERSION = 'rk-pwa-v2';
+var VERSION = 'rk-pwa-v3';
 var CORE_CACHE = VERSION;
 var RUNTIME_CACHE = VERSION;
 
 var CORE = [
   '/',
   '/index.html',
-  '/blog.html',
+  '/blog.html','/photography.html','/photos.txt',
   '/projects.html',
   '/subscribe.html',
   '/post.html',
@@ -110,7 +110,7 @@ self.addEventListener('fetch', function (event) {
     return;
   }
   // Blog data and feeds: fresh first so new posts appear immediately.
-  if (/\/(posts\.txt|feed\.xml|sitemap\.xml)$/.test(url.pathname)) {
+  if (/\/(posts\.txt|photos\.txt|feed\.xml|sitemap\.xml)$/.test(url.pathname)) {
     event.respondWith(networkFirst(event));
     return;
   }

@@ -18,6 +18,28 @@
 # [video](https://youtu.be/XXXX)
 # Do NOT paste raw HTML like <img ...> — it is shown as plain text for safety.
 #
+#
+#   Section heading (own line, blank line before and after):
+#   ## My section title
+#   With 3 or more headings the article automatically shows a
+#   "Contents" box linking to each section.
+#
+#   Math equations (LaTeX syntax, rendered with self-hosted KaTeX):
+#   Inline, inside a sentence:  The energy is $E = mc^2$ here.
+#   Display, on its own lines:
+#   $$
+#   \int_0^1 x^2 \, dx = \frac{1}{3}
+#   $$
+#   A single $ for prices stays text ("$5 and $10" is not math).
+#   Write \$ if you ever need a literal dollar sign before math.
+#
+#   Code block with syntax colours and a copy button:
+#   ```python
+#   def hello(name):
+#       print("Hello", name)  # comments inside code are kept
+#   ```
+#   Use ```javascript, ```java, ```bash, ```html, ```css etc. as needed.
+#   Inline code inside a sentence: use `print()` like this.
 # TEMPLATE:
 # My new post title
 # 1 January 2027

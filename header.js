@@ -34,3 +34,17 @@ labels();
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',apply)}else{apply()}
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='langBtn'){setTimeout(labels,60)}});
 })();
+
+/* Skip-to-content link for keyboard users. */
+(function(){function add(){
+if(document.querySelector('.skip-link'))return;
+var main=document.querySelector('main');
+if(main&&!main.id)main.id='main';
+if(main)main.setAttribute('tabindex','-1');
+var a=document.createElement('a');
+a.className='skip-link';a.href='#main';
+function label(){a.textContent=(document.documentElement.lang||'en').indexOf('de')===0?'Zum Inhalt springen':'Skip to content';}
+label();
+document.body.insertBefore(a,document.body.firstChild);
+new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();

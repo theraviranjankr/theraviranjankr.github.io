@@ -245,7 +245,7 @@ var v=parseInt(localStorage.getItem('article-font-step')||'1',10);
 return isNaN(v)?1:Math.max(0,Math.min(FONT_STEPS.length-1,v));}
 function applyFontStep(){
 var step=fontStep();
-document.querySelectorAll('.post-body').forEach(function(el){el.style.fontSize=FONT_STEPS[step]+'%';});
+document.querySelectorAll('.post-body').forEach(function(el){if(!el.querySelector('.post-body'))el.style.fontSize=FONT_STEPS[step]+'%';});
 document.querySelectorAll('.font-size-btn').forEach(function(btn){
 var dir=+btn.getAttribute('data-font-step');
 btn.disabled=(dir<0&&step===0)||(dir>0&&step===FONT_STEPS.length-1);});}
