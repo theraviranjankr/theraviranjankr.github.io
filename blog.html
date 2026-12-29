@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog – Raviranjan Kumar</title>
+<meta name="description" content="Blog of Raviranjan Kumar: computer science, physics, cybersecurity and building in public.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blog – Raviranjan Kumar">
+<meta property="og:description" content="Blog of Raviranjan Kumar: computer science, physics, cybersecurity and building in public.">
+<meta property="og:url" content="https://theraviranjankr.github.io/blog.html">
+<meta property="og:image" content="https://theraviranjankr.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theraviranjankr.github.io/blog.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{--bg:#f6f5f0;--card:#fff;--fg:#17201c;--mut:#5d6a63;--line:#dfe3dc;--acc:#0f6b4f;--on:#fff}
+html[data-theme=dark]{--bg:#0d100e;--card:#171c19;--fg:#e9eee9;--mut:#a7b3ab;--line:#2b332e;--acc:#54d9a5;--on:#06130c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Archivo,"Segoe UI",system-ui,sans-serif;transition:background .3s,color .3s}
+main,nav{max-width:1120px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:1;display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding-top:16px;padding-bottom:8px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
+nav a{color:var(--fg);text-decoration:none;font-weight:650;border-radius:99px;padding:8px 12px}
+nav a:hover{background:var(--card);color:var(--acc)}
+nav .logo{font-weight:820;font-size:1.05rem;padding-left:0}
+nav .sp{flex:1}
+#langBtn,#themeBtn{font:inherit;font-weight:650;min-height:40px;padding:8px 14px;border-radius:99px;background:none;color:var(--fg);border:1px solid var(--line);cursor:pointer}
+h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.02;text-transform:uppercase;margin:48px 0 8px}
+h2{margin:0 0 8px}.mut{color:var(--mut)}.pre{white-space:pre-wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:16px 0;scroll-margin-top:80px;overflow-wrap:anywhere}
+.badge{display:inline-block;background:var(--acc);color:var(--on);border-radius:99px;padding:1px 10px;font-size:.72rem;font-weight:700;vertical-align:2px;margin-right:6px}
+.post-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pbtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:650;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg);text-decoration:none;cursor:pointer}
+.pbtn:hover{border-color:var(--acc);color:var(--acc)}
+.share-menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.giscus{margin-top:16px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:20px 0 32px;color:var(--mut)}
+footer a{color:var(--mut)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+@font-face{font-family:Archivo;src:url(https://fonts.gstatic.com/s/archivo/v19/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLySOxK-vA.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="index.html" aria-label="Home">RK</a><a href="index.html#about" data-en="About" data-de="Über mich">About</a><a href="index.html#projects" data-en="Projects" data-de="Projekte">Projects</a><a href="index.html#skills" data-en="Skills" data-de="Kenntnisse">Skills</a><a href="index.html#experience" data-en="Experience" data-de="Erfahrung">Experience</a><a href="blog.html">Blog</a><a href="index.html#contactH" data-en="Contact" data-de="Kontakt">Contact</a><span class="sp"></span><button id="langBtn" type="button">DE</button><button id="themeBtn" type="button">Light</button></nav>
+<main>
+<h1>Blog</h1>
+<p class="mut" data-en="Posts are in English." data-de="Beiträge sind auf Englisch (EN).">Posts are in English.</p>
+<div id="posts">Loading…</div>
+<footer>© 2026 Raviranjan Kumar · <a href="https://github.com/theraviranjankr">GitHub</a> · <a href="mailto:theraviranjankr1@gmail.com" data-en="Email" data-de="E-Mail">Email</a> · <a href="https://discord.com/users/990243123991040050">Discord</a> · <a href="index.html" data-en="Back to home" data-de="Zur Startseite">Back to home</a></footer>
+</main>
+<script>
+const GISCUS={repo:"theraviranjankr/theraviranjankr.github.io",repoId:"R_kgDOWlf55Q",category:"Blog Comments",categoryId:"DIC_kwDOWlf55c4D0pP1"};
+let lang=localStorage.getItem("lang")||"en",theme=localStorage.getItem("theme")||"dark";
+function labels(){document.querySelectorAll("[data-en]").forEach(el=>{el.textContent=lang==="de"?el.dataset.de:el.dataset.en})}
+function apply(){document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;document.getElementById("langBtn").textContent=lang==="de"?"EN":"DE";document.getElementById("themeBtn").textContent=lang==="de"?(theme==="dark"?"Hell":"Dunkel"):(theme==="dark"?"Light":"Dark");labels();const f=document.querySelector("iframe.giscus-frame");if(f)f.contentWindow.postMessage({giscus:{setConfig:{theme:theme==="dark"?"dark":"light",lang:lang}}},"https://giscus.app")}
+document.getElementById("langBtn").onclick=()=>{lang=lang==="de"?"en":"de";localStorage.setItem("lang",lang);apply()};
+document.getElementById("themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark";localStorage.setItem("theme",theme);apply()};
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc=s=>s.replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isNew=d=>{const t=Date.parse(d);return t&&Date.now()-t<14*864e5};
+fetch("posts.txt").then(r=>r.text()).then(t=>{
+ const posts=t.split(/^===$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const[title,date,...body]=s.split("\n");return{title,date,body:body.join("\n").trim()}});
+ document.getElementById("posts").innerHTML=posts.map(p=>{
+  const id="post-"+slug(p.title),paras=p.body.split(/\n\s*\n/),long=p.body.length>600||paras.length>4;
+  const url=location.origin+location.pathname+"#"+id;
+  return '<article class="card post" id="'+id+'" data-slug="'+slug(p.title)+'" data-title="'+esc(p.title)+'" data-url="'+url+'">'
+  +'<h2>'+(isNew(p.date)?'<span class="badge" data-en="NEW" data-de="NEU">NEW</span>':"")+esc(p.title)+'</h2><div class="mut">'+esc(p.date)+'</div>'
+  +'<p class="pre">'+esc(paras[0]||"")+'</p>'
+  +(long?'<div class="post-rest" hidden>'+paras.slice(1).map(x=>'<p class="pre">'+esc(x)+'</p>').join("")+'</div><button type="button" class="pbtn readmore" aria-expanded="false"><span data-en="Read more" data-de="Weiterlesen">Read more</span></button>':paras.slice(1).map(x=>'<p class="pre">'+esc(x)+'</p>').join(""))
+  +'<div class="post-actions"><button type="button" class="pbtn sharebtn" aria-expanded="false"><span data-en="Share" data-de="Teilen">Share</span></button>'
+  +'<button type="button" class="pbtn commentsbtn" aria-expanded="false"><span data-en="Comments &amp; reactions" data-de="Kommentare &amp; Reaktionen">Comments &amp; reactions</span></button></div>'
+  +'<div class="share-menu" hidden></div><p class="mut share-feedback" aria-live="polite"></p><div class="giscus-box"></div></article>'}).join("")||"No posts yet.";
+ document.querySelectorAll(".post").forEach(art=>{
+  const title=art.dataset.title,url=art.dataset.url,fb=art.querySelector(".share-feedback"),menu=art.querySelector(".share-menu");
+  const readBtn=art.querySelector(".readmore"),rest=art.querySelector(".post-rest");
+  if(readBtn)readBtn.onclick=()=>{const open=rest.hidden;rest.hidden=!open;readBtn.setAttribute("aria-expanded",String(open));const s=readBtn.querySelector("span");s.dataset.en=open?"Read less":"Read more";s.dataset.de=open?"Weniger anzeigen":"Weiterlesen";labels()};
+  menu.innerHTML=(navigator.share?'<button type="button" class="pbtn nativeshare"><span data-en="Share…" data-de="Teilen…">Share…</span></button>':"")
+   +'<button type="button" class="pbtn copylink"><span data-en="Copy link" data-de="Link kopieren">Copy link</span></button>'
+   +'<a class="pbtn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(title+" "+url)+'">X</a>'
+   +'<a class="pbtn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(title+" "+url)+'">WhatsApp</a>'
+   +'<a class="pbtn" target="_blank" rel="noopener" href="https://t.me/share/url?url='+encodeURIComponent(url)+"&text="+encodeURIComponent(title)+'">Telegram</a>';
+  const shareBtn=art.querySelector(".sharebtn");
+  shareBtn.onclick=()=>{menu.hidden=!menu.hidden;shareBtn.setAttribute("aria-expanded",String(!menu.hidden))};
+  const native=menu.querySelector(".nativeshare");if(native)native.onclick=()=>navigator.share({title:title,url:url}).catch(()=>{});
+  menu.querySelector(".copylink").onclick=async()=>{try{await navigator.clipboard.writeText(url);fb.textContent=lang==="de"?"Link kopiert":"Link copied"}catch(e){fb.textContent=url}};
+  const cBtn=art.querySelector(".commentsbtn"),box=art.querySelector(".giscus-box");
+  cBtn.onclick=()=>{
+   document.querySelectorAll(".giscus-box").forEach(b=>{if(b!==box)b.innerHTML=""});
+   document.querySelectorAll(".commentsbtn").forEach(b=>{if(b!==cBtn)b.setAttribute("aria-expanded","false")});
+   if(box.innerHTML){box.innerHTML="";cBtn.setAttribute("aria-expanded","false");return}
+   cBtn.setAttribute("aria-expanded","true");
+   const s=document.createElement("script");s.src="https://giscus.app/client.js";
+   s.dataset.repo=GISCUS.repo;s.dataset.repoId=GISCUS.repoId;s.dataset.category=GISCUS.category;s.dataset.categoryId=GISCUS.categoryId;
+   s.dataset.mapping="specific";s.dataset.term=art.dataset.slug;s.dataset.strict="0";s.dataset.reactionsEnabled="1";
+   s.dataset.emitMetadata="0";s.dataset.inputPosition="bottom";s.dataset.theme=theme==="dark"?"dark":"light";
+   s.dataset.lang=lang;s.dataset.loading="lazy";s.crossOrigin="anonymous";s.async=true;
+   box.append(s)};
+  if(location.hash==="#"+art.id){if(readBtn&&rest&&rest.hidden)readBtn.click();setTimeout(()=>art.scrollIntoView(),50)}
+ });
+ apply();
+}).catch(()=>{document.getElementById("posts").textContent="Could not load posts."});
+apply();
+</script>
+</body>
+</html>
