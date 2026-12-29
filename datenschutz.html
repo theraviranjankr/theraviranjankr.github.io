@@ -89,7 +89,7 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 <p>This privacy policy will be updated if the website or the legal situation changes. The version published here applies.</p>
 </section>
 </main>
-<footer>© 2026 Raviranjan Kumar</footer>
+<footer>© <span id="yr"></span><script>document.getElementById('yr').textContent=new Date().getFullYear();</script> Raviranjan Kumar</footer>
 <script src="cyber-bg.js" defer></script>
 <script>
 var lang=localStorage.getItem('lang')||'de';
