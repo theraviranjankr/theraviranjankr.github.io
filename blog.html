@@ -12,8 +12,7 @@
 <meta property="og:image" content="https://theraviranjankr.github.io/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://theraviranjankr.github.io/blog.html">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="blog-media.css">
-<script>if(location.hash.indexOf('#post-')===0){location.replace('post.html?post='+encodeURIComponent(location.hash.slice(6)))}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><script>if(location.hash.indexOf('#post-')===0){location.replace('post.html?post='+encodeURIComponent(location.hash.slice(6)))}</script>
 <style>
 :root{--bg:#f2efe6;--card:#fffdf8;--fg:#16211b;--mut:#3d4f45;--line:#b3c2b5;--acc:#0a5a40;--on:#fff}
 html[data-theme="dark"]{--bg:#0d100e;--card:#171c19;--fg:#e9eee9;--mut:#a7b3ab;--line:#2b332e;--acc:#54d9a5;--on:#06130c}
@@ -48,7 +47,12 @@ h2.older{font-size:1.25rem;margin:34px 0 14px}
 footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px solid var(--line);font-size:.9rem;position:relative;z-index:1}
 @media(max-width:640px){nav{flex-wrap:wrap;justify-content:center;gap:8px 14px;padding:10px 12px}.logo{width:100%;text-align:center;margin:0}nav a{font-size:.88rem}.pill{padding:5px 10px}main{padding:26px 16px 56px}.old{flex-direction:column;gap:4px}}
 </style>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
 <link rel="stylesheet" href="light-mode.css">
+<link rel="stylesheet" href="blog-media.css">
+<style>/*perf: reserve final layout, keep above-fold visible*/body>nav:not(.rk-nav){display:none!important}main>footer:not(.rk-footer),body>footer:not(.rk-footer){display:none!important}.hero.reveal,.hero .reveal,.stats.reveal,.stats .reveal{opacity:1!important;transform:none!important;transition:none!important}main>.hero,main>.stats{animation:none!important}.hero img.casual{display:none!important}img.casual{aspect-ratio:700/1105;height:auto}#posts,.t-blog{min-height:220px}</style>
 </head>
 <body>
 <nav>
@@ -66,7 +70,7 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 <div id="posts"><p class="sub">Loading posts...</p></div>
 </main>
 <footer>&copy; <span id="yr"></span> Raviranjan Kumar</footer>
-<script src="cyber-bg.js" defer></script><script src="blog-media.js"></script>
+<script src="cyber-bg.js" defer></script><script defer src="blog-media.js"></script>
 <script>
 var lang=localStorage.getItem('lang')||'en';
 var theme=localStorage.getItem('theme')||'dark';
@@ -93,5 +97,5 @@ fetch('posts.txt',{cache:'no-cache'}).then(function(r){return r.text()}).then(fu
 </script>
 </body>
 </html>
-<link rel="stylesheet" href="footer.css"><script src="footer.js"></script>
-<link rel="stylesheet" href="header.css"><script src="header.js"></script>
+<script defer src="footer.js"></script>
+<script defer src="header.js"></script>

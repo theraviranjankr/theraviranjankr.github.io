@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blog post - Raviranjan Kumar</title>
 <meta name="description" content="A blog post by Raviranjan Kumar.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="blog-media.css">
-<style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><style>
 :root{--bg:#f2efe6;--card:#fffdf8;--fg:#16211b;--mut:#3d4f45;--line:#b3c2b5;--acc:#0a5a40;--on:#fff}
 html[data-theme="dark"]{--bg:#0d100e;--card:#171c19;--fg:#e9eee9;--mut:#a7b3ab;--line:#2b332e;--acc:#54d9a5;--on:#06130c}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.65;transition:background .3s,color .3s}
@@ -36,7 +35,12 @@ h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.15;margin:0 0 14px;letter-sp
 footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px solid var(--line);font-size:.9rem;position:relative;z-index:1}
 @media(max-width:640px){nav{flex-wrap:wrap;justify-content:center;gap:8px 14px;padding:10px 12px}.logo{width:100%;text-align:center;margin:0}nav a{font-size:.88rem}.pill{padding:5px 10px}main{padding:24px 18px 56px}}
 </style>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
 <link rel="stylesheet" href="light-mode.css">
+<link rel="stylesheet" href="blog-media.css">
+<style>/*perf: reserve final layout, keep above-fold visible*/body>nav:not(.rk-nav){display:none!important}main>footer:not(.rk-footer),body>footer:not(.rk-footer){display:none!important}.hero.reveal,.hero .reveal,.stats.reveal,.stats .reveal{opacity:1!important;transform:none!important;transition:none!important}main>.hero,main>.stats{animation:none!important}.hero img.casual{display:none!important}img.casual{aspect-ratio:700/1105;height:auto}#posts,.t-blog{min-height:220px}</style>
 </head>
 <body>
 <nav>
@@ -50,7 +54,7 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 </nav>
 <main id="main"><p id="loading">Loading post...</p></main>
 <footer>&copy; <span id="yr"></span> Raviranjan Kumar</footer>
-<script src="cyber-bg.js" defer></script><script src="blog-media.js"></script>
+<script src="cyber-bg.js" defer></script><script defer src="blog-media.js"></script>
 <script>
 var lang=localStorage.getItem('lang')||'en';
 var theme=localStorage.getItem('theme')||'dark';
@@ -79,6 +83,6 @@ fetch('posts.txt',{cache:'no-cache'}).then(function(r){return r.text()}).then(fu
 </script>
 </body>
 </html>
-<link rel="stylesheet" href="footer.css"><script src="footer.js"></script>
-<link rel="stylesheet" href="header.css"><script src="header.js"></script>
+<script defer src="footer.js"></script>
+<script defer src="header.js"></script>
 <script>(function(){var orig=loadGiscus;loadGiscus=function(){var box=document.getElementById('giscus');if(!box)return;var de=(typeof lang!=='undefined'&&lang==='de');box.innerHTML='<button type="button" id="loadComments" class="pill" style="padding:10px 18px">'+(de?'Kommentare laden':'Load comments')+'</button><p class="sub" style="margin-top:10px">'+(de?'Erst nach dem Klick werden Daten an giscus/GitHub übermittelt. Siehe Datenschutzerklärung.':'Data is only sent to giscus/GitHub after you click. See the privacy policy.')+'</p>';document.getElementById('loadComments').onclick=function(){orig()}}})();</script>

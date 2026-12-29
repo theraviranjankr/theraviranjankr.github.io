@@ -9,7 +9,7 @@
 <meta property="og:title" content="Raviranjan Kumar – Portfolio">
 <meta property="og:description" content="Portfolio of Raviranjan Kumar: math, physics, computer science and cybersecurity.">
 <meta property="og:url" content="https://theraviranjankr.github.io/">
-<meta property="og:image" content="https://theraviranjankr.github.io/review.png">
+<meta property="og:image" content="https://theraviranjankr.github.io/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Raviranjan Kumar – Portfolio">
@@ -174,6 +174,12 @@ nav .sp{flex:1}
 .share-menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .readmore{margin-top:6px}
 </style>
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="light-mode.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/archivo/v19/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLySOxK-vA.woff2">
+<style>/*perf: reserve final layout, keep above-fold visible*/body>nav:not(.rk-nav){display:none!important}main>footer:not(.rk-footer),body>footer:not(.rk-footer){display:none!important}.hero.reveal,.hero .reveal,.stats.reveal,.stats .reveal{opacity:1!important;transform:none!important;transition:none!important}main>.hero,main>.stats{animation:none!important}.hero img.casual{display:none!important}img.casual{aspect-ratio:700/1105;height:auto}#posts,.t-blog{min-height:220px}</style>
 </head>
 <body>
 <nav><a class="logo" href="#" aria-label="Home">RK</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#blog">Blog</a><a href="#contactH">Contact</a><span class="sp"></span><button id="langBtn" type="button">DE</button><button id="themeBtn" type="button">Light</button></nav>
@@ -185,7 +191,7 @@ nav .sp{flex:1}
 <p class="term" id="term" aria-hidden="true"></p>
 <p>I am Raviranjan Kumar, a mathematics and physics enthusiast doing my Bachelor's in Bavaria, Germany. I love solving hard problems and sharing what I learn.</p>
 <p><a class="btn primary" href="#projects">View Projects</a><a class="btn ghost" href="#blog">Blog</a><a class="btn ghost" href="https://github.com/theraviranjankr">GitHub</a><a class="btn ghost" href="cv.pdf">Download CV</a></p>
-</div><img class="casual" src="photo.jpg" alt="Portrait of Raviranjan Kumar"></div>
+</div><img class="casual" src="photo-500.webp" srcset="photo-250.webp 250w, photo-500.webp 500w" sizes="240px" width="700" height="1105" loading="lazy" decoding="async" fetchpriority="low" alt="Portrait of Raviranjan Kumar"></div>
 <div class="stats">
 <div class="stat"><b>C1</b><span>German (DSH-2)</span></div>
 <div class="stat"><b>4 yrs</b><span>Physics tutor at Chegg</span></div>
@@ -275,9 +281,9 @@ const DE={
 let lang=localStorage.getItem("lang")||"en",theme=localStorage.getItem("theme")||"dark";
 const orig=new WeakMap();
 function walk(n){if(n.nodeType===3){const t=n.textContent.trim();if(t){if(!orig.has(n))orig.set(n,n.textContent);const en=orig.get(n).trim();if(lang==="de"&&DE[en])n.textContent=orig.get(n).replace(en,DE[en]);else n.textContent=orig.get(n)}}else if(n.nodeType===1&&n.tagName!=="SCRIPT"&&n.tagName!=="STYLE"){if(n.id==="posts"){n.querySelectorAll(".badge,summary").forEach(walk);return}for(const c of n.childNodes)walk(c)}}
-function apply(){document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;document.getElementById("langBtn").textContent=lang==="de"?"EN":"DE";document.getElementById("themeBtn").textContent=lang==="de"?(theme==="dark"?"Hell":"Dunkel"):(theme==="dark"?"Light":"Dark");walk(document.body);dispatchEvent(new Event("langchange"))}
-document.getElementById("langBtn").onclick=()=>{lang=lang==="de"?"en":"de";localStorage.setItem("lang",lang);apply()};
-document.getElementById("themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark";localStorage.setItem("theme",theme);apply()};
+function apply(){document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;(document.getElementById("langBtn")||{}).textContent=lang==="de"?"EN":"DE";(document.getElementById("themeBtn")||{}).textContent=lang==="de"?(theme==="dark"?"Hell":"Dunkel"):(theme==="dark"?"Light":"Dark");walk(document.body);dispatchEvent(new Event("langchange"))}
+(document.getElementById("langBtn")||{}).onclick=()=>{lang=lang==="de"?"en":"de";localStorage.setItem("lang",lang);apply()};
+(document.getElementById("themeBtn")||{}).onclick=()=>{theme=theme==="dark"?"light":"dark";localStorage.setItem("theme",theme);apply()};
 const WORDS={en:["study","teach","code","secure","share"],de:["lernen","lehren","programmieren","absichern","teilen"]};
 let wi=0,ci=0,del=false;
 (function type(){const el=document.getElementById("term");if(!el)return;const pre=lang==="de"?"$ Ich liebe es zu ":"$ I love to ";const w=WORDS[lang][wi%WORDS[lang].length];el.textContent=pre+w.slice(0,ci);let wait=del?40:90;if(!del&&ci===w.length){wait=1400;del=true}else if(del&&ci===0){del=false;wi++}ci+=del?-1:1;setTimeout(type,wait)})();
@@ -505,8 +511,7 @@ setTimeout(teaser,700);setTimeout(teaser,2000);
 }
 </style>
 </style>
-<link rel="stylesheet" href="light-mode.css">
 <script>(function(){function fix(){document.querySelectorAll('a[href*="blog.html#post-"]').forEach(function(a){var m=a.getAttribute('href').match(/#post-(.+)$/);if(m)a.href='post.html?post='+m[1]});document.querySelectorAll('.t-blog article,.t-blog .tile,#blog-teaser article').forEach(function(el){if(/HOW TO WRITE A POST/i.test(el.textContent))el.remove()})}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});setTimeout(fix,600);setTimeout(fix,2100)})();</script>
 <script>(function(){function fix(){document.querySelectorAll('.t-blog article').forEach(function(el){if(/HOW TO WRITE/i.test(el.textContent))el.remove()})}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true})})();</script>
-<link rel="stylesheet" href="footer.css"><script src="footer.js"></script>
-<link rel="stylesheet" href="header.css"><script src="header.js"></script>
+<script defer src="footer.js"></script>
+<script defer src="header.js"></script>

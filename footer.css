@@ -11,3 +11,5 @@ footer .qlinks a{color:var(--mut);padding:6px 9px;border-radius:8px}
 footer .qlinks a:hover{color:var(--tx,var(--fg));background:var(--card)}
 @media(max-width:640px){footer{padding:28px 14px 22px}footer .icons{gap:8px}footer .qlinks{gap:2px}}
 @media (prefers-reduced-motion:reduce){footer .icon-btn{transition:none}footer .icon-btn:hover{transform:none}}
+
+:focus-visible{outline:2px solid #2fd48c;outline-offset:2px}
