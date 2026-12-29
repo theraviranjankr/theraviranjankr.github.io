@@ -41,3 +41,10 @@ Write here...
 ```
 - `post.html` - single article page, auto-generated from `posts.txt` (example: `post.html?post=my-post-title`); clicking a post opens it alone, with share buttons and giscus comments/reactions
 - `light-mode.css` - shared light-mode contrast fixes for all pages (dark mode unchanged)
+
+## Legal pages
+
+- `impressum.html` — legal notice (§ 5 DDG), linked in the footer of every page.
+- `datenschutz.html` — privacy policy (GDPR), linked in the footer of every page.
+
+
