@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Telegram Assistant Bot chat illustration">
+<rect width="800" height="450" rx="24" fill="#0d100e"/>
+<rect x="190" y="35" width="420" height="380" rx="24" fill="#171c19" stroke="#2a332e"/>
+<circle cx="240" cy="82" r="24" fill="#0a5a40"/><text x="240" y="92" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#fff">R</text>
+<text x="280" y="78" font-family="Arial" font-size="22" font-weight="bold" fill="#e9efeb">Telegram Assistant Bot</text>
+<text x="280" y="104" font-family="Arial" font-size="15" fill="#54d9a5">bot</text>
+<rect x="430" y="130" width="140" height="42" rx="16" fill="#0a5a40"/><text x="500" y="157" text-anchor="middle" font-family="Arial" font-size="18" fill="#fff">/start</text>
+<rect x="225" y="190" width="300" height="66" rx="16" fill="#232a26"/><text x="245" y="218" font-family="Arial" font-size="17" fill="#e9efeb">Hello! How can I help</text><text x="245" y="242" font-family="Arial" font-size="17" fill="#e9efeb">you today?</text>
+<rect x="390" y="274" width="180" height="42" rx="16" fill="#0a5a40"/><text x="480" y="301" text-anchor="middle" font-family="Arial" font-size="17" fill="#fff">Wort des Tages</text>
+<rect x="225" y="334" width="170" height="44" rx="12" fill="none" stroke="#54d9a5"/><text x="310" y="362" text-anchor="middle" font-family="Arial" font-size="16" fill="#54d9a5">Grammar quiz</text>
+<rect x="410" y="334" width="160" height="44" rx="12" fill="none" stroke="#54d9a5"/><text x="490" y="362" text-anchor="middle" font-family="Arial" font-size="16" fill="#54d9a5">German levels</text>
+</svg>

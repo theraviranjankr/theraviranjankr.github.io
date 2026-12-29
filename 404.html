@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Page not found – Raviranjan Kumar</title>
+<meta name="description" content="This page could not be found on Raviranjan Kumar's portfolio.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="light-mode.css">
+<style>
+:root{--bg:#f2efe6;--card:#fbf9f2;--ink:#17201b;--muted:#4c5a52;--acc:#0a5a40;--on:#fff;--line:#d8d2c2}
+html[data-theme="dark"]{--bg:#0d100e;--card:#171c19;--ink:#e9efeb;--muted:#a7b3ac;--acc:#54d9a5;--on:#06130c;--line:#2a332e}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 5vw}
+main{max-width:760px;margin:0 auto;padding:5.2rem 1.25rem 4rem;text-align:center}
+.code{font-size:5rem;font-weight:800;line-height:1;color:var(--acc);margin:0}
+h1{margin:.5rem 0}p{color:var(--muted)}
+.actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.75rem}
+.btn{display:inline-block;padding:.7rem 1.4rem;border-radius:10px;background:var(--acc);color:var(--on);text-decoration:none;font-weight:600}
+.btn.secondary{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+</style>
+<script>(function(){var t='dark',l='en';try{t=localStorage.getItem('theme')||'dark';l=localStorage.getItem('lang')||'en';}catch(e){}document.documentElement.setAttribute('data-theme',t);document.documentElement.lang=l;window.__lang=l;window.__theme=t;})();</script>
+</head>
+<body>
+<nav><a class="brand" href="index.html">RK</a><div class="links"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="blog.html">Blog</a><button id="langBtn" type="button">DE</button><button id="themeBtn" type="button">☀️</button></div></nav>
+<main>
+<p class="code">404</p>
+<h1 data-en="Page not found" data-de="Seite nicht gefunden">Page not found</h1>
+<p data-en="Sorry, the page you are looking for does not exist or has moved." data-de="Entschuldigung, die gesuchte Seite existiert nicht oder wurde verschoben.">Sorry, the page you are looking for does not exist or has moved.</p>
+<div class="actions">
+<a class="btn" href="index.html" data-en="Go to homepage" data-de="Zur Startseite">Go to homepage</a>
+<a class="btn secondary" href="blog.html" data-en="Read the blog" data-de="Zum Blog">Read the blog</a>
+</div>
+</main>
+<script>
+(function(){var lang=window.__lang||'en',theme=window.__theme||'dark';
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=(lang==='de'&&e.dataset.de)?e.dataset.de:e.dataset.en;});var b=document.getElementById('langBtn');if(b)b.textContent=lang==='de'?'EN':'DE';}
+function applyTheme(){document.documentElement.setAttribute('data-theme',theme);var b=document.getElementById('themeBtn');if(b)b.textContent=theme==='dark'?'☀️':'🌙';}
+document.addEventListener('DOMContentLoaded',function(){applyLang();applyTheme();
+var lb=document.getElementById('langBtn');if(lb)lb.addEventListener('click',function(){lang=lang==='de'?'en':'de';try{localStorage.setItem('lang',lang);}catch(e){}applyLang();});
+var tb=document.getElementById('themeBtn');if(tb)tb.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';try{localStorage.setItem('theme',theme);}catch(e){}applyTheme();});});})();
+</script>
+<script src="header.js" defer></script>
+<script src="footer.js" defer></script>
+</body>
+</html>

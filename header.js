@@ -22,7 +22,7 @@ nav.innerHTML='<a class="brand" href="index.html" aria-label="Raviranjan Kumar -
 +'<a href="projects.html"'+active('projects.html')+' data-en="Projects" data-de="Projekte">Projects</a>'
 +'<a href="index.html#skills" data-en="Skills" data-de="Kenntnisse">Skills</a>'
 +'<a href="index.html#experience" data-en="Experience" data-de="Erfahrung">Experience</a>'
-+'<a href="blog.html"'+(page==='blog.html'||page==='post.html'?' class="active" aria-current="page"':'')+'>Blog</a>'
++'<a href="blog.html"'+(page==='blog.html'||(page==='post.html'||location.pathname.indexOf('/posts/')!==-1)?' class="active" aria-current="page"':'')+'>Blog</a>'
 +'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>'
 +'</div><div class="htoggles"></div>';
 old.parentNode.replaceChild(nav,old);
