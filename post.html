@@ -41,7 +41,7 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 <body>
 <nav>
 <a class="logo" href="index.html">Raviranjan Kumar</a>
-<a href="index.html#about" data-en="About" data-de="Ueber mich">About</a>
+<a href="index.html#about" data-en="About" data-de="Über mich">About</a>
 <a href="projects.html" data-en="Projects" data-de="Projekte">Projects</a>
 <a href="blog.html">Blog</a>
 <a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>
@@ -55,7 +55,7 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 var lang=localStorage.getItem('lang')||'en';
 var theme=localStorage.getItem('theme')||'dark';
 var post=null;
-var T={en:{back:'\u2190 Back to blog',by:'By',share:'Share',copy:'Copy link',copied:'Link copied!',comments:'Comments & reactions',csub:'Sign in with GitHub to comment or react.',nf:'Post not found',nfp:'Sorry, this post does not exist or may have moved.',loading:'Loading post...'},de:{back:'\u2190 Zurueck zum Blog',by:'Von',share:'Teilen',copy:'Link kopieren',copied:'Link kopiert!',comments:'Kommentare & Reaktionen',csub:'Mit GitHub anmelden, um zu kommentieren oder zu reagieren.',nf:'Beitrag nicht gefunden',nfp:'Dieser Beitrag existiert nicht oder wurde verschoben.',loading:'Beitrag wird geladen...'}};
+var T={en:{back:'\u2190 Back to blog',by:'By',share:'Share',copy:'Copy link',copied:'Link copied!',comments:'Comments & reactions',csub:'Sign in with GitHub to comment or react.',nf:'Post not found',nfp:'Sorry, this post does not exist or may have moved.',loading:'Loading post...'},de:{back:'\u2190 Zurück zum Blog',by:'Von',share:'Teilen',copy:'Link kopieren',copied:'Link kopiert!',comments:'Kommentare & Reaktionen',csub:'Mit GitHub anmelden, um zu kommentieren oder zu reagieren.',nf:'Beitrag nicht gefunden',nfp:'Dieser Beitrag existiert nicht oder wurde verschoben.',loading:'Beitrag wird geladen...'}};
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function slugify(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 function parsePosts(txt){txt=txt.split('\n').filter(function(l){return l.trim()[0]!=='#'}).join('\n');return txt.split(/^===$/m).map(function(b){return b.trim()}).filter(Boolean).map(function(b){var lines=b.split('\n');var title=(lines[0]||'').trim();var date='';var start=1;if(lines[1]&&/^(\d{1,2}\s+\w+\s+\d{4}|\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4})$/.test(lines[1].trim())){date=lines[1].trim();start=2}return{title:title,date:date,slug:slugify(title),paras:lines.slice(start).join('\n').split(/\n\s*\n/).map(function(p){return p.trim()}).filter(Boolean)}}).filter(function(p){return p.title})}
