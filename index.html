@@ -164,6 +164,15 @@ nav .sp{flex:1}
 #home>.t-projects #projList{grid-template-columns:1fr}
 @media(min-width:860px){#home>.t-projects #projList{grid-template-columns:1fr 1fr}}
 </style>
+<style id="blogx">
+.post{scroll-margin-top:80px}
+.post-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pbtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:650;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg);text-decoration:none;cursor:pointer;margin:0}
+.pbtn:hover{border-color:var(--acc);color:var(--acc)}
+.pbtn[aria-pressed="true"]{color:#e0245e;border-color:#e0245e}
+.share-menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.readmore{margin-top:6px}
+</style>
 </head>
 <body>
 <nav><a class="logo" href="#" aria-label="Home">RK</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#blog">Blog</a><a href="#contactH">Contact</a><span class="sp"></span><button id="langBtn" type="button">DE</button><button id="themeBtn" type="button">Light</button></nav>
@@ -215,10 +224,11 @@ nav .sp{flex:1}
 <div id="posts">Loading…</div>
 <h2 id="contactH">Contact</h2>
 <ul>
-<li><strong>Email</strong> <a href="mailto:theraviranjankr@gmail.com">theraviranjankr@gmail.com</a></li>
+<li><strong>Email</strong> <a href="mailto:theraviranjankr1@gmail.com">theraviranjankr1@gmail.com</a></li>
 <li><strong>GitHub</strong> <a href="https://github.com/theraviranjankr">github.com/theraviranjankr</a></li>
+<li><strong>Discord</strong> <a href="https://discord.com/users/990243123991040050">Message me</a></li>
 </ul>
-<footer>© 2026 Raviranjan Kumar · <a href="https://github.com/theraviranjankr">GitHub</a> · <a href="mailto:theraviranjankr@gmail.com">Email</a> · <a href="#">Back to top</a></footer>
+<footer>© 2026 Raviranjan Kumar · <a href="https://github.com/theraviranjankr">GitHub</a> · <a href="mailto:theraviranjankr1@gmail.com">Email</a> · <a href="https://discord.com/users/990243123991040050">Discord</a> · <a href="#">Back to top</a></footer>
 </main>
 <script>
 const DE={
@@ -263,7 +273,7 @@ document.getElementById("themeBtn").onclick=()=>{theme=theme==="dark"?"light":"d
 const WORDS={en:["study","teach","code","secure","share"],de:["lernen","lehren","programmieren","absichern","teilen"]};
 let wi=0,ci=0,del=false;
 (function type(){const el=document.getElementById("term");if(!el)return;const pre=lang==="de"?"$ Ich liebe es zu ":"$ I love to ";const w=WORDS[lang][wi%WORDS[lang].length];el.textContent=pre+w.slice(0,ci);let wait=del?40:90;if(!del&&ci===w.length){wait=1400;del=true}else if(del&&ci===0){del=false;wi++}ci+=del?-1:1;setTimeout(type,wait)})();
-const ICONS={"Email":'M2 5h20v14H2z M3 6l9 7 9-7',"GitHub":'M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z'};
+const ICONS={"Email":'M2 5h20v14H2z M3 6l9 7 9-7',"GitHub":'M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z',"Discord":'M18.6 5.3A16 16 0 0 0 14.6 4l-.2.4a13 13 0 0 1 3.6 1.8 12.6 12.6 0 0 0-11.9 0A13 13 0 0 1 9.7 4.4L9.5 4a16 16 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.5a16.2 16.2 0 0 0 4.9 2.5l.8-1.3a10.4 10.4 0 0 1-1.7-.8l.4-.3a11.6 11.6 0 0 0 10.3 0l.4.3c-.5.3-1.1.6-1.7.8l.8 1.3a16.2 16.2 0 0 0 4.9-2.5c.4-4.3-.7-8-3-11.2zM8.7 14.4c-1 0-1.7-.9-1.7-1.9s.8-1.9 1.7-1.9 1.8.9 1.7 1.9c0 1-.8 1.9-1.7 1.9zm6.6 0c-1 0-1.7-.9-1.7-1.9s.8-1.9 1.7-1.9 1.8.9 1.7 1.9c0 1-.7 1.9-1.7 1.9z'};
 function icons(){document.querySelectorAll("#home>.t-contact li").forEach(li=>{const name=li.querySelector("strong")?.textContent.trim();const a=li.querySelector("a");if(!name||!a||!ICONS[name]||a.querySelector("svg"))return;const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",ICONS[name]);s.append(p);a.prepend(s)})}
 function tiles(){const home=document.getElementById("home");[...home.querySelectorAll(":scope>h2")].forEach(h=>{const sec=document.createElement("section");sec.className="tile t-"+(h.id||"").replace(/H$/,"").toLowerCase();h.before(sec);sec.append(h);let n=sec.nextSibling;while(n&&!(n.nodeType===1&&n.tagName==="H2")){const nx=n.nextSibling;sec.append(n);n=nx}});icons()}
 tiles();
@@ -281,17 +291,6 @@ function score(v){let s=0;if(v.length>=8)s++;if(v.length>=12)s++;if(/[a-z]/.test
 function show(){const v=inp.value,de=document.documentElement.lang==="de";if(!v){out.textContent="";fill.style.width="0";return}const s=score(v),labels=de?["Sehr schwach","Schwach","Okay","Gut","Stark","Sehr stark"]:["Very weak","Weak","Okay","Good","Strong","Very strong"];const tips=[];if(v.length<12)tips.push(de?"mindestens 12 Zeichen":"use 12+ characters");if(!(/[a-z]/.test(v)&&/[A-Z]/.test(v)))tips.push(de?"Groß- und Kleinschreibung mischen":"mix upper and lower case");if(!/\d/.test(v))tips.push(de?"eine Ziffer hinzufügen":"add a digit");if(!/[^A-Za-z0-9]/.test(v))tips.push(de?"ein Sonderzeichen hinzufügen":"add a symbol");out.textContent=(de?"Stärke: ":"Strength: ")+labels[s]+(tips.length?" — "+tips.join(", ")+".":".");fill.style.width=(s/5*100)+"%"}
 inp.addEventListener("input",show);addEventListener("langchange",show)})();
 </script>
-</body>
-</html>
-<style id="blogx">
-.post{scroll-margin-top:80px}
-.post-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.pbtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:650;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg);text-decoration:none;cursor:pointer;margin:0}
-.pbtn:hover{border-color:var(--acc);color:var(--acc)}
-.pbtn[aria-pressed="true"]{color:#e0245e;border-color:#e0245e}
-.share-menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.readmore{margin-top:6px}
-</style>
 <script>
 (function(){
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -349,3 +348,5 @@ const posts=document.getElementById("posts");
 if(posts){new MutationObserver(enhance).observe(posts,{childList:true});enhance()}
 })();
 </script>
+</body>
+</html>
