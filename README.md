@@ -48,3 +48,8 @@ Write here...
 - `datenschutz.html` — privacy policy (GDPR), linked in the footer of every page.
 
 
+## Automatic sitemap
+
+When `posts.txt` changes on `main`, the GitHub Action `.github/workflows/update-sitemap.yml` regenerates `sitemap.xml` (homepage, projects, blog, every article `post.html?post=<slug>`, Impressum, Datenschutz) and commits it back only if it changed. So posting is fully automatic: edit `posts.txt`, commit, and the blog list, article page and sitemap update themselves. Google/Bing discover new posts via the sitemap and blog links; indexing still takes days.
+
+
