@@ -9,7 +9,7 @@
 <meta property="og:title" content="Raviranjan Kumar – Portfolio">
 <meta property="og:description" content="Portfolio of Raviranjan Kumar: math, physics, computer science and cybersecurity.">
 <meta property="og:url" content="https://theraviranjankr.github.io/">
-<meta property="og:image" content="https://theraviranjankr.github.io/preview.png">
+<meta property="og:image" content="https://theraviranjankr.github.io/review.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Raviranjan Kumar – Portfolio">
@@ -188,6 +188,13 @@ nav .sp{flex:1}
 <div class="stats">
 <div class="stat"><b>C1</b><span>German (DSH-2)</span></div>
 <div class="stat"><b>4 yrs</b><span>Physics tutor at Chegg</span></div>
+
+<style id="desktop-wide">
+@media(min-width:900px){main,nav{max-width:1240px;padding-left:32px;padding-right:32px}main{padding-top:28px;padding-bottom:40px}#home{gap:20px}.tile{padding:28px}.hero{column-gap:56px}.hero h1{font-size:clamp(2.6rem,4.5vw,3.6rem)}.hero .casual{max-width:300px}h2{margin-top:6px}#posts{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}.stats{gap:16px}footer{max-width:1240px;margin-left:auto;margin-right:auto}}
+</style>
+<script>
+(function(){function fix(){document.querySelectorAll('a[href="#contactH"]').forEach(function(a){a.setAttribute('href','#contact')});document.querySelectorAll('a[href="#projects"]').forEach(function(a){a.setAttribute('href','projects.html')});document.querySelectorAll('footer a[href^="mailto:"]').forEach(function(a){if(a.textContent.indexOf('@')>-1)a.remove()})}function teaser(){var list=document.getElementById('projList');if(!list||list.dataset.teaser)return;list.dataset.teaser='1';var de=document.documentElement.lang==='de'||localStorage.getItem('lang')==='de';list.innerHTML='<div class="card"><h3>Password Strength Checker <span class="badge">NEW</span></h3><p>'+(de?'Live-Demo: Prüft, wie stark ein Passwort ist – direkt im Browser.':'Live demo: checks how strong a password is, right in your browser.')+'</p></div><div class="card"><h3>Telegram Assistant Bot <span class="badge">NEW</span></h3><p>'+(de?'Live-Bot für die German-Notes-Community: Willkommensnachrichten, Level-Tags und wöchentliches Grammatik-Quiz.':'Live bot for the German Notes community: welcome messages, level tags and a weekly grammar quiz.')+'</p></div><p style="grid-column:1/-1;margin:4px 0 0"><a class="btn primary" href="projects.html">'+(de?'Alle Projekte ansehen →':'View all projects →')+'</a></p>'}fix();teaser();document.addEventListener('langchange',function(){var l=document.getElementById('projList');if(l)delete l.dataset.teaser;fix();teaser()});var lb=document.getElementById('langBtn');if(lb)lb.addEventListener('click',function(){setTimeout(function(){var l=document.getElementById('projList');if(l)delete l.dataset.teaser;fix();teaser()},60)})})();
+</script>
 <div class="stat"><b>2</b><span>Projects built</span></div>
 <div class="stat"><b>3rd</b><span>Planspiel Börse</span></div>
 </div>
@@ -452,3 +459,6 @@ setTimeout(teaser,700);setTimeout(teaser,2000);
 
 <style>@media(max-width:640px){.hero{text-align:center}.hero h1{text-align:center}.hero .row,.hero .stats{justify-content:center}.hero p{margin-left:auto;margin-right:auto}}</style>
 </style>
+<script>
+(function(){function fix(){document.querySelectorAll('a[href="#contactH"]').forEach(function(a){a.setAttribute('href','#contact')});document.querySelectorAll('a[href="#projects"]').forEach(function(a){a.setAttribute('href','projects.html')});document.querySelectorAll('footer a[href^="mailto:"]').forEach(function(a){if(a.textContent.indexOf('@')>-1)a.remove()})}function teaser(){var list=document.getElementById('projList');if(!list||list.dataset.teaser)return;list.dataset.teaser='1';var de=document.documentElement.lang==='de'||localStorage.getItem('lang')==='de';list.innerHTML='<div class="card"><h3>Password Strength Checker <span class="badge">NEW</span></h3><p>'+(de?'Live-Demo: Prüft, wie stark ein Passwort ist – direkt im Browser.':'Live demo: checks how strong a password is, right in your browser.')+'</p></div><div class="card"><h3>Telegram Assistant Bot <span class="badge">NEW</span></h3><p>'+(de?'Live-Bot für die German-Notes-Community: Willkommensnachrichten, Level-Tags und wöchentliches Grammatik-Quiz.':'Live bot for the German Notes community: welcome messages, level tags and a weekly grammar quiz.')+'</p></div><p style="grid-column:1/-1;margin:4px 0 0"><a class="btn primary" href="projects.html">'+(de?'Alle Projekte ansehen →':'View all projects →')+'</a></p>'}fix();teaser();setTimeout(function(){fix()},800);document.addEventListener('langchange',function(){var l=document.getElementById('projList');if(l)delete l.dataset.teaser;fix();teaser()});var lb=document.getElementById('langBtn');if(lb)lb.addEventListener('click',function(){setTimeout(function(){var l=document.getElementById('projList');if(l)delete l.dataset.teaser;fix();teaser()},60)})})();
+</script>
