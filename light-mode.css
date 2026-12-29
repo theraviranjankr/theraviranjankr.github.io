@@ -1,0 +1,36 @@
+/* Light mode fixes - scoped to body.light so approved dark mode is untouched.
+   Loaded by index, blog, projects and post pages. */
+body.light{
+--bg:#f2efe6;--card:#fffdf8;--fg:#16211b;--tx:#16211b;
+--mut:#3d4f45;--line:#b3c2b5;--acc:#0a5a40;--acc2:#0a5a40;
+--on:#ffffff;--chip:#e2ece3;
+background:#f2efe6 !important;color:#16211b !important}
+body.light #cyber-bg{opacity:.42 !important}
+body.light nav{background:rgba(242,239,230,.97) !important;border-bottom:1px solid #b3c2b5 !important;box-shadow:0 2px 12px rgba(22,45,35,.10) !important;z-index:60 !important}
+body.light nav a,body.light .logo{color:#16211b !important}
+body.light nav a:hover{color:#0a5a40 !important}
+body.light .pill{background:#ffffff !important;color:#16211b !important;border:1px solid #8fa596 !important}
+body.light .pill:hover{border-color:#0a5a40 !important;color:#0a5a40 !important}
+body.light .tile,body.light .card,body.light article.post,body.light .old,body.light .demo,body.light .article-card,body.light .x-card{background:#fffdf8 !important;border:1px solid #b3c2b5 !important;box-shadow:0 3px 14px rgba(22,45,35,.08) !important;color:#16211b !important}
+body.light h1,body.light h2,body.light h3,body.light h4{color:#16211b !important}
+body.light .sub,body.light .meta,body.light .date,body.light .excerpt,body.light .muted,body.light .byline{color:#3d4f45 !important}
+body.light a{color:#0a5a40}
+body.light nav a,body.light footer a,body.light .rk-footer a{color:#24382d !important}
+body.light .tile a,body.light .card a,body.light article a{color:#0a5a40}
+body.light .chip,body.light .tag,body.light .skill{background:#e2ece3 !important;color:#173d2e !important;border:1px solid #a3b8a5 !important}
+body.light .badge,body.light .new{background:#0a5a40 !important;color:#ffffff !important}
+body.light .btn{background:#0a5a40 !important;color:#ffffff !important;border:1px solid #0a5a40 !important}
+body.light .btn:hover{background:#084c36 !important}
+body.light .btn2{background:#ffffff !important;color:#0a5a40 !important;border:1px solid #7d9684 !important}
+body.light .share button,body.light .share a{background:#ffffff !important;color:#173d2e !important;border:1px solid #a3b8a5 !important}
+body.light .share button:hover,body.light .share a:hover{border-color:#0a5a40 !important;color:#0a5a40 !important}
+body.light input,body.light textarea,body.light select{background:#ffffff !important;color:#16211b !important;border:1px solid #8fa596 !important}
+body.light .meter{background:#d6dfd3 !important}
+body.light code,body.light pre{background:#e9efe7 !important;color:#173d2e !important}
+body.light .icon-row a,body.light .social a{color:#16211b !important;background:#ffffff !important;border:1px solid #a3b8a5 !important;opacity:1 !important}
+body.light footer,body.light .rk-footer{color:#3d4f45 !important;border-top-color:#b3c2b5 !important}
+body.light .rk-ficons a,body.light footer a{color:#24382d !important;opacity:1 !important}
+body.light .rk-ficons svg,body.light footer svg,body.light .icon-row svg{color:#24382d !important;opacity:1 !important}
+body.light hr{border-color:#b3c2b5 !important}
+body.light :focus-visible{outline:2px solid #0a5a40 !important;outline-offset:2px}
+body.light ::selection{background:#bfe0cd;color:#0b2e21}
