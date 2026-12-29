@@ -1,0 +1,36 @@
+/* Shared site header - homepage design, fixed at top on every page.
+   Keeps each page's own EN/DE and dark/light toggle buttons (moved, not recreated)
+   so their existing handlers, persistence and page re-renders keep working. */
+(function(){
+function labels(){
+var lang=localStorage.getItem('lang')||'en';
+document.querySelectorAll('nav.site-header [data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)});
+}
+function apply(){
+var old=document.querySelector('nav');
+if(!old||old.classList.contains('site-header'))return;
+var langBtn=document.getElementById('langBtn');
+var themeBtn=document.getElementById('themeBtn');
+var page=location.pathname.split('/').pop()||'index.html';
+function active(p){return page===p?' class="active" aria-current="page"':''}
+var nav=document.createElement('nav');
+nav.className='site-header';
+nav.setAttribute('aria-label','Main');
+nav.innerHTML='<a class="brand" href="index.html" aria-label="Raviranjan Kumar - home">RK</a>'
++'<div class="hlinks">'
++'<a href="index.html#about" data-en="About" data-de="Über mich">About</a>'
++'<a href="projects.html"'+active('projects.html')+' data-en="Projects" data-de="Projekte">Projects</a>'
++'<a href="index.html#skills" data-en="Skills" data-de="Kenntnisse">Skills</a>'
++'<a href="index.html#experience" data-en="Experience" data-de="Erfahrung">Experience</a>'
++'<a href="blog.html"'+(page==='blog.html'||page==='post.html'?' class="active" aria-current="page"':'')+'>Blog</a>'
++'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>'
++'</div><div class="htoggles"></div>';
+old.parentNode.replaceChild(nav,old);
+var box=nav.querySelector('.htoggles');
+if(langBtn)box.appendChild(langBtn);
+if(themeBtn)box.appendChild(themeBtn);
+labels();
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',apply)}else{apply()}
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='langBtn'){setTimeout(labels,60)}});
+})();
