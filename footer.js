@@ -34,3 +34,4 @@ labels();
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',apply)}else{apply()}
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='langBtn'){setTimeout(labels,60)}});
 })();
+(function(){function legal(){var q=document.querySelector('footer .qlinks');if(!q||q.querySelector('a[href="impressum.html"]'))return;q.insertAdjacentHTML('beforeend','<a href="impressum.html" data-en="Legal Notice" data-de="Impressum">Legal Notice</a><a href="datenschutz.html" data-en="Privacy Policy" data-de="Datenschutz">Privacy Policy</a>');var lang=localStorage.getItem('lang')||'en';q.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)})}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',legal)}else{legal()}})();
