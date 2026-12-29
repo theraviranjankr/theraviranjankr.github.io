@@ -5,6 +5,7 @@ on:
     paths:
       - 'posts.txt'
       - 'post.html'
+      - 'photography.html'
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,126 +22,157 @@ jobs:
           python3 <<'PYEOF'
           import re, json, os, html
           from datetime import datetime, timezone, date
-          from email.utils import format_datetime
           BASE = 'https://theraviranjankr.github.io'
-          MONTHS = {'january':1,'february':2,'march':3,'april':4,'may':5,'june':6,'july':7,'august':8,'september':9,'october':10,'november':11,'december':12,'januar':1,'februar':2,'märz':3,'maerz':3,'mai':5,'juni':6,'juli':7,'oktober':10,'dezember':12}
-          def slugify(title):
-              s = re.sub(r'[^a-z0-9]+', '-', title.strip().lower())
-              return re.sub(r'^-+|-+$', '', s)
+          today = date.today().isoformat()
+          def slugify(s):
+              s = s.lower()
+              for a, b in [('ä','ae'),('ö','oe'),('ü','ue'),('ß','ss')]:
+                  s = s.replace(a, b)
+              s = re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+              return s or 'post'
           def parse_date(s):
-              s = (s or '').strip()
-              m = re.match(r'^(\d{4})-(\d{2})-(\d{2})$', s)
-              if m:
-                  return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
-              m = re.match(r'^(\d{1,2})\.?\s+([A-Za-zÄÖÜäöü]+)\s+(\d{4})$', s)
-              if m and m.group(2).lower() in MONTHS:
-                  return date(int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)))
-              m = re.match(r'^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$', s)
-              if m and m.group(1).lower() in MONTHS:
-                  return date(int(m.group(3)), MONTHS[m.group(1).lower()], int(m.group(2)))
-              return None
+              s = s.strip()
+              for fmt in ('%Y-%m-%d', '%d %B %Y', '%d.%m.%Y', '%d %b %Y'):
+                  try:
+                      return datetime.strptime(s, fmt).date()
+                  except ValueError:
+                      pass
+              return date.today()
+          def clean_lines(lines):
+              # Keep ## headings and # lines inside code fences; drop comments.
+              out, fence = [], False
+              for l in lines:
+                  t = l.strip()
+                  if t.startswith('```'):
+                      fence = not fence
+                      out.append(l)
+                      continue
+                  if not t:
+                      continue
+                  if not fence and t.startswith('#') and not t.startswith('##'):
+                      continue
+                  out.append(l)
+              return out
+          def clean_paras(paras):
+              # Readable plain text for RSS/excerpts: no ##, $$, $ or fences.
+              out, fence = [], False
+              for l in paras:
+                  t = l.strip()
+                  if t.startswith('```'):
+                      fence = not fence
+                      continue
+                  if fence:
+                      out.append(l)
+                      continue
+                  if t == '$$':
+                      continue
+                  if t.startswith('$$') and t.endswith('$$') and len(t) > 4:
+                      t = t[2:-2].strip()
+                  t = re.sub(r'^##\s+', '', t)
+                  t = re.sub(r'!\[([^\]]*)\]\([^)]*\)', r'\1', t)
+                  t = re.sub(r'\[video\]\([^)]*\)', '', t, flags=re.I)
+                  t = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', t)
+                  t = re.sub(r'`([^`]+)`', r'\1', t)
+                  t = t.replace('\\$', '\u0001')
+                  t = re.sub(r'\$\$([^$]+)\$\$', r'\1', t)
+                  t = re.sub(r'\$([^$]+)\$', r'\1', t)
+                  t = t.replace('\u0001', '$')
+                  if t:
+                      out.append(t)
+              return out
           raw = open('posts.txt', encoding='utf-8').read()
-          posts = []
-          for block in re.split(r'(?m)^===\s*$', raw):
-              lines = [l.rstrip() for l in block.strip().splitlines()]
-              lines = [l for l in lines if not l.strip().startswith('#')]
-              lines = [l for l in lines if l.strip()]
-              if len(lines) < 2:
+          chunks = re.split(r'(?m)^===\s*$', raw)
+          posts, seen = [], {}
+          for chunk in chunks:
+              lines = clean_lines(chunk.splitlines())
+              if len(lines) < 3:
                   continue
               title, datestr = lines[0].strip(), lines[1].strip()
-              paras = lines[2:]
-              d = parse_date(datestr)
-              posts.append({'title': title, 'date': datestr, 'parsed': d, 'paras': paras,
-                            'slug': slugify(title), 'body': '\n\n'.join(paras)})
+              paras = clean_paras(lines[2:])
+              slug = slugify(title)
+              if slug in seen:
+                  seen[slug] += 1
+                  slug = slug + '-' + str(seen[slug])
+              else:
+                  seen[slug] = 1
+              posts.append({'title': title, 'date': parse_date(datestr), 'paras': paras, 'slug': slug})
+          print('posts:', [(p['slug'], str(p['date'])) for p in posts])
+          # ---- sitemap.xml ----
+          entries = [(BASE + '/', today, 'weekly', '1.0'),
+                     (BASE + '/index.html', today, 'weekly', '0.9'),
+                     (BASE + '/projects.html', today, 'monthly', '0.8'),
+                     (BASE + '/blog.html', today, 'weekly', '0.9'),
+                     (BASE + '/photography.html', today, 'monthly', '0.7')]
           for p in posts:
-              p['url'] = BASE + '/posts/' + p['slug'] + '.html'
-              first = re.sub(r'\s+', ' ', p['paras'][0]).strip() if p['paras'] else ''
-              first = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', first)
-              first = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', first)
-              p['excerpt'] = (first[:160].rsplit(' ', 1)[0].rstrip('.,;:') + '…') if len(first) > 160 else first
-          template = open('post.html', encoding='utf-8').read()
-          os.makedirs('posts', exist_ok=True)
-          wanted = set()
-          def set_meta(s, attr, key, value):
-              pat = r'(<meta ' + attr + '="' + re.escape(key) + '" content=")[^"]*(")'
-              return re.sub(pat, lambda mm: mm.group(1) + html.escape(value, quote=True) + mm.group(2), s, count=1)
-          for p in posts:
-              s = template
-              s = re.sub(r'<title>.*?</title>', '<title>' + html.escape(p['title']) + ' – Raviranjan Kumar</title>', s, count=1, flags=re.S)
-              s = set_meta(s, 'name', 'description', p['excerpt'])
-              s = set_meta(s, 'property', 'og:title', p['title'])
-              s = set_meta(s, 'property', 'og:description', p['excerpt'])
-              s = set_meta(s, 'property', 'og:url', p['url'])
-              s = set_meta(s, 'property', 'og:image', BASE + '/preview.png')
-              s = set_meta(s, 'name', 'twitter:title', p['title'])
-              s = set_meta(s, 'name', 'twitter:description', p['excerpt'])
-              s = set_meta(s, 'name', 'twitter:image', BASE + '/preview.png')
-              s = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda mm: mm.group(1) + p['url'] + mm.group(2), s, count=1)
-              ld = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': p['title'],
-                    'description': p['excerpt'], 'datePublished': p['parsed'].isoformat() if p['parsed'] else p['date'],
-                    'url': p['url'], 'image': BASE + '/preview.png',
-                    'author': {'@type': 'Person', 'name': 'Raviranjan Kumar', 'url': BASE + '/'}}
-              inject = ('<head>\n<base href="../">\n<script>window.__POST_SLUG__ = ' + json.dumps(p['slug']) + ';</script>\n'
-                        '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
-              s = s.replace('<head>', inject, 1)
-              fname = 'posts/' + p['slug'] + '.html'
-              wanted.add(os.path.basename(fname))
-              open(fname, 'w', encoding='utf-8', newline='\n').write(s)
-          for f in os.listdir('posts'):
-              if f.endswith('.html') and f not in wanted:
-                  os.remove(os.path.join('posts', f))
-          def rfc822(d):
-              if d:
-                  return format_datetime(datetime(d.year, d.month, d.day, tzinfo=timezone.utc))
-              return format_datetime(datetime.now(timezone.utc))
+              entries.append((BASE + '/posts/' + p['slug'] + '.html', p['date'].isoformat(), 'monthly', '0.7'))
+          sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          for loc, mod, freq, prio in entries:
+              sm.append('  <url><loc>' + html.escape(loc) + '</loc><lastmod>' + mod + '</lastmod><changefreq>' + freq + '</changefreq><priority>' + prio + '</priority></url>')
+          sm.append('</urlset>')
+          open('sitemap.xml', 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
+          # ---- feed.xml (RSS 2.0) ----
+          now_rfc = datetime.now(timezone.utc).strftime('%a, %d %b %Y %H:%M:%S GMT')
+          def cdata(s):
+              return '<![CDATA[' + s.replace(']]>', ']]]]><![CDATA[>') + ']]>'
           items = []
           for p in posts:
-              body_cdata = p['body'].replace(']]>', ']] >')
-              items.append('    <item>\n      <title>' + html.escape(p['title']) + '</title>\n'
-                           '      <link>' + p['url'] + '</link>\n'
-                           '      <guid isPermaLink="true">' + p['url'] + '</guid>\n'
-                           '      <pubDate>' + rfc822(p['parsed']) + '</pubDate>\n'
-                           '      <description>' + html.escape(p['excerpt']) + '</description>\n'
-                           '      <content:encoded><![CDATA[' + body_cdata + ']]></content:encoded>\n    </item>')
-          last = rfc822(posts[0]['parsed']) if posts else rfc822(None)
+              link = BASE + '/posts/' + p['slug'] + '.html'
+              body = '\n\n'.join(p['paras'])
+              excerpt = p['paras'][0] if p['paras'] else ''
+              if len(excerpt) > 300:
+                  excerpt = excerpt[:297].rsplit(' ', 1)[0] + '…'
+              pub = datetime(p['date'].year, p['date'].month, p['date'].day, 12, 0, tzinfo=timezone.utc).strftime('%a, %d %b %Y %H:%M:%S GMT')
+              items.append('    <item>\n'
+                  + '      <title>' + html.escape(p['title']) + '</title>\n'
+                  + '      <link>' + html.escape(link) + '</link>\n'
+                  + '      <guid isPermaLink="true">' + html.escape(link) + '</guid>\n'
+                  + '      <pubDate>' + pub + '</pubDate>\n'
+                  + '      <description>' + cdata(excerpt) + '</description>\n'
+                  + '      <content:encoded>' + cdata(body) + '</content:encoded>\n'
+                  + '    </item>')
           feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-          '<?xml-stylesheet type="text/xsl" href="/feed.xsl"?>\n'
-                  '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n  <channel>\n'
-                  '    <title>Raviranjan Kumar – Blog</title>\n'
-                  '    <link>' + BASE + '/blog.html</link>\n'
-                  '    <description>Articles on computer science, physics, and cybersecurity by Raviranjan Kumar.</description>\n'
-                  '    <language>en</language>\n'
-                  '    <atom:link href="' + BASE + '/feed.xml" rel="self" type="application/rss+xml"/>\n'
-                  '    <lastBuildDate>' + last + '</lastBuildDate>\n' + '\n'.join(items) + '\n  </channel>\n</rss>\n')
-          open('feed.xml', 'w', encoding='utf-8', newline='\n').write(feed)
-          today = date.today().isoformat()
-          entries = [(BASE + '/', today, 'weekly', '1.0'),
-                     (BASE + '/projects.html', today, 'monthly', '0.9'),
-                     (BASE + '/blog.html', today, 'weekly', '0.9')]
+              + '<?xml-stylesheet type="text/xsl" href="feed.xsl"?>\n'
+              + '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n'
+              + '  <channel>\n'
+              + '    <title>Raviranjan Kumar — Blog</title>\n'
+              + '    <link>' + BASE + '/blog.html</link>\n'
+              + '    <description>Notes on computer science, physics, cybersecurity and building things.</description>\n'
+              + '    <language>en</language>\n'
+              + '    <atom:link href="' + BASE + '/feed.xml" rel="self" type="application/rss+xml"/>\n'
+              + '    <lastBuildDate>' + now_rfc + '</lastBuildDate>\n'
+              + '\n'.join(items) + '\n'
+              + '  </channel>\n</rss>\n')
+          open('feed.xml', 'w', encoding='utf-8').write(feed)
+          # ---- static post pages (copies of post.html with a fixed slug) ----
+          template = open('post.html', encoding='utf-8').read()
+          os.makedirs('posts', exist_ok=True)
+          keep = set()
           for p in posts:
-              entries.append((p['url'], p['parsed'].isoformat() if p['parsed'] else today, 'monthly', '0.8'))
-          entries.append((BASE + '/impressum.html', today, 'yearly', '0.3'))
-          entries.append((BASE + '/datenschutz.html', today, 'yearly', '0.3'))
-          out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-          for loc, lastmod, freq, prio in entries:
-              out.append('  <url>')
-              out.append('    <loc>' + loc + '</loc>')
-              out.append('    <lastmod>' + lastmod + '</lastmod>')
-              out.append('    <changefreq>' + freq + '</changefreq>')
-              out.append('    <priority>' + prio + '</priority>')
-              out.append('  </url>')
-          out.append('</urlset>')
-          open('sitemap.xml', 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n')
-          print('posts:', len(posts), [p['slug'] for p in posts])
+              page = template
+              page = page.replace('<head>', '<head>\n<base href="../">', 1)
+              page = page.replace('<!--POST_SLUG-->', '<script>window.__POST_SLUG__=' + json.dumps(p['slug']) + ';</script>', 1)
+              page = re.sub(r'<title>.*?</title>', '<title>' + html.escape(p['title']) + ' — Raviranjan Kumar</title>', page, count=1, flags=re.S)
+              link = BASE + '/posts/' + p['slug'] + '.html'
+              page = re.sub(r'<link rel="canonical"[^>]*>', '<link rel="canonical" href="' + link + '">', page, count=1)
+              excerpt = (p['paras'][0][:160] if p['paras'] else '')
+              page = re.sub(r'<meta name="description"[^>]*>', '<meta name="description" content="' + html.escape(excerpt, quote=True) + '">', page, count=1)
+              fname = 'posts/' + p['slug'] + '.html'
+              keep.add(fname)
+              open(fname, 'w', encoding='utf-8').write(page)
+          for f in os.listdir('posts'):
+              if f.endswith('.html') and ('posts/' + f) not in keep:
+                  os.remove('posts/' + f)
+          print('sitemap entries:', len(entries), '| feed items:', len(items), '| static pages:', len(keep))
           PYEOF
-      - name: Commit sitemap, feed and post pages if changed
+      - name: Commit generated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml feed.xml posts
+          git add sitemap.xml feed.xml posts/
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Update sitemap, RSS feed and static post pages [skip ci]"
+            git commit -m "Update sitemap, RSS feed and post pages [skip ci]"
             git push
           fi
