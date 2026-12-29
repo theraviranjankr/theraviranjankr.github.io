@@ -283,3 +283,69 @@ inp.addEventListener("input",show);addEventListener("langchange",show)})();
 </script>
 </body>
 </html>
+<style id="blogx">
+.post{scroll-margin-top:80px}
+.post-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pbtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:650;min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg);text-decoration:none;cursor:pointer;margin:0}
+.pbtn:hover{border-color:var(--acc);color:var(--acc)}
+.pbtn[aria-pressed="true"]{color:#e0245e;border-color:#e0245e}
+.share-menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.readmore{margin-top:6px}
+</style>
+<script>
+(function(){
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const de=()=>document.documentElement.lang==="de";
+function labels(){document.querySelectorAll("[data-en]").forEach(el=>{el.textContent=de()?el.dataset.de:el.dataset.en})}
+addEventListener("langchange",labels);
+function enhance(){
+ document.querySelectorAll("#posts article.card:not([data-enhanced])").forEach(art=>{
+  art.dataset.enhanced="1";art.classList.add("post");
+  const h=art.querySelector("h3");const title=h.textContent.replace(/^(NEW|NEU)/,"").trim();
+  const id="post-"+slug(title);art.id=id;
+  const url=location.origin+location.pathname+"#"+id;
+  const det=art.querySelector("details");
+  const first=art.querySelector("p.pre");
+  let restText="";
+  if(det){restText=det.querySelector("p")?det.querySelector("p").textContent:"";det.remove()}
+  const total=(first?first.textContent.length:0)+restText.length;
+  const paras=restText.split(/\n\s*\n/).filter(Boolean);
+  let readBtn=null,restDiv=null;
+  if(restText&&(total>600||paras.length>3)){
+   restDiv=document.createElement("div");restDiv.hidden=true;
+   paras.forEach(t=>{const p=document.createElement("p");p.className="pre";p.textContent=t;restDiv.append(p)});
+   readBtn=document.createElement("button");readBtn.type="button";readBtn.className="pbtn readmore";readBtn.setAttribute("aria-expanded","false");
+   readBtn.innerHTML='<span data-en="Read more" data-de="Weiterlesen">Read more</span>';
+   readBtn.onclick=()=>{const open=restDiv.hidden;restDiv.hidden=!open;readBtn.setAttribute("aria-expanded",String(open));const s=readBtn.querySelector("span");s.dataset.en=open?"Read less":"Read more";s.dataset.de=open?"Weniger anzeigen":"Weiterlesen";labels()};
+   art.append(restDiv,readBtn);
+  }else if(restText){paras.forEach(t=>{const p=document.createElement("p");p.className="pre";p.textContent=t;art.append(p)})}
+  const issue="https://github.com/theraviranjankr/theraviranjankr.github.io/issues/new?title="+encodeURIComponent("Comment: "+title)+"&body="+encodeURIComponent("Post: "+url+"\n\nYour comment:\n");
+  const bar=document.createElement("div");bar.className="post-actions";
+  bar.innerHTML='<button type="button" class="pbtn like" aria-pressed="false">♥ <span data-en="Like" data-de="Gefällt mir">Like</span> <span class="like-count">0</span></button>'
+   +'<button type="button" class="pbtn sharebtn" aria-expanded="false"><span data-en="Share" data-de="Teilen">Share</span></button>'
+   +'<a class="pbtn" target="_blank" rel="noopener" href="'+issue+'"><span data-en="Comment on GitHub" data-de="Auf GitHub kommentieren">Comment on GitHub</span></a>';
+  const menu=document.createElement("div");menu.className="share-menu";menu.hidden=true;
+  menu.innerHTML=(navigator.share?'<button type="button" class="pbtn nativeshare"><span data-en="Share…" data-de="Teilen…">Share…</span></button>':"")
+   +'<button type="button" class="pbtn copylink"><span data-en="Copy link" data-de="Link kopieren">Copy link</span></button>'
+   +'<a class="pbtn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(title+" "+url)+'">X</a>'
+   +'<a class="pbtn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(title+" "+url)+'">WhatsApp</a>'
+   +'<a class="pbtn" target="_blank" rel="noopener" href="https://t.me/share/url?url='+encodeURIComponent(url)+"&text="+encodeURIComponent(title)+'">Telegram</a>';
+  const fb=document.createElement("p");fb.className="mut";fb.setAttribute("aria-live","polite");
+  art.append(bar,menu,fb);
+  const like=bar.querySelector(".like"),count=bar.querySelector(".like-count"),key="like:"+id;
+  const paint=()=>{const on=localStorage.getItem(key)==="1";like.setAttribute("aria-pressed",String(on));count.textContent=on?"1":"0"};
+  paint();
+  like.onclick=()=>{const on=localStorage.getItem(key)==="1";if(on)localStorage.removeItem(key);else localStorage.setItem(key,"1");paint()};
+  const shareBtn=bar.querySelector(".sharebtn");
+  shareBtn.onclick=()=>{menu.hidden=!menu.hidden;shareBtn.setAttribute("aria-expanded",String(!menu.hidden))};
+  const native=menu.querySelector(".nativeshare");
+  if(native)native.onclick=()=>navigator.share({title:title,url:url}).catch(()=>{});
+  menu.querySelector(".copylink").onclick=async()=>{try{await navigator.clipboard.writeText(url);fb.textContent=de()?"Link kopiert":"Link copied"}catch(e){fb.textContent=url}};
+  if(location.hash==="#"+id){if(readBtn&&restDiv&&restDiv.hidden)readBtn.click();setTimeout(()=>art.scrollIntoView(),50)}
+ });
+ labels();
+}
+const posts=document.getElementById("posts");
+if(posts){new MutationObserver(enhance).observe(posts,{childList:true});enhance()}
+})();
+</script>
