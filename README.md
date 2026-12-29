@@ -7,8 +7,9 @@ Personal portfolio and blog of Raviranjan Kumar — computer science, physics an
 ## What's here
 
 - `index.html` — the whole site (English/German toggle, light/dark theme)
+- `blog.html` — separate blog page (posts from `posts.txt`, comments and reactions via giscus)
 - `posts.txt` — blog posts, newest first (title, date, blank line, text, `===`)
-- `photo.jpg` — hero photo
+- `photo.jpg` — About section photo
 - `cv.pdf` — one-page public CV
 - `password_checker.py` — Password Strength Checker project code
 - `preview.png` — social sharing preview image
