@@ -280,7 +280,7 @@ nav .sp{flex:1}
 <li><strong>GitHub</strong> <a href="https://github.com/theraviranjankr">github.com/theraviranjankr</a></li>
 <li><strong>Discord</strong> <a href="https://discord.com/users/990243123991040050">Message me</a></li>
 </ul>
-<footer>© 2026 Raviranjan Kumar · <a href="https://github.com/theraviranjankr">GitHub</a> · <a href="mailto:theraviranjankr1@gmail.com">Email</a> · <a href="https://discord.com/users/990243123991040050">Discord</a> · <a href="#">Back to top</a></footer>
+<footer>© <span id="yr"></span><script>document.getElementById('yr').textContent=new Date().getFullYear();</script> Raviranjan Kumar · <a href="https://github.com/theraviranjankr">GitHub</a> · <a href="mailto:theraviranjankr1@gmail.com">Email</a> · <a href="https://discord.com/users/990243123991040050">Discord</a> · <a href="#">Back to top</a></footer>
 </main>
 <script>
 const DE={
@@ -479,7 +479,7 @@ if(contact){contact.innerHTML='<h2 id="contact"><span data-en="Contact" data-de=
 var foot=document.querySelector('footer');
 if(foot){foot.innerHTML='<div class="foot-grid"><div><strong>Raviranjan Kumar</strong><p class="mut"><span data-en="Computer science, physics and cybersecurity — Bavaria, Germany." data-de="Informatik, Physik und Cybersecurity — Bayern, Deutschland.">Computer science, physics and cybersecurity — Bavaria, Germany.</span></p>'+iconRow()+'<p><a href="mailto:theraviranjankr1@gmail.com">theraviranjankr1@gmail.com</a></p></div>'
 +'<nav class="foot-links" aria-label="Footer"><a href="#about"><span data-en="About" data-de="Über mich">About</span></a><a href="#projects"><span data-en="Projects" data-de="Projekte">Projects</span></a><a href="#popularx">Popular on X</a><a href="blog.html">Blog</a><a href="#contact"><span data-en="Contact" data-de="Kontakt">Contact</span></a><a href="cv.pdf"><span data-en="Download CV" data-de="Lebenslauf herunterladen">Download CV</span></a></nav></div>'
-+'<p class="mut">© 2026 Raviranjan Kumar · <a href="#top"><span data-en="Back to top" data-de="Nach oben">Back to top</span></a></p>'}
++'<p class="mut">© '+(new Date().getFullYear())+' Raviranjan Kumar · <a href="#top"><span data-en="Back to top" data-de="Nach oben">Back to top</span></a></p>'}
 function labels(){var de=document.documentElement.lang==='de';document.querySelectorAll('.t-popularx [data-en],.t-contact [data-en],footer [data-en]').forEach(function(e){e.textContent=de?e.dataset.de:e.dataset.en});setTimeout(cleanDSH,60)}
 addEventListener('langchange',labels);labels();cleanDSH();
 })();</script>
@@ -491,7 +491,7 @@ var GH='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-
 function fixGH(){document.querySelectorAll('a[aria-label="GitHub"] svg').forEach(function(s){s.innerHTML='<path fill="currentColor" d="'+GH+'"/>'})}
 if(!document.querySelector('footer')){var contact=document.querySelector('.t-contact');var row=contact?contact.querySelector('.icon-row'):null;var foot=document.createElement('footer');foot.style.cssText='max-width:1180px;margin:28px auto;padding:28px 20px;border-top:1px solid var(--line)';foot.innerHTML='<div class="foot-grid"><div><strong>Raviranjan Kumar</strong><p class="mut"><span data-en="Computer science, physics and cybersecurity — Bavaria, Germany." data-de="Informatik, Physik und Cybersecurity — Bayern, Deutschland.">Computer science, physics and cybersecurity — Bavaria, Germany.</span></p><div class="foot-icons"></div><p><a href="mailto:theraviranjankr1@gmail.com">theraviranjankr1@gmail.com</a></p></div>'
 +'<nav class="foot-links" aria-label="Footer"><a href="#about"><span data-en="About" data-de="Über mich">About</span></a><a href="#projects"><span data-en="Projects" data-de="Projekte">Projects</span></a><a href="#popularx">Popular on X</a><a href="blog.html">Blog</a><a href="#contact"><span data-en="Contact" data-de="Kontakt">Contact</span></a><a href="cv.pdf"><span data-en="Download CV" data-de="Lebenslauf herunterladen">Download CV</span></a></nav></div>'
-+'<p class="mut">© 2026 Raviranjan Kumar · <a href="#top"><span data-en="Back to top" data-de="Nach oben">Back to top</span></a></p>';if(row)foot.querySelector('.foot-icons')?.appendChild(row.cloneNode(true));document.body.appendChild(foot)}
++'<p class="mut">© '+(new Date().getFullYear())+' Raviranjan Kumar · <a href="#top"><span data-en="Back to top" data-de="Nach oben">Back to top</span></a></p>';if(row)foot.querySelector('.foot-icons')?.appendChild(row.cloneNode(true));document.body.appendChild(foot)}
 function labels(){var de=document.documentElement.lang==='de';document.querySelectorAll('footer [data-en]').forEach(function(e){e.textContent=de?e.dataset.de:e.dataset.en})}
 addEventListener('langchange',labels);labels();fixGH();
 function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
