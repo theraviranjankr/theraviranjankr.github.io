@@ -46,7 +46,7 @@ h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 12px}
 @media(max-width:640px){main{padding:30px 16px 56px}.gallery{grid-template-columns:1fr 1fr;gap:12px}.photo-card figcaption{padding:10px 12px 12px}.lb-btn{width:42px;height:42px}.lb-prev{left:8px}.lb-next{right:8px}}
 @media(max-width:420px){.gallery{grid-template-columns:1fr}}
 @media print{.lightbox{display:none!important}}
-</style>
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:16px 20px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-wrap:wrap}.logo{font-weight:800;color:var(--fg);text-decoration:none;letter-spacing:.02em;margin-right:auto}.logo b{color:var(--acc)}nav a{color:var(--mut);text-decoration:none;font-size:.92rem}nav a:hover,nav a.active{color:var(--acc)}.pill{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.85rem}@media(max-width:640px){nav{gap:10px;padding:12px 14px}nav a{font-size:.82rem}}</style>
 </head>
 <body>
 <nav class="site-header" aria-label="Main">
