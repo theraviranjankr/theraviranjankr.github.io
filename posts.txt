@@ -4,6 +4,20 @@
 # 3. Keep === after your post, then Commit changes — blog updates automatically in ~1 minute
 # 4. Fully automatic: blog list, article page and sitemap.xml update themselves after you commit.
 #    Google/Bing find the new post via the sitemap and blog links (indexing still takes days).
+#
+# IMAGES, LINKS & VIDEOS — copy-paste into your post text (remove the leading #):
+# Image from the web (own line, blank line before/after; caption shows under it, click opens full size):
+# ![Caption text](https://example.com/photo.jpg)
+# Your own uploaded image: first open the images folder in this repo, Add file > Upload files,
+# choose your photo, Commit changes. Then write (exact file name, no spaces — use hyphens):
+# ![Caption text](images/my-photo.jpg)
+# Link (opens in a new tab):  [link text](https://example.com)
+# A bare link also works and becomes clickable automatically: https://example.com
+# YouTube video (own line, blank line before/after; loads only after a visitor clicks it):
+# [video](https://www.youtube.com/watch?v=XXXX)
+# [video](https://youtu.be/XXXX)
+# Do NOT paste raw HTML like <img ...> — it is shown as plain text for safety.
+#
 # TEMPLATE:
 # My new post title
 # 1 January 2027
