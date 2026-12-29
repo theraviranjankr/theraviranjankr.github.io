@@ -81,3 +81,4 @@ fetch('posts.txt',{cache:'no-cache'}).then(function(r){return r.text()}).then(fu
 </html>
 <link rel="stylesheet" href="footer.css"><script src="footer.js"></script>
 <link rel="stylesheet" href="header.css"><script src="header.js"></script>
+<script>(function(){var orig=loadGiscus;loadGiscus=function(){var box=document.getElementById('giscus');if(!box)return;var de=(typeof lang!=='undefined'&&lang==='de');box.innerHTML='<button type="button" id="loadComments" class="pill" style="padding:10px 18px">'+(de?'Kommentare laden':'Load comments')+'</button><p class="sub" style="margin-top:10px">'+(de?'Erst nach dem Klick werden Daten an giscus/GitHub übermittelt. Siehe Datenschutzerklärung.':'Data is only sent to giscus/GitHub after you click. See the privacy policy.')+'</p>';document.getElementById('loadComments').onclick=function(){orig()}}})();</script>
