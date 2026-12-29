@@ -32,7 +32,7 @@ In January 2023, I saw a question on X: "Is an electric rocket possible?"
 
 I replied within a minute, the way you do on the internet. My reply was something like: Not possible. A rocket engine that uses only electricity is not possible because electricity does not have mass. A rocket throws its exhaust backward to push itself forward, and that exhaust is made of stuff that has mass.
 
-That small reply was seen by almost 50,000 people. It is still my most popular reply on X. At that time I was happy with it. It sounded clean. It sounded final.
+That small reply was seen by almost 50,000 people. It is still one of my most popular reply on X. At that time I was happy with it. It sounded clean. It sounded final.
 
 Then something funny happened. About an hour after my reply, Elon Musk answered the same original question. His complete answer was five words: "Lol no, Newton's Third Law." That reply was seen by almost 19 million people. Mine was seen by 49,000. Same physics, slightly different reach.
 
