@@ -84,7 +84,7 @@
       '.blog-search button:hover,.blog-search button:focus-visible{border-color:var(--acc,#54d9a5)}' +
       '.blog-year-filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}' +
       '.blog-year-filter button{padding:7px 13px;border-radius:999px;font-size:.9rem;cursor:pointer}' +
-      '.blog-year-filter button[aria-pressed="true"]{background:var(--acc,#54d9a5);border-color:var(--acc,#54d9a5);color:#0b100e;font-weight:700}' +
+      '.blog-year-filter button[aria-pressed="true"]{background:var(--acc,#54d9a5);border-color:var(--acc,#54d9a5);color:var(--on,#06130c);font-weight:700}' +
       '.blog-search-status{margin:10px 0 0;color:var(--mut,#a8b5aa);font-size:.9rem}' +
       '.search-result{border:1px solid var(--line,#2b352c);background:var(--card,#171c19);border-radius:14px;padding:18px 20px;margin:0 0 14px}' +
       '.search-result h3{margin:0 0 6px;font-size:1.15rem}' +
