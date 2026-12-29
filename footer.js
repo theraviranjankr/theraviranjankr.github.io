@@ -1,8 +1,8 @@
-/* Shared site footer - exact master from projects.html, applied to index/blog/post */
+/* Shared site footer - exact master from projects.html, applied to every page */
 (function(){
 var html='<footer>'
 +'<div class="fname">Raviranjan Kumar</div>'
-+'<div data-en="Aspiring IT Specialist \u00b7 Berlin, Germany" data-de="Angehender Fachinformatiker \u00b7 Berlin, Deutschland">Aspiring IT Specialist \u00b7 Berlin, Germany</div>'
++'<div data-en="Aspiring IT Specialist \u00b7 Bavaria, Germany" data-de="Angehender Fachinformatiker \u00b7 Bayern, Deutschland">Aspiring IT Specialist \u00b7 Bavaria, Germany</div>'
 +'<div class="icons">'
 +'<a class="icon-btn" href="mailto:theraviranjankr1@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg></a>'
 +'<a class="icon-btn" href="https://github.com/theraviranjankr" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.05.78 2.12v3.14c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></a>'
@@ -15,18 +15,22 @@ var html='<footer>'
 +'<div class="qlinks">'
 +'<a href="index.html#about" data-en="About" data-de="Über mich">About</a>'
 +'<a href="projects.html" data-en="Projects" data-de="Projekte">Projects</a>'
-+'<a href="index.html#x" data-en="Popular on X" data-de="Beliebt auf X">Popular on X</a>'
++'<a href="index.html#popular" data-en="Popular on X" data-de="Beliebt auf X">Popular on X</a>'
 +'<a href="blog.html">Blog</a>'
 +'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>'
-+'<a href="cv.pdf" target="_blank" rel="noopener" data-en="Resume (PDF)" data-de="Lebenslauf (PDF)">Resume (PDF)</a>'
++'<a href="cv.pdf" data-en="CV (PDF)" data-de="Lebenslauf (PDF)">CV (PDF)</a>'
 +'</div>'
 +'<div>\u00a9 2026 Raviranjan Kumar \u00b7 <a href="#" style="color:var(--mut)" data-en="Back to top \u2191" data-de="Nach oben \u2191">Back to top \u2191</a></div>'
 +'</footer>';
-function apply(){
-var old=document.querySelector('footer');
-if(old){old.outerHTML=html}else{document.body.insertAdjacentHTML('beforeend',html)}
+function labels(){
 var lang=localStorage.getItem('lang')||'en';
 document.querySelectorAll('footer [data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)});
 }
+function apply(){
+var old=document.querySelector('footer');
+if(old){old.outerHTML=html}else{document.body.insertAdjacentHTML('beforeend',html)}
+labels();
+}
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',apply)}else{apply()}
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='langBtn'){setTimeout(labels,60)}});
 })();
