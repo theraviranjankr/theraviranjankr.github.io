@@ -3,6 +3,7 @@
 <head>
 <base href="../">
 <meta charset="UTF-8">
+<script>window.__POST_SLUG__="temporary-test-post-math-code-and-contents";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Temporary test post - math, code and contents — Raviranjan Kumar</title>
 <meta name="description" content="This temporary post verifies the new blog features. Inline math E = mc^2, inline code print(), a link and prices 5 and 10 that must stay plain text.">
@@ -113,7 +114,7 @@ function notFound(){var t=T[lang];document.title=t.nf+' - Raviranjan Kumar';(doc
 (document.getElementById('langBtn')||{}).onclick=function(){lang=lang==='en'?'de':'en';applyLang()};
 (document.getElementById('yr')||{}).textContent=new Date().getFullYear();
 applyTheme();applyLang();
-var slug=new URLSearchParams(location.search).get('post')||window.__POST_SLUG__||'';
+var slug=new URLSearchParams(location.search).get('post')||window.__POST_SLUG__||location.pathname.split('/').pop().replace(/\.html$/,'')||'';
 fetch('posts.txt',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(txt){var posts=parsePosts(txt);window.__allPosts=posts;post=posts.filter(function(p){return p.slug===slug})[0]||null;if(post)render();else notFound()}).catch(notFound);
 </script>
 </body>
