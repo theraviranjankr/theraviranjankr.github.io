@@ -363,3 +363,6 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e
 
 /* Preview text: drop heading markers, keep prices like $5 and $10. */
 (function(){if(!window.BlogMedia||!window.BlogMedia.strip)return;var origStrip=window.BlogMedia.strip;var clean=function(body){var s=String(body||'').replace(/\$(\d)/g,'\uE010$1');return origStrip(s).replace(/(^|\s)##\s+/g,'$1').replace(/\uE010/g,'$');};window.BlogMedia.strip=clean;window.BlogMedia.plainText=clean;})();
+
+/* Static posts use <base href=../>: point hash links at this page. */
+(function(){var rewriteHashLinks=function(){document.querySelectorAll('.post-toc a[href^="#"],a.skip-link[href^="#"]').forEach(function(a){a.setAttribute('href',location.pathname+location.search+a.getAttribute('href'));});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rewriteHashLinks);rewriteHashLinks();new MutationObserver(rewriteHashLinks).observe(document.documentElement,{childList:true,subtree:true});})();
