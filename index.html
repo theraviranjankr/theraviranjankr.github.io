@@ -288,13 +288,13 @@ let wi=0,ci=0,del=false;
 (function type(){const el=document.getElementById("term");if(!el)return;const pre=lang==="de"?"$ Ich liebe es zu ":"$ I love to ";const w=WORDS[lang][wi%WORDS[lang].length];el.textContent=pre+w.slice(0,ci);let wait=del?40:90;if(!del&&ci===w.length){wait=1400;del=true}else if(del&&ci===0){del=false;wi++}ci+=del?-1:1;setTimeout(type,wait)})();
 const ICONS={"Email":'M2 5h20v14H2z M3 6l9 7 9-7',"GitHub":'M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z',"Discord":'M18.6 5.3A16 16 0 0 0 14.6 4l-.2.4a13 13 0 0 1 3.6 1.8 12.6 12.6 0 0 0-11.9 0A13 13 0 0 1 9.7 4.4L9.5 4a16 16 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.5a16.2 16.2 0 0 0 4.9 2.5l.8-1.3a10.4 10.4 0 0 1-1.7-.8l.4-.3a11.6 11.6 0 0 0 10.3 0l.4.3c-.5.3-1.1.6-1.7.8l.8 1.3a16.2 16.2 0 0 0 4.9-2.5c.4-4.3-.7-8-3-11.2zM8.7 14.4c-1 0-1.7-.9-1.7-1.9s.8-1.9 1.7-1.9 1.8.9 1.7 1.9c0 1-.8 1.9-1.7 1.9zm6.6 0c-1 0-1.7-.9-1.7-1.9s.8-1.9 1.7-1.9 1.8.9 1.7 1.9c0 1-.7 1.9-1.7 1.9z'};
 function icons(){document.querySelectorAll("#home>.t-contact li").forEach(li=>{const name=li.querySelector("strong")?.textContent.trim();const a=li.querySelector("a");if(!name||!a||!ICONS[name]||a.querySelector("svg"))return;const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",ICONS[name]);s.append(p);a.prepend(s)})}
-function tiles(){const home=document.getElementById("home");[...home.querySelectorAll(":scope>h2")].forEach(h=>{const sec=document.createElement("section");sec.className="tile t-"+(h.id||"").replace(/H$/,"").toLowerCase();h.before(sec);sec.append(h);let n=sec.nextSibling;while(n&&!(n.nodeType===1&&n.tagName==="H2")){const nx=n.nextSibling;sec.append(n);n=nx}});icons()}
+function tiles(){const home=document.getElementById("home");if(!home)return;[...home.querySelectorAll(":scope>h2")].forEach(h=>{const sec=document.createElement("section");sec.className="tile t-"+(h.id||"").replace(/H$/,"").toLowerCase();h.before(sec);sec.append(h);let n=sec.nextSibling;while(n&&!(n.nodeType===1&&n.tagName==="H2")){const nx=n.nextSibling;sec.append(n);n=nx}});icons()}
 tiles();
 function esc(s){return s.replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function isNew(d){const t=Date.parse(d);return t&&Date.now()-t<14*864e5}
-document.querySelectorAll("#projList .card").forEach(c=>{if(isNew(c.dataset.date))c.querySelector("h3").insertAdjacentHTML("afterbegin",'<span class="badge">NEW</span>')});
+document.querySelectorAll("#projList .card").forEach(c=>{if(isNew(c.dataset.date))c.querySelector("h3")?.insertAdjacentHTML("afterbegin",'<span class="badge">NEW</span>')});
 fetch("posts.txt").then(r=>r.text()).then(t=>{const posts=t.split(/^===$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const[title,date,...body]=s.split("\n");return{title,date,body:body.join("\n").trim()}});
-document.getElementById("posts").innerHTML=posts.map(p=>{const paras=p.body.split(/\n\s*\n/);const first=paras[0]||"",rest=paras.slice(1).join("\n\n");return `<article class="card"><h3>${isNew(p.date)?'<span class="badge">NEW</span>':""}${esc(p.title)}</h3><div class="mut">${esc(p.date)}</div><p class="pre">${esc(first)}</p>${rest?`<details><summary>Read more</summary><p class="pre">${esc(rest)}</p></details>`:""}</article>`}).join("")||"No posts yet.";apply()}).catch(()=>{document.getElementById("posts").textContent="Could not load posts."});
+(document.getElementById("posts")||{}).innerHTML=posts.map(p=>{const paras=p.body.split(/\n\s*\n/);const first=paras[0]||"",rest=paras.slice(1).join("\n\n");return `<article class="card"><h3>${isNew(p.date)?'<span class="badge">NEW</span>':""}${esc(p.title)}</h3><div class="mut">${esc(p.date)}</div><p class="pre">${esc(first)}</p>${rest?`<details><summary>Read more</summary><p class="pre">${esc(rest)}</p></details>`:""}</article>`}).join("")||"No posts yet.";apply()}).catch(()=>{(document.getElementById("posts")||{}).textContent="Could not load posts."});
 function route(){const h=location.hash.slice(1);if(!h)scrollTo(0,0);else document.getElementById(h)?.scrollIntoView()}
 addEventListener("hashchange",route);route();apply();
 </script>
@@ -319,7 +319,7 @@ function enhance(){
   const det=art.querySelector("details");
   const first=art.querySelector("p.pre");
   let restText="";
-  if(det){restText=det.querySelector("p")?det.querySelector("p").textContent:"";det.remove()}
+  if(det){restText=det.querySelector("p")?(det.querySelector("p")||{}).textContent:"";det.remove()}
   const total=(first?first.textContent.length:0)+restText.length;
   const paras=restText.split(/\n\s*\n/).filter(Boolean);
   let readBtn=null,restDiv=null;
@@ -352,7 +352,7 @@ function enhance(){
   shareBtn.onclick=()=>{menu.hidden=!menu.hidden;shareBtn.setAttribute("aria-expanded",String(!menu.hidden))};
   const native=menu.querySelector(".nativeshare");
   if(native)native.onclick=()=>navigator.share({title:title,url:url}).catch(()=>{});
-  menu.querySelector(".copylink").onclick=async()=>{try{await navigator.clipboard.writeText(url);fb.textContent=de()?"Link kopiert":"Link copied"}catch(e){fb.textContent=url}};
+  (menu.querySelector(".copylink")||{}).onclick=async()=>{try{await navigator.clipboard.writeText(url);fb.textContent=de()?"Link kopiert":"Link copied"}catch(e){fb.textContent=url}};
   if(location.hash==="#"+id){if(readBtn&&restDiv&&restDiv.hidden)readBtn.click();setTimeout(()=>art.scrollIntoView(),50)}
  });
  labels();
@@ -452,7 +452,7 @@ var GH='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-
 function fixGH(){document.querySelectorAll('a[aria-label="GitHub"] svg').forEach(function(s){s.innerHTML='<path fill="currentColor" d="'+GH+'"/>'})}
 if(!document.querySelector('footer')){var contact=document.querySelector('.t-contact');var row=contact?contact.querySelector('.icon-row'):null;var foot=document.createElement('footer');foot.style.cssText='max-width:1180px;margin:28px auto;padding:28px 20px;border-top:1px solid var(--line)';foot.innerHTML='<div class="foot-grid"><div><strong>Raviranjan Kumar</strong><p class="mut"><span data-en="Computer science, physics and cybersecurity — Bavaria, Germany." data-de="Informatik, Physik und Cybersecurity — Bayern, Deutschland.">Computer science, physics and cybersecurity — Bavaria, Germany.</span></p><div class="foot-icons"></div><p><a href="mailto:theraviranjankr1@gmail.com">theraviranjankr1@gmail.com</a></p></div>'
 +'<nav class="foot-links" aria-label="Footer"><a href="#about"><span data-en="About" data-de="Über mich">About</span></a><a href="#projects"><span data-en="Projects" data-de="Projekte">Projects</span></a><a href="#popularx">Popular on X</a><a href="blog.html">Blog</a><a href="#contact"><span data-en="Contact" data-de="Kontakt">Contact</span></a><a href="cv.pdf"><span data-en="Download CV" data-de="Lebenslauf herunterladen">Download CV</span></a></nav></div>'
-+'<p class="mut">© 2026 Raviranjan Kumar · <a href="#top"><span data-en="Back to top" data-de="Nach oben">Back to top</span></a></p>';if(row)foot.querySelector('.foot-icons').appendChild(row.cloneNode(true));document.body.appendChild(foot)}
++'<p class="mut">© 2026 Raviranjan Kumar · <a href="#top"><span data-en="Back to top" data-de="Nach oben">Back to top</span></a></p>';if(row)foot.querySelector('.foot-icons')?.appendChild(row.cloneNode(true));document.body.appendChild(foot)}
 function labels(){var de=document.documentElement.lang==='de';document.querySelectorAll('footer [data-en]').forEach(function(e){e.textContent=de?e.dataset.de:e.dataset.en})}
 addEventListener('langchange',labels);labels();fixGH();
 function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}

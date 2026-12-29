@@ -89,10 +89,10 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 var lang=localStorage.getItem('lang')||'de';
 var theme=localStorage.getItem('theme')||'dark';
 function syncLabels(){document.querySelectorAll('nav.site-header [data-en],footer [data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)})}
-function applyLang(){document.documentElement.lang=lang;document.title=lang==='de'?'Datenschutzerklärung - Raviranjan Kumar':'Privacy Policy - Raviranjan Kumar';document.getElementById('langBtn').textContent=lang==='de'?'EN':'DE';document.querySelectorAll('[data-block]').forEach(function(el){el.hidden=el.getAttribute('data-block')!==lang});syncLabels()}
-function applyTheme(){document.documentElement.setAttribute('data-theme',theme);document.body.classList.toggle('light',theme==='light');document.getElementById('themeBtn').textContent=theme==='dark'?'Light':'Dark';localStorage.setItem('theme',theme)}
-document.getElementById('langBtn').onclick=function(){lang=lang==='de'?'en':'de';localStorage.setItem('lang',lang);applyLang()};
-document.getElementById('themeBtn').onclick=function(){theme=theme==='dark'?'light':'dark';applyTheme()};
+function applyLang(){document.documentElement.lang=lang;document.title=lang==='de'?'Datenschutzerklärung - Raviranjan Kumar':'Privacy Policy - Raviranjan Kumar';(document.getElementById('langBtn')||{}).textContent=lang==='de'?'EN':'DE';document.querySelectorAll('[data-block]').forEach(function(el){el.hidden=el.getAttribute('data-block')!==lang});syncLabels()}
+function applyTheme(){document.documentElement.setAttribute('data-theme',theme);document.body.classList.toggle('light',theme==='light');(document.getElementById('themeBtn')||{}).textContent=theme==='dark'?'Light':'Dark';localStorage.setItem('theme',theme)}
+(document.getElementById('langBtn')||{}).onclick=function(){lang=lang==='de'?'en':'de';localStorage.setItem('lang',lang);applyLang()};
+(document.getElementById('themeBtn')||{}).onclick=function(){theme=theme==='dark'?'light':'dark';applyTheme()};
 applyTheme();applyLang();
 </script>
 <script defer src="footer.js"></script>
