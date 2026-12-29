@@ -45,4 +45,6 @@ body.light .post h2 a:hover,body.light .old a.title:hover{color:#0a5a40 !importa
 
 
 body.light .rk-ficons a{background:#ffffff !important;border:1px solid #a3b8a5 !important;color:#16211b !important}
+body.light .xmeta,body.light .xrank,body.light #term,body.light .small,body.light small{color:#33473c!important;opacity:1!important}
+body.light input::placeholder,body.light textarea::placeholder{color:#44584d!important;opacity:1!important}
 
