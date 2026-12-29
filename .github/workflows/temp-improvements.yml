@@ -116,12 +116,12 @@ jobs:
               s2, n = re.subn(r"function articleUrl\(\)\{[^}]*\}", "function articleUrl(){return 'https://theraviranjankr.github.io/posts/'+post.slug+'.html'}", s, count=1)
               assert n == 1, 'articleUrl'
               s = s2
-              title_line = "document.title=post.title+' — Raviranjan Kumar';"
-              dyn = (title_line + "var desc=(post.paras[0]||'').slice(0,160);setMeta('description',desc);"
+              anchor = 'var m=document.querySelector'
+              dyn = ("var desc=(window.BlogMedia?BlogMedia.strip(post.paras.join(' ')):(post.paras[0]||'')).slice(0,155);"
                      "setMeta('og:title',post.title,1);setMeta('og:description',desc,1);setMeta('og:url',articleUrl(),1);"
                      "setMeta('twitter:title',post.title);setMeta('twitter:description',desc);"
-                     "var can=document.querySelector('link[rel=\"canonical\"]');if(can)can.href=articleUrl();")
-              s = rep(s, title_line, dyn, 'post dynamic meta')
+                     "var can=document.querySelector('link[rel=\"canonical\"]');if(can)can.href=articleUrl();" + anchor)
+              s = rep(s, anchor, dyn, 'post dynamic meta')
               s = rep(s, "(post.date?' &middot; '+esc(post.date):'')", "(post.date?' &middot; '+esc(post.date):'')+' &middot; '+readingMinutes(post)+' '+(lang==='de'?'Min. Lesezeit':'min read')", 'post reading time')
           write('post.html', s)
           tg = '''<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Telegram Assistant Bot chat illustration">
