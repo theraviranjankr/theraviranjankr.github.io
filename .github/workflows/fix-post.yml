@@ -1,0 +1,35 @@
+name: Fix post script
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escape literal newlines in post.html render code
+        run: |
+          python3 <<'PYEOF'
+          text = open('post.html', encoding='utf-8').read()
+          a = "join('\\n\\n')"
+          b = r"join('\\n\\n')"
+          # a contains real newlines, b contains backslash-n characters
+          a = "join('" + chr(10) + chr(10) + "')"
+          b = "join('" + chr(92) + "n" + chr(92) + "n')"
+          assert a in text, 'join pattern not found'
+          text = text.replace(a, b)
+          c = 'replace(/' + chr(10) + "/g,'<br>')"
+          d = 'replace(/' + chr(92) + "n/g,'<br>')"
+          assert c in text, 'replace pattern not found'
+          text = text.replace(c, d)
+          open('post.html', 'w', encoding='utf-8').write(text)
+          print('fixed')
+          PYEOF
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add post.html
+          git commit -m "Fix literal newlines in article render code"
+          git push
