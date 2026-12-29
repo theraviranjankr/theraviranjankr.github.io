@@ -37,7 +37,7 @@ jobs:
                   p.write_text(s); print('patched', name)
           p = pathlib.Path('datenschutz.html'); s = p.read_text()
           s, n1 = re.subn(r'<p>Es werden ausschließlich Systemschriften.*?</p>', '<p>Die Schriftart Archivo wird lokal auf dieser Website gehostet (fonts/archivo.woff2), ansonsten werden ausschließlich Systemschriften Ihres Geräts verwendet. Es werden keine externen Schriften (z. B. Google Fonts) geladen.</p>', s, flags=re.S)
-          s, n2 = re.subn(r'<p>Only system fonts on your device are used\..*?</p>', '<p>The Archivo font is self-hosted on this website (fonts/archivo.woff2); otherwise only system fonts on your device are used. No external fonts (e.g. Google Fonts) are loaded.</p>', s, flags=re.S)
+          s, n2 = re.subn(r'<p>Only system fonts from your device are used\..*?</p>', '<p>The Archivo font is self-hosted on this website (fonts/archivo.woff2); otherwise only system fonts from your device are used. No external fonts (such as Google Fonts) are loaded.</p>', s, flags=re.S)
           print('datenschutz replacements', n1, n2)
           assert n1 == 1 and n2 == 1
           p.write_text(s)
