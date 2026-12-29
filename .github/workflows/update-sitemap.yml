@@ -1,0 +1,98 @@
+name: Update sitemap from posts.txt
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "posts.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sitemap
+  cancel-in-progress: false
+
+jobs:
+  update-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Regenerate sitemap.xml from posts.txt
+        run: |
+          python3 << 'PY'
+          import re
+          from datetime import datetime, timezone
+
+          BASE = "https://theraviranjankr.github.io"
+          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+          def slugify(title):
+              slug = re.sub(r"[^a-z0-9]+", "-", title.lower())
+              return slug.strip("-")
+
+          def parse_date(value):
+              value = value.strip()
+              for fmt in ("%d %B %Y", "%B %d, %Y", "%Y-%m-%d", "%d.%m.%Y"):
+                  try:
+                      return datetime.strptime(value, fmt).strftime("%Y-%m-%d")
+                  except ValueError:
+                      pass
+              return today
+
+          with open("posts.txt", encoding="utf-8") as f:
+              raw = f.read()
+
+          # Ignore instruction lines starting with # (same rule as blog.html/post.html)
+          lines = [line for line in raw.splitlines() if not line.lstrip().startswith("#")]
+          text = "\n".join(lines)
+
+          posts = []
+          for block in text.split("==="):
+              block_lines = [line.rstrip() for line in block.strip("\n").splitlines()]
+              block_lines = [line for line in block_lines if line.strip()]
+              if len(block_lines) < 2:
+                  continue
+              title = block_lines[0].strip()
+              date = parse_date(block_lines[1])
+              slug = slugify(title)
+              if slug:
+                  posts.append((slug, date))
+
+          urls = [
+              (BASE + "/", today),
+              (BASE + "/projects.html", today),
+              (BASE + "/blog.html", today),
+          ]
+          urls += [(BASE + "/post.html?post=" + slug, date) for slug, date in posts]
+          urls += [
+              (BASE + "/impressum.html", today),
+              (BASE + "/datenschutz.html", today),
+          ]
+
+          out = ['<?xml version="1.0" encoding="UTF-8"?>',
+                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          for loc, lastmod in urls:
+              out.append("  <url><loc>" + loc + "</loc><lastmod>" + lastmod + "</lastmod></url>")
+          out.append("</urlset>")
+          content = "\n".join(out) + "\n"
+
+          with open("sitemap.xml", "w", encoding="utf-8", newline="\n") as f:
+              f.write(content)
+          print(content)
+          PY
+
+      - name: Commit sitemap if it changed
+        run: |
+          if git diff --quiet -- sitemap.xml; then
+            echo "sitemap.xml is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git commit -m "Update sitemap.xml from posts.txt"
+          git push
