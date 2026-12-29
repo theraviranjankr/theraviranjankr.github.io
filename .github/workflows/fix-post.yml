@@ -8,28 +8,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Cache-bust blog assets and strip homepage teaser
+      - name: Check JS syntax and load renderer before article script
         run: |
+          for f in blog-media.js blog-enhance.js header.js footer.js; do echo "== $f"; node --check "$f"; done
           python3 <<'PYEOF'
           for fn in ('post.html', 'blog.html'):
               text = open(fn, encoding='utf-8').read()
-              text = text.replace('blog-media.js"', 'blog-media.js?v=20261230"')
-              text = text.replace('blog-media.css"', 'blog-media.css?v=20261230"')
-              text = text.replace('blog-enhance.js"', 'blog-enhance.js?v=20261230"')
+              text = text.replace('<script defer src="blog-media.js', '<script src="blog-media.js')
               open(fn, 'w', encoding='utf-8').write(text)
-              print(fn, 'versioned')
-          text = open('index.html', encoding='utf-8').read()
-          old = r"var prev=p.body.split(/\n\s*\n/)[0].replace(/\n/g,' ');"
-          new = r"var prev=(p.body.replace(/```[\s\S]*?```/g,' ').split(/\n\s*\n/).filter(function(x){return x.trim()&&!/^\s*##/.test(x)&&!/^\s*\$\$/.test(x)})[0]||'').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\$\$?([^$]+)\$\$?/g,'$1').replace(/`([^`]+)`/g,'$1').replace(/\\\$/g,'$').replace(/\s+/g,' ').trim();"
-          assert old in text, 'teaser line not found'
-          text = text.replace(old, new)
-          open('index.html', 'w', encoding='utf-8').write(text)
-          print('teaser stripped')
+              print(fn, 'renderer synchronous')
           PYEOF
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add post.html blog.html index.html
-          git commit -m "Cache-bust blog assets, strip homepage teaser syntax"
+          git add post.html blog.html
+          git commit -m "Load blog renderer before article script"
           git push
