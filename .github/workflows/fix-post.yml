@@ -8,32 +8,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Repair highlighter regex and load renderer first
+      - name: Keep contents and skip links on the article page
         run: |
           python3 <<'PYEOF'
           text = open('blog-media.js', encoding='utf-8').read()
-          lines = text.split('\n')
-          idx = [i for i, l in enumerate(lines) if 'var re=new RegExp' in l]
-          assert len(idx) == 1, idx
-          i = idx[0]
-          lines[i:i+1] = [
-              r"    var q=String.fromCharCode(39),dq=String.fromCharCode(34),bt=String.fromCharCode(96);",
-              r"    var strPat=dq+dq+dq+'[\\s\\S]*?'+dq+dq+dq+'|'+q+q+q+'[\\s\\S]*?'+q+q+q+'|'+dq+'(?:\\\\.|[^'+dq+'\\\\])*'+dq+'|'+q+'(?:\\\\.|[^'+q+'\\\\])*'+q+'|'+bt+'(?:\\\\.|[^'+bt+'\\\\])*'+bt;",
-              r"    var re=new RegExp('('+comment+')|('+strPat+')|(\\b0[xX][0-9a-fA-F]+\\b|\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b)|(@[A-Za-z_][\\w.]*)|(\\b[A-Za-z_$][\\w$]*)','g');",
-          ]
-          open('blog-media.js', 'w', encoding='utf-8').write('\n'.join(lines))
+          if 'post-toc a[href' not in text:
+              text += "\n/* Static posts use <base href=../>, so hash links must be handled here. */\n"
+              text += "document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('.post-toc a[href^=\"#\"],a.skip-link[href^=\"#\"]'):null;if(!a)return;var id=a.getAttribute('href').slice(1);var el=document.getElementById(id);if(!el)return;e.preventDefault();var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});if(el.id==='main'&&el.focus)el.focus({preventScroll:true});try{history.replaceState(null,'','#'+id);}catch(_){}});\n"
+              open('blog-media.js', 'w', encoding='utf-8').write(text)
           for fn in ('post.html', 'blog.html'):
               text = open(fn, encoding='utf-8').read()
-              text = text.replace('<script defer src="blog-media.js', '<script src="blog-media.js')
-              text = text.replace('?v=20261230"', '?v=20261230b"')
+              text = text.replace('?v=20261230b"', '?v=20261230c"')
               open(fn, 'w', encoding='utf-8').write(text)
-          print('repaired')
+          print('anchor fix added')
           PYEOF
-          for f in blog-media.js blog-enhance.js header.js footer.js; do echo "== $f"; node --check "$f"; done
+          node --check blog-media.js
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add blog-media.js post.html blog.html
-          git commit -m "Fix code highlighter regex, load renderer before article"
+          git commit -m "Keep contents links on static article pages"
           git push
