@@ -1,90 +1,67 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<<
-/F1 2 0 R /F2 3 0 R
->>
+<< /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
->>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
 endobj
 4 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/theraviranjankr)
->> /Border [ 0 0 0 ] /Rect [ 227.314 722.6898 356.916 735.8898 ] /Subtype /Link /Type /Annot
->>
+<< /Length 2582 >>
+stream
+BT /F2 20 Tf 48 800 Td (RAVIRANJAN KUMAR) Tj ET
+BT /F1 11 Tf 48 773 Td (Computer Science  |  Physics  |  Cybersecurity) Tj ET
+BT /F1 10 Tf 48 755 Td (Bavaria, Germany  |  theraviranjankr1@gmail.com) Tj ET
+BT /F1 10 Tf 48 738 Td (github.com/theraviranjankr  |  tryhackme.com/p/theraviranjankr  |  theraviranjankr.github.io) Tj ET
+BT /F2 12 Tf 48 711 Td (PROFILE) Tj ET
+BT /F1 10 Tf 48 692 Td (Preparing for Bachelor's studies in Bavaria, Germany. Aspiring computer science student) Tj ET
+BT /F1 10 Tf 48 675 Td (from India with a strong background in mathematics and physics, now focused on) Tj ET
+BT /F1 10 Tf 48 658 Td (cybersecurity. Open to Werkstudent roles in IT and cybersecurity.) Tj ET
+BT /F2 12 Tf 48 631 Td (PROJECTS) Tj ET
+BT /F2 10 Tf 48 612 Td (Telegram Assistant Bot - Python, Telegram Bot API) Tj ET
+BT /F1 10 Tf 48 595 Td (Live bot for the German Notes community \(15,600+ channel subscribers, 2,000+ group) Tj ET
+BT /F1 10 Tf 48 578 Td (members\): welcome messages, German level tags \(A1-C2\), weekly grammar quiz with) Tj ET
+BT /F1 10 Tf 48 561 Td (rankings, daily Wort des Tages, polls and admin tools. Runs 24/7 on a cloud server.) Tj ET
+BT /F1 10 Tf 48 544 Td (Code: github.com/theraviranjankr/telegram-assistant-bot) Tj ET
+BT /F2 10 Tf 48 517 Td (Password Strength Checker - Python) Tj ET
+BT /F1 10 Tf 48 500 Td (Rates password strength locally on the user's own computer and suggests improvements.) Tj ET
+BT /F1 10 Tf 48 483 Td (Nothing is stored or sent anywhere.) Tj ET
+BT /F2 12 Tf 48 456 Td (EXPERIENCE) Tj ET
+BT /F2 10 Tf 48 437 Td (Subject Matter Expert, Advanced Physics - Chegg India \(Oct 2021 - Oct 2025\)) Tj ET
+BT /F1 10 Tf 48 420 Td (Solved advanced physics problems for students for four years, explaining hard concepts) Tj ET
+BT /F1 10 Tf 48 403 Td (clearly and step by step.) Tj ET
+BT /F2 12 Tf 48 376 Td (SKILLS) Tj ET
+BT /F1 10 Tf 48 357 Td (Mathematics, Physics, Computer Science, Cybersecurity, Python, Linux, Networking,) Tj ET
+BT /F1 10 Tf 48 340 Td (Problem Solving, Curiosity) Tj ET
+BT /F2 12 Tf 48 313 Td (LANGUAGES) Tj ET
+BT /F1 10 Tf 48 294 Td (German \(C1\), English, Hindi) Tj ET
+BT /F2 12 Tf 48 267 Td (ACHIEVEMENTS) Tj ET
+BT /F1 10 Tf 48 248 Td (3rd place, Planspiel Boerse 2025 \(Sparkasse stock market simulation\)) Tj ET
+BT /F1 10 Tf 48 231 Td (German language level C1) Tj ET
+BT /F2 12 Tf 48 204 Td (CURRENTLY LEARNING) Tj ET
+BT /F1 10 Tf 48 185 Td (Linux, networking and web security. Practising on TryHackMe \(Pre Security path\),) Tj ET
+BT /F1 10 Tf 48 168 Td (interested in ethical hacking and defending systems.) Tj ET
+endstream
 endobj
 5 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://tryhackme.com/p/theraviranjankr)
->> /Border [ 0 0 0 ] /Rect [ 78 707.6898 237.544 720.8898 ] /Subtype /Link /Type /Annot
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 6 0 obj
-<<
-/Annots [ 4 0 R 5 0 R ] /Contents 10 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
->>
-endobj
-7 0 obj
-<<
-/PageMode /UseNone /Pages 9 0 R /Type /Catalog
->>
-endobj
-8 0 obj
-<<
-/Author (Raviranjan Kumar) /CreationDate (D:20261229052110+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261229052110+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (CV Raviranjan Kumar) /Trapped /False
->>
-endobj
-9 0 obj
-<<
-/Count 1 /Kids [ 6 0 R ] /Type /Pages
->>
-endobj
-10 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1005
->>
-stream
-Gat=*968fJ']/F3^0TQT9Dm^V\n^HU4.4jKV)M^m,NKMBM(CZM%,p)fA-,=nlHj>aN2:U0Q]?k6+[Xt4nf!nY3;XaA:68g-*XtW\IpeBLmKW4!b%ZUp-m!!R/-E'\GCui@@EQDK7sl^D6=/^=H\+6KV38b5MFYd-&s"h:a9r.NZaDJ\h(XP4gR=OkaD[/i_WU+J(AZn?i7AQoB`&"MZd/*b[uSMC@E0\f!;7fQ\;JM(nZ@Y_Q8K=raE<KCA26T/+t//Gg6M^2ltF<)ICFA13,iJ60n*>*\"S(i9E+0U-Bm]h0>niQ^1<g>YVc2[8EqducJC+de*Bl1ST:?t@?a7GFG>0qi'KFZA/uBr$8ll>e]\>;6T!?EG$hb^S(<^Qjan0o0NEXA=(ElPed/_o6+.phR$:g:Ws!'UO$;k*GS,WZ]<)6BP:HKoh-*=V*VM7JhIcVqN/RRf9S^-]r]&+#'Y)Q>]Ho6%G1j$9LcbNFcE#F%F!8he2,g"P/9_/=bo^3s6@>i4/9.?j_*\(?SR.FE&g]9&Iel1p`BBW\Wlsu6"IE;pWIT,.6-@jk\802ITp>$3BoH@iWiZd7gN.WG6a'GKoOL?C"7MM^^"&nQ[))7[W15,uL=J8m<`mD,_d'f`?Z6`2\$"./`*pPg4.IrWY!.;c,un&$r'R>n$JJm]8h"S!Qk^R'>h=XtXCW]'1DOcB[;q3fMiD\@DB5h-`i&j@Np^2VYbT<s1[uda-*qciNHa-=.U<3a&\fX`8+rOT@?*J%B"qPbhOSMU&)3Brfgi@M;)^tJWV0cckE3K&+teb=1EY$$o'tq7-Xpeg@@\dtg0i3N78fTc[Q>^cCkt)U1ZOP^cMhZ&N\ig8`t?R;?3tpSZF@^sI4*Ln'PJcP'OiMZZAfu`q,KJD(e\emS2<C>mh)nL>9RQBV`8rLVk5?m>2aq7_.pLrWpBhObYJ-^F9L`1CCDX>[ueOe&utk]+%!C0+V_JH2MZ'e6S%LVcm((Yr!"W5Lj&~>endstream
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 xref
-0 11
+0 7
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000505 00000 n 
-0000000689 00000 n 
-0000000917 00000 n 
-0000000985 00000 n 
-0000001274 00000 n 
-0000001333 00000 n 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002885 00000 n 
+0000002955 00000 n 
 trailer
-<<
-/ID 
-[<9261e0e3450b0b90f27489f277dba549><9261e0e3450b0b90f27489f277dba549>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 8 0 R
-/Root 7 0 R
-/Size 11
->>
+<< /Size 7 /Root 1 0 R >>
 startxref
-2430
+3030
 %%EOF
