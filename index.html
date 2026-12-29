@@ -10,7 +10,15 @@
 <meta property="og:description" content="Portfolio of Raviranjan Kumar: math, physics, computer science and cybersecurity.">
 <meta property="og:url" content="https://theraviranjankr.github.io/">
 <meta property="og:image" content="https://theraviranjankr.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Raviranjan Kumar – Portfolio">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Raviranjan Kumar – Portfolio">
+<meta name="twitter:description" content="Portfolio of Raviranjan Kumar: math, physics, computer science and cybersecurity.">
+<meta name="twitter:image" content="https://theraviranjankr.github.io/preview.png">
+<link rel="canonical" href="https://theraviranjankr.github.io/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
 :root{--bg:#f7f7f4;--card:#fff;--fg:#17201c;--mut:#5d6a63;--line:#dfe3dc;--acc:#0f6b4f;--on:#fff}
 @media(prefers-color-scheme:dark){:root{--bg:#111513;--card:#1a201d;--fg:#e8ede9;--mut:#9aa8a0;--line:#2c3531;--acc:#5fd0a8;--on:#08130e}}
@@ -22,207 +30,256 @@ h1{text-transform:uppercase;font-size:2rem;overflow-wrap:anywhere;line-height:1.
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
 .mut{color:var(--mut)}.pre{white-space:pre-wrap}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin:0 6px 8px 0}
-input,textarea{width:100%;font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:4px 0 12px}
-button{font:inherit;background:var(--acc);color:var(--on);border:0;border-radius:8px;padding:9px 16px;margin:0 8px 8px 0;cursor:pointer}
+input,textarea{width:100%;font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0}
+button{font:inherit;background:var(--acc);color:var(--on);border:0;border-radius:8px;padding:9px 16px;cursor:pointer;margin:8px 8px 0 0}
 button.alt{background:none;color:var(--acc);border:1px solid var(--line)}
 [hidden]{display:none!important}
-nav{position:sticky;top:0;z-index:1;background:var(--bg);padding-bottom:8px;border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:1;background:var(--bg);padding-bottom:8px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
 nav a{padding:8px 0;text-decoration:none;font-weight:600}
 h1{font-size:clamp(1.7rem,7vw,3rem)}h2{scroll-margin-top:64px}
 button,input,textarea{min-height:44px}
 #projList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 #projList .card{margin:0}
-@media(min-width:900px){body{font-size:17px}main,nav{max-width:920px;padding-left:32px;padding-right:32px}h1{margin-top:64px}.card{padding:22px}#aboutText{max-width:68ch}}
+@media(min-width:900px){body{font-size:17px}main,nav{max-width:920px;padding-left:32px;padding-right:32px}}
 @media(prefers-reduced-motion:no-preference){
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hero,#about,#aboutText,#skills{animation:up .6s ease both}
-#tag{animation-delay:.1s}#about{animation-delay:.2s}#aboutText{animation-delay:.3s}#skills{animation-delay:.4s}
-.card{animation:up .5s ease both;transition:translate .2s,box-shadow .2s}
-.chip{transition:translate .2s,border-color .2s}button{transition:scale .15s}
-.card:hover{translate:0 -3px;box-shadow:0 8px 24px #0002}.chip:hover{translate:0 -2px;border-color:var(--acc)}button:active{scale:.96}
-}
-.hero{text-align:center;padding:48px 0 16px;border-bottom:1px solid var(--line)}.hero h1{margin:0 0 8px}
-.hi{margin:0;color:var(--acc);font-size:1.3rem;font-weight:600}
-.btn{display:inline-block;background:var(--acc);color:var(--on);border:1px solid var(--acc);border-radius:8px;padding:9px 18px;margin:4px;text-decoration:none}
-.btn.ghost{background:none;color:var(--acc)}
-nav{flex-wrap:wrap;gap:0 16px;justify-content:center}h2{text-align:center}
-summary{cursor:pointer;font-weight:600;min-height:32px}
-article p{white-space:pre-wrap}
-.badge{background:var(--acc);color:var(--on);border-radius:99px;font-size:.75rem;padding:2px 10px;margin-right:8px}
-.card.new{border:2px solid var(--acc)}
-nav a .badge{font-size:.65rem;padding:1px 6px}
-.btn .badge{background:var(--card);color:var(--acc);border:1px solid var(--acc);margin:0 0 0 8px!important}
-#contact{list-style:none;padding:0}#contact li{overflow-wrap:anywhere}
-.btn{position:relative}
-.btn .badge{position:absolute;top:-10px;right:-8px;margin:0!important;padding:0 7px;background:#c2410c;color:#fff;border:0;font-size:.65rem;font-weight:700}
-h2 .badge{font-size:.65rem;vertical-align:middle;margin:0 0 0 8px;padding:1px 8px;background:#c2410c;color:#fff}
-#contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
-#contact li{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px;transition:translate .2s,border-color .2s}
-#contact li:hover{translate:0 -2px;border-color:var(--acc)}
-#contact strong{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
-#contact a{display:block;text-decoration:none;font-weight:600}
-footer{max-width:720px;margin:48px auto 0;padding:16px 20px 32px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:.9rem}footer p{margin:4px 0}
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.shield{width:96px;height:96px;fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.term{font:600 .95rem/1.6 ui-monospace,monospace;color:var(--acc);min-height:3.2em;margin:8px 0}
-.term::after{content:"_"}
-nav{backdrop-filter:blur(8px)}
-@media(prefers-reduced-motion:no-preference){
-.shield path,.shield rect{stroke-dasharray:300;animation:draw 2s ease both}
-.shield{animation:glow 3s ease-in-out 2s infinite}
-.term::after{animation:blink 1s steps(1) infinite}
-@keyframes draw{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
-@keyframes glow{50%{filter:drop-shadow(0 0 10px var(--acc))}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main>*{animation:rise .5s both}
+.card{transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+html{scroll-behavior:smooth}}
+</style>
+<style id="theme">
+html[data-theme=dark]{--bg:#0d100e;--card:#171c19;--fg:#e9eee9;--mut:#a7b3ab;--line:#2b332e;--acc:#54d9a5;--on:#06130c}
+html[data-theme=light]{--bg:#f6f5f0;--card:#fff;--fg:#17201c;--mut:#5d6a63;--line:#dfe3dc;--acc:#0f6b4f;--on:#fff}
+body{transition:background .3s,color .3s}
+</style>
+<style id="design2">
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em}
+main,nav{max-width:780px}
+nav{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent)}
+nav a{border-radius:99px;padding:8px 12px}
+nav a:hover{background:var(--card);color:var(--acc)}
+h1{font-size:clamp(2.2rem,8vw,4rem);letter-spacing:-.01em;line-height:1.02;margin-top:56px}
+h2{font-size:1.5rem;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.tag{font-size:1.15rem;color:var(--mut);margin:0 0 4px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;border-radius:99px;padding:10px 20px;margin:10px 8px 0 0;min-height:44px}
+.btn.primary{background:var(--acc);color:var(--on)}
+.btn.ghost{border:1px solid var(--line);color:var(--fg)}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .2s}
+.card{border-radius:16px;padding:20px;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.chip{background:var(--card)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:28px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--acc)}
+.stat span{color:var(--mut);font-size:.9rem}
+.badge{display:inline-block;background:var(--acc);color:var(--on);border-radius:99px;padding:1px 10px;font-size:.72rem;font-weight:700;vertical-align:2px;margin-right:6px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:20px 0 32px;color:var(--mut)}
+footer a{color:var(--mut)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+@media(prefers-reduced-motion:no-preference){main>*{animation-duration:.6s}}
+.term{font-family:ui-monospace,Consolas,monospace;color:var(--acc);min-height:1.6em}
+.term::after{content:"▍";animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-}
-:root,:root.dark{--bg:#0b0f0e;--card:#131a18;--fg:#e8efeb;--mut:#93a39b;--line:#24302c;--acc:#4ee0a8;--on:#04130d;color-scheme:dark}
-:root.light{--bg:#f7f7f4;--card:#fff;--fg:#17201c;--mut:#5d6a63;--line:#dfe3dc;--acc:#0f6b4f;--on:#fff;color-scheme:light}
-h1{letter-spacing:-.02em}
-#theme{background:none;color:var(--acc);border:1px solid var(--line);min-height:32px;padding:2px 12px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:24px 0 8px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px;font-size:.8rem;color:var(--mut)}
-.stats b{display:block;font-size:1.6rem;color:var(--acc)}
-.tile{position:relative;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);border-radius:20px;padding:4px 20px 20px;margin:16px 0;background-image:radial-gradient(260px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%);transition:border-color .2s}
-.tile:hover{border-color:var(--acc)}
-.tile h2{text-align:left;margin:16px 0 12px;font-size:1.15rem}
-.tile .card{margin:0}
-@media(min-width:900px){#home{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-items:stretch}#home>.hero,#home>.stats{grid-column:1/-1}.tile{margin:0;grid-column:span 3}.t-skillsH{grid-column:span 2}.t-experience{grid-column:span 4}.t-about,.t-projects,.t-education,.t-contactH{grid-column:1/-1}#home2 .tile{margin:16px 0}}
-@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.tile{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}}
-#lang{background:none;color:var(--acc);border:1px solid var(--line);min-height:32px;padding:2px 12px;margin:0}
-#contact{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-#contact li.icon{padding:0;border-radius:50%;width:60px;height:60px}
-#contact li.icon strong{display:none}
-#contact a.ic{display:flex;width:100%;height:100%;align-items:center;justify-content:center}
-#contact a.ic svg{width:28px;height:28px;fill:currentColor}
-.casual{display:block;width:min(78%,280px);height:auto;margin:22px auto 8px;border-radius:18px;border:1px solid var(--line);box-shadow:0 12px 32px #0006;rotate:-2deg;transition:rotate .3s}
-.casual:hover{rotate:0deg}
-.timeline{list-style:none;margin:0;padding:0}
-.timeline li{position:relative;padding:0 0 18px 26px;border-left:2px solid var(--line);margin-left:6px}
-.timeline li:last-child{border-color:transparent;padding-bottom:0}
-.timeline li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--acc)}
-.timeline small{display:block;color:var(--acc);font-weight:600}.timeline strong{display:block;font-size:1.05rem}.timeline span{color:var(--mut)}
+</style>
+<style id="design3">
+:root{--font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+body{font-family:var(--font)}
+main,nav{max-width:1120px}
+nav{gap:4px}
+#home{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:start;padding-bottom:8px}
+#home>*{grid-column:1/-1;min-width:0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.tile>h2{margin-top:0}
+.tile .card{background:var(--bg)}
+@media(min-width:860px){
+#home>.hero{grid-column:1/13}
+#home>.t-about{grid-column:1/8}
+#home>.t-projects{grid-column:8/13}
+#home>.t-skills{grid-column:1/6}
+#home>.t-experience{grid-column:6/13}
+#home>.t-achievements{grid-column:1/6}
+#home>.t-learning{grid-column:6/13}
+#home>.t-education{grid-column:1/8}
+#home>.t-contact{grid-column:8/13}}
+.hero{padding:8px 4px 0}
+.stats{margin:0}
+.casual{display:block;width:auto;max-width:min(78%,240px);max-height:55vh;height:auto;border-radius:20px;border:1px solid var(--line);margin:18px 0 4px;box-shadow:0 8px 28px rgb(0 0 0/.18)}
+</style>
+<style id="design4">
+#home>.stats{grid-column:1/-1}
+.tile h2::after{display:none}
+#home>.t-projects #projList{grid-template-columns:1fr}
+#home>.t-contact ul,#home>.t-education ul{list-style:none;padding:0;margin:0}
+#home>.t-contact li{padding:8px 0;border-bottom:1px solid var(--line)}
+#home>.t-contact li:last-child{border-bottom:0}
+#home>.t-education li{padding:6px 0}
+#home>.t-experience .card,#home>.t-achievements .card{margin:0 0 12px}
+#home>.t-experience .card:last-child,#home>.t-achievements .card:last-child{margin-bottom:0}
+@media(min-width:860px){
+#home>.t-about{grid-column:1/6}
+#home>.t-projects{grid-column:6/13}
+#home>.t-skills{grid-column:1/5}
+#home>.t-experience{grid-column:5/13}
+#home>.t-achievements{grid-column:1/5}
+#home>.t-learning{grid-column:5/13}}
+</style>
+<style id="design5">
+.hero{display:grid;grid-template-columns:1fr;gap:8px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1fr) auto;column-gap:40px}
+.hero .casual{margin:0}}
+.hero .casual{justify-self:start}
+@media(min-width:860px){.hero .casual{justify-self:end}}
+</style>
+<style id="design6">
+#home>.t-blog{grid-column:1/-1}
+#posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+#posts .card{margin:0}
+details summary{cursor:pointer;color:var(--acc);font-weight:600;padding:8px 0}
+</style>
+<style id="design7">
+@font-face{font-family:Archivo;src:url(https://fonts.gstatic.com/s/archivo/v19/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLySOxK-vA.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--font:Archivo,"Segoe UI",system-ui,sans-serif}
+h1{font-stretch:118%;font-weight:820;letter-spacing:.005em}
+h2{font-stretch:110%;font-weight:740}
+.stat b{font-stretch:115%}
+nav a{font-weight:650}
+</style>
+<style id="design8">
+nav .logo{font-weight:820;font-stretch:118%;font-size:1.05rem;padding:8px 12px 8px 0;color:var(--fg)}
+nav .logo:hover{background:none;color:var(--acc)}
+nav .sp{flex:1}
+#langBtn,#themeBtn{margin:0;padding:8px 14px;border-radius:99px;background:none;color:var(--fg);border:1px solid var(--line);font-weight:650;min-height:40px}
+#langBtn:hover,#themeBtn:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<style id="design9">
+#home>.t-contact li{display:flex;align-items:center;gap:12px}
+#home>.t-contact li strong{display:none}
+#home>.t-contact li a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;color:var(--fg);padding:6px 0}
+#home>.t-contact li a:hover{color:var(--acc)}
+#home>.t-contact svg{width:22px;height:22px;fill:currentColor;flex:none}
+</style>
+<style id="design10">
+#home>.t-projects #projList{grid-template-columns:1fr}
+@media(min-width:860px){#home>.t-projects #projList{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<canvas id="fx" aria-hidden="true"></canvas>
-<nav><a href="#about">About</a><a href="#projects">Projects</a><a href="#skillsH">Skills</a><a href="#experience">Experience</a><a href="#learning">Learning</a><a href="#education">Education</a><a href="#blog">Blog</a><a href="#contactH">Contact</a><button id="theme" type="button">Light</button><button id="lang" type="button">DE</button></nav>
-<main>
-<div id="home">
-<header class="hero"><svg class="shield" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 86 20v26c0 24-16 40-36 48C30 86 14 70 14 46V20Z"/><rect x="34" y="46" width="32" height="24" rx="4"/><path d="M40 46v-8a10 10 0 0 1 20 0v8M50 55v7"/></svg>
-<p class="hi">Hi, I'm</p>
+<nav><a class="logo" href="#" aria-label="Home">RK</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#blog">Blog</a><a href="#contactH">Contact</a><span class="sp"></span><button id="langBtn" type="button">DE</button><button id="themeBtn" type="button">Light</button></nav>
+<main id="home">
+<div class="hero"><div>
 <h1>Raviranjan Kumar</h1>
-<p class="mut" id="tag">Bachelor's student in Bavaria, Germany | Math, physics, computer science and cybersecurity</p>
-<p class="term" id="term" aria-label="Learning Linux, networking and web security"></p>
-<p><a class="btn" href="#projects">Projects</a><a class="btn ghost" href="#blog">Blog</a><a class="btn ghost" href="https://github.com/theraviranjankr">GitHub</a><a class="btn ghost" href="cv.pdf" download="Raviranjan-Kumar-CV.pdf">CV</a></p>
-<img class="casual" src="photo.jpg" alt="Raviranjan by a river" width="700" height="1105">
-</header>
-<div class="stats"><div><b>4 yrs</b>Physics expert at Chegg</div><div><b>3rd</b>Planspiel Börse 2025</div></div>
-<h2 id="about">About me</h2><p class="pre" id="aboutText">Hi, I'm Raviranjan, from India, now doing my Bachelor's in Bavaria, Germany.
-
-I love math, physics and computers. Cybersecurity is what I'm most curious about right now. I like taking a hard problem and staying with it until it makes sense.
-
-This is where I write down what I learn.</p>
+<p class="tag">Computer science · physics · cybersecurity</p>
+<p class="mut">Open to Werkstudent roles in IT &amp; cybersecurity · Bavaria, Germany</p>
+<p class="term" id="term" aria-hidden="true"></p>
+<p>I am Raviranjan Kumar, a mathematics and physics enthusiast doing my Bachelor's in Bavaria, Germany. I love solving hard problems and sharing what I learn.</p>
+<p><a class="btn primary" href="#projects">View Projects</a><a class="btn ghost" href="#blog">Blog</a><a class="btn ghost" href="https://github.com/theraviranjankr">GitHub</a><a class="btn ghost" href="cv.pdf">Download CV</a></p>
+</div><img class="casual" src="photo.jpg" alt="Portrait of Raviranjan Kumar"></div>
+<div class="stats">
+<div class="stat"><b>C1</b><span>German (DSH-2)</span></div>
+<div class="stat"><b>4 yrs</b><span>Physics tutor at Chegg</span></div>
+<div class="stat"><b>2</b><span>Projects built</span></div>
+<div class="stat"><b>3rd</b><span>Planspiel Börse</span></div>
+</div>
+<h2 id="about">About</h2>
+<p>I am Raviranjan Kumar, a mathematics and physics enthusiast doing my Bachelor's in Bavaria, Germany. I love solving hard problems and sharing what I learn.</p>
+<p>For four years I worked as a physics subject-matter expert at Chegg, explaining mechanics, electromagnetism, thermodynamics and more to students. Teaching taught me to break big problems into small, clear steps — the same way I now approach code and security.</p>
+<p>Right now I am learning cybersecurity and Python, building small tools and writing about the journey here.</p>
 <h2 id="projects">Projects</h2>
 <div id="projList">
-<!-- To add a project, copy one whole "card" block, change the text and set data-date to the day you add it -->
-<div class="card" data-date="29 December 2026"><h3>Password Strength Checker</h3><div>Rates a password on your own computer and suggests how to improve it. Nothing is stored or sent.</div><small class="mut">Made with: Python (standard library only)</small><br><a href="https://github.com/theraviranjankr/theraviranjankr.github.io/blob/main/password_checker.py">Code</a></div>
-<div class="card" data-date="28 December 2026"><h3>Telegram Assistant Bot</h3><div>Sends one German or English welcome message when someone new writes to me on Telegram, then leaves the rest of the chat to me. It doesn't store message text.</div><small class="mut">Made with: Python (standard library only), Telegram Bot API</small><br><a href="https://github.com/theraviranjankr/telegram-assistant-bot">Code</a></div>
+<div class="card" data-date="28 December 2026"><h3>Password Strength Checker <span class="badge">Live demo</span></h3><div>Rates a password and lists what to improve: length, mixed case, digits and symbols.</div><small class="mut">Made with: Python</small><div><label>Try it: <input id="pwDemo" type="password" autocomplete="off" placeholder="Type a test password"></label><div id="pwBar" style="height:8px;border-radius:99px;background:var(--line);overflow:hidden"><div id="pwFill" style="height:100%;width:0;background:var(--acc);transition:width .2s"></div></div><p class="mut" id="pwOut" aria-live="polite"></p><p class="mut">Runs only in your browser — nothing is sent or stored.</p></div><a href="https://github.com/theraviranjankr/theraviranjankr.github.io/blob/main/password_checker.py">Code</a></div>
+<div class="card" data-date="28 December 2026"><h3>Telegram Assistant Bot <span class="badge">Live</span></h3><div>Live bot for my German Notes community (15,600+ channel subscribers, 2,000+ group members): welcome messages, German level tags (A1–C2), a weekly grammar quiz with rankings, a daily Wort des Tages, plus polls and admin tools. Runs 24/7.</div><small class="mut">Made with: Python, Telegram Bot API, Automation</small><br><a href="https://github.com/theraviranjankr/telegram-assistant-bot">Code</a></div>
 </div>
-<h2 id="skillsH">Skills</h2><div id="skills"><span class="chip">Mathematics</span><span class="chip">Physics</span><span class="chip">Computer Science</span><span class="chip">Cybersecurity</span><span class="chip">Problem solving</span><span class="chip">Curiosity</span></div>
+<h2 id="skills">Skills</h2>
+<div><span class="chip">Python</span><span class="chip">Linux</span><span class="chip">Networking</span><span class="chip">Cybersecurity basics</span><span class="chip">Mathematics</span><span class="chip">Physics</span><span class="chip">Teaching</span><span class="chip">German (C1)</span></div>
+<h2 id="languages">Languages</h2>
+<div><span class="chip">German (C1)</span><span class="chip">English</span><span class="chip">Hindi</span></div>
 <h2 id="experience">Experience</h2>
-<div class="card"><h3>Subject Matter Expert, Advanced Physics</h3><small class="mut">Chegg India · October 2021 to October 2025</small><p>Solved students' questions and problems in advanced physics.</p></div>
+<div class="card"><h3>Physics Subject-Matter Expert — Chegg</h3><div class="mut">Oct 2021 – Oct 2025</div><div>Solved and explained university-level physics problems for students worldwide.</div></div>
+<div class="card"><h3>German Notes — Telegram community</h3><div class="mut">2025 – present</div><div>Run a German-learning community and build tools for it.</div></div>
+<div class="card"><h3>Planspiel Börse — team competition</h3><div class="mut">2025</div><div>Stock-market simulation; our team finished 3rd.</div></div>
 <h2 id="achievements">Achievements</h2>
-<div class="card"><h3>3rd place, Planspiel Börse 2025</h3><div>A stock market simulation game run by the German savings banks (Sparkasse).</div></div>
-<h2 id="learning">Currently learning</h2><p class="card">Linux, networking and web security. I practise on <a href="https://tryhackme.com/p/theraviranjankr">TryHackMe</a>, and I'm interested in ethical hacking and defending systems.</p>
-<h2 id="education">Education</h2><ul class="timeline card"><li><small>Now · Bavaria, Germany</small><strong>Bachelor's studies</strong><span>Focus of interest: mathematics, physics, computer science and cybersecurity.</span></li><li><small>Alongside · TryHackMe</small><strong>Self-study in security</strong><span>Linux, networking, web security and ethical hacking.</span></li></ul>
-<h2 id="contactH">Contact</h2>
-<ul id="contact">
-<!-- To add a profile, copy one whole <li> line and change the name and link -->
-<li><strong>Email</strong> <a href="mailto:theraviranjankr1@gmail.com">theraviranjankr1@gmail.com</a></li>
-<li><strong>GitHub</strong> <a href="https://github.com/theraviranjankr">theraviranjankr</a></li>
-<li><strong>TryHackMe</strong> <a href="https://tryhackme.com/p/theraviranjankr">theraviranjankr</a></li>
-<li><strong>Discord</strong> <a href="https://discord.com/users/990243123991040050">Message me</a></li>
+<div class="card"><h3>3rd place — Planspiel Börse</h3><div>Finished 3rd in the stock-market simulation competition.</div></div>
+<div class="card"><h3>German C1 (DSH-2)</h3><div>Passed the DSH-2 German language examination for university study.</div></div>
+<h2 id="learning">Currently learning</h2>
+<div><span class="chip">Linux</span><span class="chip">Networking</span><span class="chip">Python</span><a class="chip" href="https://tryhackme.com/p/theraviranjankr">TryHackMe</a></div>
+<h2 id="education">Education</h2>
+<ul>
+<li><strong>Now</strong> — Bachelor's studies, Bavaria, Germany</li>
+<li><strong>DSH-2</strong> — German C1 language examination</li>
+<li><strong>School</strong> — Mathematics and Physics focus</li>
 </ul>
-</div>
-<div id="blogView" hidden><h2>Blog</h2><div id="posts">Loading…</div></div>
+<h2 id="blog">Blog</h2>
+<p class="mut">Posts are in English.</p>
+<div id="posts">Loading…</div>
+<h2 id="contactH">Contact</h2>
+<ul>
+<li><strong>Email</strong> <a href="mailto:theraviranjankr@gmail.com">theraviranjankr@gmail.com</a></li>
+<li><strong>GitHub</strong> <a href="https://github.com/theraviranjankr">github.com/theraviranjankr</a></li>
+</ul>
+<footer>© 2026 Raviranjan Kumar · <a href="https://github.com/theraviranjankr">GitHub</a> · <a href="mailto:theraviranjankr@gmail.com">Email</a> · <a href="#">Back to top</a></footer>
 </main>
-<footer><p>Learning security, one step at a time.</p><p><a href="https://github.com/theraviranjankr">GitHub</a> · <a href="https://tryhackme.com/p/theraviranjankr">TryHackMe</a> · <a href="https://discord.com/users/990243123991040050">Discord</a> · <a href="mailto:theraviranjankr1@gmail.com">Email</a></p><p>© 2026 Raviranjan Kumar · <a href="#">Back to top</a></p></footer>
 <script>
-const isNew=d=>Date.now()-new Date(d).getTime()<14*864e5;
-function mark(sel,on){document.querySelectorAll(sel).forEach(a=>{a.querySelector(".badge")?.remove();
- if(on){const n=document.createElement("span");n.className="badge";n.textContent="NEW";n.style.margin="0 0 0 6px";a.append(n)}})}
-let newProject=false;
-document.querySelectorAll("#projList .card[data-date]").forEach(c=>{if(isNew(c.dataset.date)){newProject=true;c.classList.add("new");const n=document.createElement("span");n.className="badge";n.textContent="NEW";c.querySelector("h3").prepend(n)}});
-mark('.hero a[href="#projects"]',newProject);
-function route(){const h=location.hash.slice(1),blog=h==="blog";
- document.getElementById("home").hidden=blog;document.getElementById("blogView").hidden=!blog;
- if(blog||!h)scrollTo(0,0);else document.getElementById(h)?.scrollIntoView()}
-addEventListener("hashchange",route);route();
-const getText=u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()});
-const MONTHS={januar:"January",februar:"February","märz":"March",april:"April",mai:"May",juni:"June",juli:"July",august:"August",september:"September",oktober:"October",november:"November",dezember:"December"};
-const toDate=d=>new Date(String(d).replace(/(\d+)\.?\s+([A-Za-zä]+)/,(m,a,b)=>a+" "+(MONTHS[b.toLowerCase()]||b)));
-function loadPosts(){
-getText("posts.txt").then(text=>{
- const box=document.getElementById("posts");box.textContent="";let newPost=false;
- text.replace(/\r/g,"").split(/^===\s*$/m).map(p=>p.trim()).filter(Boolean).forEach((p,i)=>{
-  const [title,date,...body]=p.split("\n"),a=document.createElement("article"),d=document.createElement("details"),sum=document.createElement("summary"),t=document.createElement("p");
-  a.className="card";d.open=i===0;sum.textContent=title+" · "+(date||"");t.textContent=body.join("\n").trim();
-  const age=Date.now()-toDate(date).getTime();
- if(age<14*864e5){newPost=true;a.classList.add("new");const n=document.createElement("span");n.className="badge";n.textContent="NEW";sum.prepend(n)}
- d.append(sum,t);a.append(d);box.append(a)});
- mark('.hero a[href="#blog"]',newPost);
-}).catch(()=>document.getElementById("posts").textContent="The posts could not load.");}
-setTimeout(loadPosts);
+const DE={
+"About":"Über mich","Projects":"Projekte","Skills":"Kenntnisse","Experience":"Erfahrung","Blog":"Blog","Contact":"Kontakt","Light":"Hell","Dark":"Dunkel",
+"Computer science · physics · cybersecurity":"Informatik · Physik · Cybersecurity",
+"Open to Werkstudent roles in IT & cybersecurity · Bavaria, Germany":"Offen für Werkstudentenstellen in IT & Cybersecurity · Bayern, Deutschland",
+"I am Raviranjan Kumar, a mathematics and physics enthusiast doing my Bachelor's in Bavaria, Germany. I love solving hard problems and sharing what I learn.":"Ich bin Raviranjan Kumar, ein Mathematik- und Physik-Enthusiast und mache meinen Bachelor in Bayern, Deutschland. Ich löse gern schwierige Probleme und teile, was ich lerne.",
+"View Projects":"Projekte ansehen","Download CV":"Lebenslauf herunterladen",
+"German (DSH-2)":"Deutsch (DSH-2)","4 yrs":"4 Jahre","Physics tutor at Chegg":"Physik-Tutor bei Chegg","Projects built":"Projekte gebaut","3rd":"3. Platz",
+"For four years I worked as a physics subject-matter expert at Chegg, explaining mechanics, electromagnetism, thermodynamics and more to students. Teaching taught me to break big problems into small, clear steps — the same way I now approach code and security.":"Vier Jahre lang habe ich als Physik-Fachexperte bei Chegg gearbeitet und Studierenden Mechanik, Elektromagnetismus, Thermodynamik und mehr erklärt. Das Unterrichten hat mich gelehrt, große Probleme in kleine, klare Schritte zu zerlegen — genauso gehe ich heute an Code und Sicherheit heran.",
+"Right now I am learning cybersecurity and Python, building small tools and writing about the journey here.":"Zurzeit lerne ich Cybersecurity und Python, baue kleine Tools und schreibe hier über diesen Weg.",
+"Password Strength Checker":"Passwort-Prüfer","Live demo":"Live-Demo","Live":"Live","Try it:":"Ausprobieren:","Runs only in your browser — nothing is sent or stored.":"Läuft nur in deinem Browser — nichts wird gesendet oder gespeichert.",
+"Rates a password and lists what to improve: length, mixed case, digits and symbols.":"Bewertet ein Passwort und zeigt Verbesserungen: Länge, Groß- und Kleinschreibung, Ziffern und Sonderzeichen.",
+"Made with: Python":"Gebaut mit: Python","Code":"Code",
+"Live bot for my German Notes community (15,600+ channel subscribers, 2,000+ group members): welcome messages, German level tags (A1–C2), a weekly grammar quiz with rankings, a daily Wort des Tages, plus polls and admin tools. Runs 24/7.":"Live-Bot für meine German-Notes-Community (15.600+ Kanal-Abonnenten, 2.000+ Gruppenmitglieder): Willkommensnachrichten, Deutsch-Niveau-Tags (A1–C2), ein wöchentliches Grammatik-Quiz mit Rangliste, ein tägliches Wort des Tages sowie Umfragen und Admin-Tools. Läuft rund um die Uhr.",
+"Made with: Python, Telegram Bot API, Automation":"Gebaut mit: Python, Telegram Bot API, Automatisierung",
+"Networking":"Netzwerke","Cybersecurity basics":"Cybersecurity-Grundlagen","Mathematics":"Mathematik","Physics":"Physik","Teaching":"Unterrichten","German (C1)":"Deutsch (C1)",
+"Languages":"Sprachen","English":"Englisch",
+"Physics Subject-Matter Expert — Chegg":"Physik-Fachexperte — Chegg","Oct 2021 – Oct 2025":"Okt. 2021 – Okt. 2025",
+"Solved and explained university-level physics problems for students worldwide.":"Physikaufgaben auf Universitätsniveau für Studierende weltweit gelöst und erklärt.",
+"German Notes — Telegram community":"German Notes — Telegram-Community","2025 – present":"2025 – heute",
+"Run a German-learning community and build tools for it.":"Ich leite eine Deutsch-Lerncommunity und baue Tools dafür.",
+"Planspiel Börse — team competition":"Planspiel Börse — Teamwettbewerb",
+"Stock-market simulation; our team finished 3rd.":"Börsensimulation; unser Team wurde Dritter.",
+"Achievements":"Erfolge","3rd place — Planspiel Börse":"3. Platz — Planspiel Börse",
+"Finished 3rd in the stock-market simulation competition.":"Dritter Platz beim Börsensimulations-Wettbewerb.",
+"German C1 (DSH-2)":"Deutsch C1 (DSH-2)",
+"Passed the DSH-2 German language examination for university study.":"DSH-2-Prüfung für das Studium an einer deutschen Universität bestanden.",
+"Currently learning":"Aktuell lerne ich",
+"Education":"Bildungsweg","Now":"Jetzt","Bachelor's studies, Bavaria, Germany":"Bachelorstudium, Bayern, Deutschland",
+"German C1 language examination":"Deutschprüfung auf C1-Niveau","School":"Schule","Mathematics and Physics focus":"Schwerpunkt Mathematik und Physik",
+"Posts are in English.":"Beiträge sind auf Englisch (EN).",
+"Email":"E-Mail","Message me":"Nachricht schreiben","Back to top":"Nach oben","Loading…":"Lädt…","Read more":"Weiterlesen","NEW":"NEU",
+"Write a post":"Beitrag schreiben","Edit my page":"Seite bearbeiten","Save":"Speichern","Cancel":"Abbrechen"
+};
+let lang=localStorage.getItem("lang")||"en",theme=localStorage.getItem("theme")||"dark";
+const orig=new WeakMap();
+function walk(n){if(n.nodeType===3){const t=n.textContent.trim();if(t){if(!orig.has(n))orig.set(n,n.textContent);const en=orig.get(n).trim();if(lang==="de"&&DE[en])n.textContent=orig.get(n).replace(en,DE[en]);else n.textContent=orig.get(n)}}else if(n.nodeType===1&&n.tagName!=="SCRIPT"&&n.tagName!=="STYLE"){if(n.id==="posts"){n.querySelectorAll(".badge,summary").forEach(walk);return}for(const c of n.childNodes)walk(c)}}
+function apply(){document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;document.getElementById("langBtn").textContent=lang==="de"?"EN":"DE";document.getElementById("themeBtn").textContent=lang==="de"?(theme==="dark"?"Hell":"Dunkel"):(theme==="dark"?"Light":"Dark");walk(document.body);dispatchEvent(new Event("langchange"))}
+document.getElementById("langBtn").onclick=()=>{lang=lang==="de"?"en":"de";localStorage.setItem("lang",lang);apply()};
+document.getElementById("themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark";localStorage.setItem("theme",theme);apply()};
+const WORDS={en:["study","teach","code","secure","share"],de:["lernen","lehren","programmieren","absichern","teilen"]};
+let wi=0,ci=0,del=false;
+(function type(){const el=document.getElementById("term");if(!el)return;const pre=lang==="de"?"$ Ich liebe es zu ":"$ I love to ";const w=WORDS[lang][wi%WORDS[lang].length];el.textContent=pre+w.slice(0,ci);let wait=del?40:90;if(!del&&ci===w.length){wait=1400;del=true}else if(del&&ci===0){del=false;wi++}ci+=del?-1:1;setTimeout(type,wait)})();
+const ICONS={"Email":'M2 5h20v14H2z M3 6l9 7 9-7',"GitHub":'M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z'};
+function icons(){document.querySelectorAll("#home>.t-contact li").forEach(li=>{const name=li.querySelector("strong")?.textContent.trim();const a=li.querySelector("a");if(!name||!a||!ICONS[name]||a.querySelector("svg"))return;const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",ICONS[name]);s.append(p);a.prepend(s)})}
+function tiles(){const home=document.getElementById("home");[...home.querySelectorAll(":scope>h2")].forEach(h=>{const sec=document.createElement("section");sec.className="tile t-"+(h.id||"").replace(/H$/,"").toLowerCase();h.before(sec);sec.append(h);let n=sec.nextSibling;while(n&&!(n.nodeType===1&&n.tagName==="H2")){const nx=n.nextSibling;sec.append(n);n=nx}});icons()}
+tiles();
+function esc(s){return s.replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function isNew(d){const t=Date.parse(d);return t&&Date.now()-t<14*864e5}
+document.querySelectorAll("#projList .card").forEach(c=>{if(isNew(c.dataset.date))c.querySelector("h3").insertAdjacentHTML("afterbegin",'<span class="badge">NEW</span>')});
+fetch("posts.txt").then(r=>r.text()).then(t=>{const posts=t.split(/^===$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const[title,date,...body]=s.split("\n");return{title,date,body:body.join("\n").trim()}});
+document.getElementById("posts").innerHTML=posts.map(p=>{const paras=p.body.split(/\n\s*\n/);const first=paras[0]||"",rest=paras.slice(1).join("\n\n");return `<article class="card"><h3>${isNew(p.date)?'<span class="badge">NEW</span>':""}${esc(p.title)}</h3><div class="mut">${esc(p.date)}</div><p class="pre">${esc(first)}</p>${rest?`<details><summary>Read more</summary><p class="pre">${esc(rest)}</p></details>`:""}</article>`}).join("")||"No posts yet.";apply()}).catch(()=>{document.getElementById("posts").textContent="Could not load posts."});
+function route(){const h=location.hash.slice(1);if(!h)scrollTo(0,0);else document.getElementById(h)?.scrollIntoView()}
+addEventListener("hashchange",route);route();apply();
 </script>
 <script>
-(()=>{const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const term=document.getElementById("term"),W_={en:["learning Linux","studying networking","exploring web security","practising ethical hacking"],de:["Linux lernen","Netzwerke verstehen","Websicherheit erkunden","ethisches Hacken üben"]},words=()=>W_[document.documentElement.lang==="de"?"de":"en"];
-if(calm){const c=()=>term.textContent="> "+words().join(", ");addEventListener("langchange",c);setTimeout(c)}
-else{let w=0,n=0,dir=1;(function type(){term.textContent="> "+words()[w].slice(0,n);let wait=dir>0?80:35;
- if(dir>0&&n===words()[w].length){dir=-1;wait=1400}else if(dir<0&&n===0){dir=1;w=(w+1)%words().length;wait=300}else n+=dir;setTimeout(type,wait)})()}
-const c=document.getElementById("fx"),x=c.getContext("2d");let W,H,dots=[],bits=[],last=0;
-function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
- dots=Array.from({length:Math.min(70,W*H/14000|0)},()=>({x:Math.random()*W,y:Math.random()*H,a:(Math.random()-.5)*.6,b:(Math.random()-.5)*.6}));
- bits=Array.from({length:W/48|0},(_,i)=>({x:i*48+20,y:Math.random()*H,v:.6+Math.random()}))}
-function draw(t){if(!calm)requestAnimationFrame(draw);if(t-last<33&&!calm)return;last=t;
- x.clearRect(0,0,W,H);x.fillStyle=x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--acc").trim();
- x.font="13px monospace";
- for(const b of bits){if(!calm)b.y=(b.y+b.v)%(H+120);for(let k=0;k<6;k++){x.globalAlpha=.14-k*.02;x.fillText((b.x+k+(b.y/16|0))%2,b.x,b.y-k*16)}}
- dots.forEach((p,i)=>{if(!calm){p.x=(p.x+p.a+W)%W;p.y=(p.y+p.b+H)%H}
-  x.globalAlpha=.4;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill();
-  for(const q of dots.slice(i+1)){const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.globalAlpha=.22*(1-d/120);x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
- x.globalAlpha=1}
-addEventListener("resize",()=>{size();if(calm)draw(0)});size();draw(100)})();
-</script>
-<script>
-(()=>{const r=document.documentElement,b=document.getElementById("theme");
-const set=t=>{r.className=t;b.textContent=t==="dark"?"Light":"Dark"};
-let t="dark";try{t=localStorage.getItem("theme")||t}catch(e){}set(t);
-b.onclick=()=>{t=t==="dark"?"light":"dark";set(t);try{localStorage.setItem("theme",t)}catch(e){}};
-document.querySelectorAll("#home>h2,#home2>h2").forEach(h=>{const s=document.createElement("section");s.className="tile t-"+h.id;h.before(s);s.append(h);
- while(s.nextElementSibling&&!["H2","SECTION"].includes(s.nextElementSibling.tagName)&&s.nextElementSibling.id!=="siteStatus")s.append(s.nextElementSibling);
- s.onpointermove=e=>{const q=s.getBoundingClientRect();s.style.setProperty("--mx",e.clientX-q.left+"px");s.style.setProperty("--my",e.clientY-q.top+"px")}})})();
-</script>
-<script>
-(()=>{const DE={"About": "Über mich", "About me": "Über mich", "Projects": "Projekte", "Skills": "Kenntnisse", "Experience": "Erfahrung", "Learning": "Lernen", "Education": "Ausbildung", "Contact": "Kontakt", "Achievements": "Erfolge", "Currently learning": "Das lerne ich gerade", "Light": "Hell", "Dark": "Dunkel", "Hi, I'm": "Hallo, ich bin", "NEW": "NEU", "Code": "Code", "CV": "Lebenslauf", "Password Strength Checker": "Passwort-Prüfer", "Rates a password on your own computer and suggests how to improve it. Nothing is stored or sent.": "Bewertet ein Passwort auf deinem eigenen Rechner und schlägt Verbesserungen vor. Nichts wird gespeichert oder gesendet.", "Made with: Python (standard library only)": "Erstellt mit: Python (nur Standardbibliothek)", "Loading…": "Lädt…", "Bachelor's student in Bavaria, Germany | Math, physics, computer science and cybersecurity": "Bachelorstudent in Bayern | Mathe, Physik, Informatik und Cybersicherheit", "Hi, I'm Raviranjan, from India, now doing my Bachelor's in Bavaria, Germany. I love math, physics and computers. Cybersecurity is what I'm most curious about right now. I like taking a hard problem and staying with it until it makes sense. This is where I write down what I learn.": "Hallo, ich bin Raviranjan, komme aus Indien und mache jetzt meinen Bachelor in Bayern.\n\nIch liebe Mathe, Physik und Computer. Am neugierigsten bin ich gerade auf Cybersicherheit. Ich mag es, an einem schwierigen Problem dranzubleiben, bis es Sinn ergibt.\n\nHier schreibe ich auf, was ich lerne.", "Physics expert at Chegg": "Physik-Experte bei Chegg", "4 yrs": "4 Jahre", "3rd": "3. Platz", "Mathematics": "Mathematik", "Physics": "Physik", "Computer Science": "Informatik", "Cybersecurity": "Cybersicherheit", "Problem solving": "Problemlösen", "Curiosity": "Neugier", "Sends one German or English welcome message when someone new writes to me on Telegram, then leaves the rest of the chat to me. It doesn't store message text.": "Sendet eine Begrüßung auf Deutsch oder Englisch, wenn mir jemand Neues auf Telegram schreibt, und überlässt mir dann den Chat. Nachrichtentexte werden nicht gespeichert.", "Made with: Python (standard library only), Telegram Bot API": "Erstellt mit: Python (nur Standardbibliothek), Telegram Bot API", "Subject Matter Expert, Advanced Physics": "Fachexperte für fortgeschrittene Physik", "Chegg India · October 2021 to October 2025": "Chegg India · Oktober 2021 bis Oktober 2025", "Solved students' questions and problems in advanced physics.": "Fragen und Aufgaben von Studierenden in fortgeschrittener Physik gelöst.", "3rd place, Planspiel Börse 2025": "3. Platz, Planspiel Börse 2025", "A stock market simulation game run by the German savings banks (Sparkasse).": "Ein Börsenspiel der deutschen Sparkassen.", "Linux, networking and web security. I practise on": "Linux, Netzwerke und Websicherheit. Ich übe auf", ", and I'm interested in ethical hacking and defending systems.": " und interessiere mich für ethisches Hacken und den Schutz von Systemen.", "Bachelor's studies, Bavaria, Germany": "Bachelorstudium in Bayern", "Learning security, one step at a time.": "Sicherheit lernen, Schritt für Schritt.", "Back to top": "Nach oben", "Email": "E-Mail", "Write a post": "Beitrag schreiben", "Edit my page": "Seite bearbeiten", "Edit": "Bearbeiten", "Delete": "Löschen", "Tap again to delete": "Zum Löschen erneut tippen", "No posts yet.": "Noch keine Beiträge.", "Bachelor's studies": "Bachelorstudium", "Now · Bavaria, Germany": "Aktuell · Bayern", "Focus of interest: mathematics, physics, computer science and cybersecurity.": "Besonderes Interesse: Mathematik, Physik, Informatik und Cybersicherheit.", "Self-study in security": "Selbststudium IT-Sicherheit", "Alongside · TryHackMe": "Nebenbei · TryHackMe", "Linux, networking, web security and ethical hacking.": "Linux, Netzwerke, Websicherheit und ethisches Hacken."},ICON={"gmail": "M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z", "github": "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12", "tryhackme": "M10.705 0C7.54 0 4.902 2.285 4.349 5.291a4.525 4.525 0 0 0-4.107 4.5 4.525 4.525 0 0 0 4.52 4.52h6.761a.625.625 0 1 0 0-1.25H4.761a3.273 3.273 0 0 1-3.27-3.27A3.273 3.273 0 0 1 6.59 7.08a.625.625 0 0 0 .7-1.035 4.488 4.488 0 0 0-1.68-.69 5.223 5.223 0 0 1 5.096-4.104 5.221 5.221 0 0 1 5.174 4.57 4.489 4.489 0 0 0-.488.305.625.625 0 1 0 .731 1.013 3.245 3.245 0 0 1 1.912-.616 3.278 3.278 0 0 1 3.203 2.61.625.625 0 0 0 1.225-.251 4.533 4.533 0 0 0-4.428-3.61 4.54 4.54 0 0 0-.958.105C16.556 2.328 13.9 0 10.705 0zm5.192 10.64a.925.925 0 0 0-.462.108.913.913 0 0 0-.313.29 1.27 1.27 0 0 0-.175.427 2.39 2.39 0 0 0-.054.514c0 .181.018.353.054.517.036.164.095.307.175.43a.899.899 0 0 0 .313.297c.127.073.281.11.462.11.18 0 .334-.037.46-.11a.897.897 0 0 0 .309-.296c.08-.124.137-.267.173-.431.036-.164.054-.336.054-.517 0-.18-.018-.352-.054-.514a1.271 1.271 0 0 0-.173-.426.901.901 0 0 0-.309-.291.917.917 0 0 0-.46-.108zm6.486 0a.925.925 0 0 0-.462.108.913.913 0 0 0-.313.29 1.27 1.27 0 0 0-.175.427 2.39 2.39 0 0 0-.053.514c0 .181.017.353.053.517.036.164.095.307.175.43a.899.899 0 0 0 .313.297c.127.073.281.11.462.11.18 0 .334-.037.46-.11a.897.897 0 0 0 .31-.296c.078-.124.136-.267.172-.431.036-.164.054-.336.054-.517 0-.18-.018-.352-.054-.514a1.271 1.271 0 0 0-.173-.426.901.901 0 0 0-.308-.291.916.916 0 0 0-.461-.108zm-8.537.068l-.84.618.313.43.476-.368v1.877h.603v-2.557zm6.486 0l-.841.618.314.43.477-.368v1.877h.603v-2.557zm-4.435.445c.08 0 .143.028.193.084.05.057.087.127.114.21.026.083.044.173.054.269a2.541 2.541 0 0 1 0 .533c-.01.097-.028.187-.054.27a.584.584 0 0 1-.114.21.243.243 0 0 1-.193.085.248.248 0 0 1-.195-.086.584.584 0 0 1-.118-.209 1.245 1.245 0 0 1-.056-.27 2.645 2.645 0 0 1 0-.533c.01-.096.029-.186.056-.27a.583.583 0 0 1 .118-.209.25.25 0 0 1 .195-.084zm6.486 0c.08 0 .144.028.193.084.05.057.087.127.114.21.027.083.044.173.054.269a2.541 2.541 0 0 1 0 .533c-.01.097-.027.187-.054.27a.584.584 0 0 1-.114.21.243.243 0 0 1-.193.085.249.249 0 0 1-.195-.086.581.581 0 0 1-.117-.209 1.245 1.245 0 0 1-.056-.27 2.642 2.642 0 0 1 0-.533c.01-.096.028-.186.056-.27a.58.58 0 0 1 .117-.209.25.25 0 0 1 .195-.084zm-2.191 3.51a.93.93 0 0 0-.463.109.908.908 0 0 0-.312.291c-.08.122-.139.263-.175.426a2.383 2.383 0 0 0-.054.514c0 .18.018.353.054.516.036.164.094.308.175.432a.91.91 0 0 0 .312.296.92.92 0 0 0 .463.11c.18 0 .333-.037.46-.11a.892.892 0 0 0 .308-.296 1.32 1.32 0 0 0 .174-.432c.036-.163.054-.335.054-.516 0-.18-.018-.352-.054-.514a1.274 1.274 0 0 0-.174-.426.89.89 0 0 0-.309-.291.918.918 0 0 0-.46-.108zm-6.402.07l-.841.617.314.43.476-.369v1.878h.604v-2.557zm2.125 0l-.841.617.314.43.477-.369v1.878h.603v-2.557zm2.116 0l-.84.617.313.43.477-.369v1.878h.603v-2.557zm2.16.443c.08 0 .144.028.194.085a.605.605 0 0 1 .114.21c.026.083.044.172.053.269a2.639 2.639 0 0 1 0 .532 1.28 1.28 0 0 1-.053.27.585.585 0 0 1-.114.21.244.244 0 0 1-.193.085.25.25 0 0 1-.196-.085.589.589 0 0 1-.117-.21 1.245 1.245 0 0 1-.056-.27 2.597 2.597 0 0 1 0-.532c.01-.097.028-.186.056-.27a.589.589 0 0 1 .117-.209.249.249 0 0 1 .196-.085zm-6.729 3.073a.676.676 0 0 0-.335.078.661.661 0 0 0-.227.211.91.91 0 0 0-.127.31c-.027.118-.04.242-.04.373s.013.256.04.375a.93.93 0 0 0 .127.313.65.65 0 0 0 .227.215c.092.053.204.08.335.08a.655.655 0 0 0 .334-.08.65.65 0 0 0 .225-.215c.057-.09.1-.194.125-.313a1.75 1.75 0 0 0 .04-.375c0-.13-.014-.255-.04-.373a.931.931 0 0 0-.125-.31.658.658 0 0 0-.225-.21.667.667 0 0 0-.334-.08zm3.086 0a.675.675 0 0 0-.336.078.661.661 0 0 0-.226.211.907.907 0 0 0-.127.31 1.69 1.69 0 0 0-.04.373c0 .131.013.256.04.375a.928.928 0 0 0 .127.313c.058.09.134.162.226.215.093.053.205.08.336.08a.655.655 0 0 0 .334-.08.65.65 0 0 0 .224-.215c.058-.09.1-.194.126-.313a1.752 1.752 0 0 0 0-.748.94.94 0 0 0-.126-.31.657.657 0 0 0-.224-.21.667.667 0 0 0-.334-.08zm5.108 0a.675.675 0 0 0-.336.078.661.661 0 0 0-.226.211.91.91 0 0 0-.127.31c-.027.118-.04.242-.04.373s.013.256.04.375a.931.931 0 0 0 .127.313c.058.09.134.162.226.215.093.053.205.08.336.08.13 0 .243-.027.334-.08a.65.65 0 0 0 .224-.215c.058-.09.1-.194.126-.313a1.75 1.75 0 0 0 .04-.375c0-.13-.014-.255-.04-.373a.943.943 0 0 0-.126-.31.657.657 0 0 0-.224-.21.668.668 0 0 0-.334-.08zm-6.658.05l-.61.448.227.311.346-.266v1.362h.438v-1.856zm3.068 0l-.61.448.227.311.346-.266v1.362h.438v-1.856zm5.108 0l-.611.448.228.311.346-.266v1.362h.438v-1.856zm-9.712.322c.058 0 .105.02.14.062a.421.421 0 0 1 .083.151.96.96 0 0 1 .04.196 1.932 1.932 0 0 1 0 .386.954.954 0 0 1-.04.197.421.421 0 0 1-.083.152.176.176 0 0 1-.14.061.18.18 0 0 1-.141-.06.427.427 0 0 1-.085-.153.887.887 0 0 1-.041-.197 1.96 1.96 0 0 1 0-.386.893.893 0 0 1 .04-.196.42.42 0 0 1 .086-.151.181.181 0 0 1 .141-.062zm3.086 0c.058 0 .104.02.14.062a.421.421 0 0 1 .082.151.94.94 0 0 1 .04.196 1.906 1.906 0 0 1 0 .386.93.93 0 0 1-.04.197.421.421 0 0 1-.082.152.176.176 0 0 1-.14.061.18.18 0 0 1-.141-.06.42.42 0 0 1-.086-.153.846.846 0 0 1-.04-.197 1.965 1.965 0 0 1-.011-.195c0-.057.004-.121.01-.191a.849.849 0 0 1 .041-.196.42.42 0 0 1 .086-.151.182.182 0 0 1 .141-.062zm5.108 0c.058 0 .104.02.14.062a.421.421 0 0 1 .082.151.92.92 0 0 1 .04.196 1.963 1.963 0 0 1 0 .386.943.943 0 0 1-.04.197.421.421 0 0 1-.082.152.177.177 0 0 1-.14.061.18.18 0 0 1-.142-.06.437.437 0 0 1-.085-.153.95.95 0 0 1-.04-.197 1.965 1.965 0 0 1-.011-.195c0-.057.004-.121.01-.191a.959.959 0 0 1 .04-.196.47.47 0 0 1 .086-.151.181.181 0 0 1 .142-.062zm-1.684 1.814a.675.675 0 0 0-.336.079.66.66 0 0 0-.227.21.91.91 0 0 0-.127.31 1.731 1.731 0 0 0 0 .748.939.939 0 0 0 .127.314c.059.09.134.162.227.215.093.053.205.08.336.08a.66.66 0 0 0 .334-.08.648.648 0 0 0 .224-.215c.058-.09.1-.195.126-.314a1.737 1.737 0 0 0-.001-.747.928.928 0 0 0-.125-.31.65.65 0 0 0-.224-.211.668.668 0 0 0-.334-.079zm3.063 0a.676.676 0 0 0-.336.079.664.664 0 0 0-.227.21.906.906 0 0 0-.127.31 1.74 1.74 0 0 0 0 .748.936.936 0 0 0 .127.314.66.66 0 0 0 .227.215c.092.053.204.08.336.08a.654.654 0 0 0 .334-.08.648.648 0 0 0 .223-.215c.058-.09.1-.195.126-.314a1.74 1.74 0 0 0 0-.747.928.928 0 0 0-.126-.31.65.65 0 0 0-.223-.211.666.666 0 0 0-.334-.079zm-1.545.05l-.611.448.228.312.346-.267v1.363h.438v-1.856zm-1.518.323c.057 0 .104.02.14.061a.42.42 0 0 1 .082.152.91.91 0 0 1 .04.195 1.966 1.966 0 0 1 0 .387.951.951 0 0 1-.04.197.421.421 0 0 1-.082.152.177.177 0 0 1-.14.06.18.18 0 0 1-.142-.06.428.428 0 0 1-.085-.152.914.914 0 0 1-.04-.197 1.96 1.96 0 0 1-.011-.195c0-.058.003-.122.01-.192a.923.923 0 0 1 .041-.195c.02-.06.048-.11.085-.152a.181.181 0 0 1 .142-.061zm3.063 0c.057 0 .104.02.14.061a.42.42 0 0 1 .082.152.94.94 0 0 1 .04.195 1.91 1.91 0 0 1 0 .387.93.93 0 0 1-.04.197.422.422 0 0 1-.083.152.175.175 0 0 1-.14.06.18.18 0 0 1-.141-.06.423.423 0 0 1-.085-.152.907.907 0 0 1-.04-.197 1.95 1.95 0 0 1 0-.387.915.915 0 0 1 .04-.195c.02-.06.048-.11.085-.152a.182.182 0 0 1 .142-.061zm-9.713.185a.465.465 0 0 0-.232.055.456.456 0 0 0-.157.146.627.627 0 0 0-.089.215 1.168 1.168 0 0 0-.027.259c0 .09.009.177.027.26a.648.648 0 0 0 .089.216c.04.063.093.112.157.149a.459.459 0 0 0 .232.056c.09 0 .168-.02.231-.056a.45.45 0 0 0 .156-.149.67.67 0 0 0 .087-.217 1.218 1.218 0 0 0 0-.518.647.647 0 0 0-.087-.215.448.448 0 0 0-.156-.146.458.458 0 0 0-.23-.055zm1.052.035l-.423.31.158.217.24-.185v.944h.303v-1.286zm-1.052.224c.04 0 .073.014.097.042a.284.284 0 0 1 .057.105.69.69 0 0 1 .028.136c.004.049.007.092.007.133 0 .04-.003.086-.007.135a.684.684 0 0 1-.028.136.285.285 0 0 1-.057.105.123.123 0 0 1-.097.043.125.125 0 0 1-.098-.043.298.298 0 0 1-.059-.105.612.612 0 0 1-.028-.136 1.39 1.39 0 0 1 0-.268.62.62 0 0 1 .028-.136.297.297 0 0 1 .06-.105.125.125 0 0 1 .097-.042zm3.775 1.394a.463.463 0 0 0-.232.054.452.452 0 0 0-.157.146.621.621 0 0 0-.088.214 1.19 1.19 0 0 0 0 .519.641.641 0 0 0 .088.217.46.46 0 0 0 .157.15.458.458 0 0 0 .232.054.454.454 0 0 0 .232-.055.45.45 0 0 0 .155-.149.664.664 0 0 0 .087-.217 1.189 1.189 0 0 0 0-.519.642.642 0 0 0-.087-.214.446.446 0 0 0-.155-.146.459.459 0 0 0-.232-.054zm1.052.034l-.423.31.158.216.24-.185v.945h.303V22.68zm-1.052.223c.04 0 .073.014.098.043a.3.3 0 0 1 .057.105.643.643 0 0 1 .027.135 1.31 1.31 0 0 1 0 .268.654.654 0 0 1-.027.137.307.307 0 0 1-.057.105.124.124 0 0 1-.098.042.125.125 0 0 1-.098-.042.293.293 0 0 1-.059-.105.618.618 0 0 1-.028-.137 1.364 1.364 0 0 1 0-.268.612.612 0 0 1 .028-.135.287.287 0 0 1 .06-.105.123.123 0 0 1 .097-.043z", "discord": "M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z", "linkedin": "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z", "instagram": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"};
-const btn=document.getElementById("lang"),orig=new WeakMap();
-let lang="en";try{lang=localStorage.getItem("lang")||"en"}catch(e){}
-const norm=s=>s.replace(/\s+/g," ").trim();
-function one(n){if(n.parentElement.closest("script,style,textarea,#lang,#term"))return;
- if(n.parentElement.closest("#posts")&&!n.parentElement.matches(".badge,button"))return;
- let o=orig.get(n);if(o===undefined||(n.nodeValue!==o.en&&n.nodeValue!==o.out)){o={en:n.nodeValue};orig.set(n,o)}
- let out=o.en;if(lang==="de"){const k=norm(o.en),m=k.match(/^(.*?)( · (\d{1,2} \w+ \d{4}|))$/);
-  if(DE[k])out=o.en.replace(o.en.trim(),()=>DE[k]);else if(m&&DE[m[1]])out=DE[m[1]]+m[2]}
- o.out=out;if(n.nodeValue!==out)n.nodeValue=out}
-function apply(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())one(n);
- document.documentElement.lang=lang;const L=lang==="de"?"EN":"DE";if(btn.textContent!==L)btn.textContent=L;btn.setAttribute("aria-label",lang==="de"?"Switch to English":"Auf Deutsch wechseln")}
-function icons(){document.querySelectorAll("#contact a:not(.ic)").forEach(a=>{const h=a.getAttribute("href")||"";
- const k=h.startsWith("mailto:")?"gmail":["github","tryhackme","discord","linkedin","instagram"].find(x=>h.startsWith("https://")&&h.split("/")[2].replace("www.","")===x+".com");
- if(!k)return;const name={gmail:"Email",github:"GitHub",tryhackme:"TryHackMe",discord:"Discord",linkedin:"LinkedIn",instagram:"Instagram"}[k];
- a.className="ic";a.title=name;a.setAttribute("aria-label",name);a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICON[k]+'"/></svg>';
- a.closest("li").className="icon"})}
-btn.onclick=()=>{lang=lang==="de"?"en":"de";try{localStorage.setItem("lang",lang)}catch(e){}apply();dispatchEvent(new Event("langchange"))};
-new MutationObserver(m=>{if(m.every(r=>r.target.id==="term"||r.target.id==="lang"))return;icons();apply()}).observe(document.body,{childList:true,subtree:true});icons();apply()})();
+(function(){const inp=document.getElementById("pwDemo"),out=document.getElementById("pwOut"),fill=document.getElementById("pwFill");if(!inp)return;const common=["password","123456","qwerty","letmein","admin","iloveyou","password123"];
+function score(v){let s=0;if(v.length>=8)s++;if(v.length>=12)s++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;if(common.includes(v.toLowerCase()))s=Math.min(s,1);return s}
+function show(){const v=inp.value,de=document.documentElement.lang==="de";if(!v){out.textContent="";fill.style.width="0";return}const s=score(v),labels=de?["Sehr schwach","Schwach","Okay","Gut","Stark","Sehr stark"]:["Very weak","Weak","Okay","Good","Strong","Very strong"];const tips=[];if(v.length<12)tips.push(de?"mindestens 12 Zeichen":"use 12+ characters");if(!(/[a-z]/.test(v)&&/[A-Z]/.test(v)))tips.push(de?"Groß- und Kleinschreibung mischen":"mix upper and lower case");if(!/\d/.test(v))tips.push(de?"eine Ziffer hinzufügen":"add a digit");if(!/[^A-Za-z0-9]/.test(v))tips.push(de?"ein Sonderzeichen hinzufügen":"add a symbol");out.textContent=(de?"Stärke: ":"Strength: ")+labels[s]+(tips.length?" — "+tips.join(", ")+".":".");fill.style.width=(s/5*100)+"%"}
+inp.addEventListener("input",show);addEventListener("langchange",show)})();
 </script>
 </body>
 </html>
