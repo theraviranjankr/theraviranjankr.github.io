@@ -507,3 +507,4 @@ setTimeout(teaser,700);setTimeout(teaser,2000);
 <link rel="stylesheet" href="light-mode.css">
 <script>(function(){function fix(){document.querySelectorAll('a[href*="blog.html#post-"]').forEach(function(a){var m=a.getAttribute('href').match(/#post-(.+)$/);if(m)a.href='post.html?post='+m[1]});document.querySelectorAll('.t-blog article,.t-blog .tile,#blog-teaser article').forEach(function(el){if(/HOW TO WRITE A POST/i.test(el.textContent))el.remove()})}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});setTimeout(fix,600);setTimeout(fix,2100)})();</script>
 <script>(function(){function fix(){document.querySelectorAll('.t-blog article').forEach(function(el){if(/HOW TO WRITE/i.test(el.textContent))el.remove()})}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true})})();</script>
+<link rel="stylesheet" href="footer.css"><script src="footer.js"></script>
