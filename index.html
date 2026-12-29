@@ -553,3 +553,11 @@ setTimeout(teaser,700);setTimeout(teaser,2000);
 <script>(function(){function fix(){document.querySelectorAll('.t-blog article').forEach(function(el){if(/HOW TO WRITE/i.test(el.textContent))el.remove()})}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 <script defer src="footer.js"></script>
 <script defer src="header.js"></script>
+<style>
+/* Popular on X: the whole card opens the post, matching its hover lift. */
+.t-popularx .xgrid article{position:relative}
+.t-popularx .xgrid article a::after{content:"";position:absolute;inset:0}
+</style>
+<script>
+(function(){var de={views:'Aufruf',likes:'Like',reposts:'Repost',replies:'Antwort'};document.querySelectorAll('.t-popularx .xmeta span[data-en]').forEach(function(s){var n=s.previousSibling;if(!n||!/(^|\s)1\s*$/.test(n.textContent))return;var en=s.getAttribute('data-en');var sing=en==='replies'?'reply':en.replace(/s$/,'');s.setAttribute('data-en',sing);if(de[en])s.setAttribute('data-de',de[en]);s.textContent=document.documentElement.lang==='de'?(de[en]||sing):sing;});})();
+</script>
