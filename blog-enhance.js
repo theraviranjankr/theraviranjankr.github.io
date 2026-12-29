@@ -82,6 +82,9 @@
       '.blog-search input[type=search]:focus-visible{outline:2px solid var(--acc,#54d9a5);outline-offset:2px}' +
       '.blog-search button{padding:11px 16px;border-radius:10px;border:1px solid var(--line,#2b352c);background:transparent;color:inherit;font:inherit;cursor:pointer}' +
       '.blog-search button:hover,.blog-search button:focus-visible{border-color:var(--acc,#54d9a5)}' +
+      '.blog-year-filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}' +
+      '.blog-year-filter button{padding:7px 13px;border-radius:999px;font-size:.9rem;cursor:pointer}' +
+      '.blog-year-filter button[aria-pressed="true"]{background:var(--acc,#54d9a5);border-color:var(--acc,#54d9a5);color:#0b100e;font-weight:700}' +
       '.blog-search-status{margin:10px 0 0;color:var(--mut,#a8b5aa);font-size:.9rem}' +
       '.search-result{border:1px solid var(--line,#2b352c);background:var(--card,#171c19);border-radius:14px;padding:18px 20px;margin:0 0 14px}' +
       '.search-result h3{margin:0 0 6px;font-size:1.15rem}' +
@@ -121,27 +124,31 @@
       '<input id="blog-search-input" type="search" autocomplete="off">' +
       '<button type="button" id="blog-search-clear" hidden></button>' +
       '</div>' +
+      '<div class="blog-year-filter" role="group"></div>' +
       '<p class="blog-search-status" id="blog-search-status" role="status" aria-live="polite"></p>';
     container.parentNode.insertBefore(wrap, container);
 
     var input = wrap.querySelector('input');
-    var clear = wrap.querySelector('button');
+    var clear = wrap.querySelector('#blog-search-clear');
     var label = wrap.querySelector('label');
     var status = wrap.querySelector('.blog-search-status');
-    var snapshot = '';
+    // Results go in their own container; the original list is only hidden,
+    // never replaced, so its live nodes (reveal state, handlers) stay intact.
+    var results = document.createElement('div');
+    results.id = 'blog-search-results';
+    results.hidden = true;
+    container.parentNode.insertBefore(results, container.nextSibling);
     var searching = false;
-
-    function remember() {
-      if (!searching && container.innerHTML.trim()) snapshot = container.innerHTML;
-    }
-    remember();
-    new MutationObserver(remember).observe(container, { childList: true, subtree: true });
+    var yearFilter = wrap.querySelector('.blog-year-filter');
+    var year = '';
 
     function texts() {
       if (isDE()) return {
         label: 'Beiträge durchsuchen',
         placeholder: 'Titel oder Text durchsuchen …',
         clear: 'Löschen',
+        allYears: 'Alle Jahre',
+        filterYear: 'Nach Jahr filtern',
         none: function (q) { return 'Keine Beiträge gefunden für „' + q + '“.'; },
         count: function (n) { return n + (n === 1 ? ' Beitrag gefunden' : ' Beiträge gefunden'); }
       };
@@ -149,6 +156,8 @@
         label: 'Search posts',
         placeholder: 'Search by title or text …',
         clear: 'Clear',
+        allYears: 'All years',
+        filterYear: 'Filter by year',
         none: function (q) { return 'No posts found for “' + q + '”.'; },
         count: function (n) { return n + (n === 1 ? ' post found' : ' posts found'); }
       };
@@ -166,33 +175,74 @@
       return '…' + plain.slice(at - 60, at + 140) + '…';
     }
 
+    var yearsKey = '';
+    function postYear(p) {
+      var m = String(p.date || '').match(/\d{4}/);
+      return m ? m[0] : '';
+    }
+    function buildYears(t) {
+      var years = [];
+      posts.forEach(function (p) {
+        var y = postYear(p);
+        if (y && years.indexOf(y) === -1) years.push(y);
+      });
+      years.sort().reverse();
+      if (year && years.indexOf(year) === -1) year = '';
+      yearFilter.setAttribute('aria-label', t.filterYear);
+      var key = t.allYears + '|' + years.join(',');
+      if (key !== yearsKey) {
+        yearsKey = key;
+        yearFilter.innerHTML = '';
+        [''].concat(years).forEach(function (y) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.year = y;
+          b.textContent = y || t.allYears;
+          b.addEventListener('click', function () { year = y; render(); });
+          yearFilter.appendChild(b);
+        });
+      }
+      yearFilter.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.year === year));
+      });
+    }
     function render() {
       var t = texts();
       label.textContent = t.label;
       input.placeholder = t.placeholder;
       input.setAttribute('aria-label', t.label);
       clear.textContent = t.clear;
+      buildYears(t);
       var q = input.value.trim();
-      clear.hidden = !q;
-      if (!q) {
+      clear.hidden = !input.value;
+      if (!q && !year) {
         var wasSearching = searching; searching = false;
-        if (wasSearching && snapshot) container.innerHTML = snapshot;
+        results.hidden = true;
+        results.innerHTML = '';
+        container.hidden = false;
+        if (wasSearching) {
+          container.querySelectorAll('.reveal').forEach(function (el) {
+            el.classList.add('in');
+          });
+        }
         status.textContent = '';
         return;
       }
       searching = true;
+      container.hidden = true;
+      results.hidden = false;
       var terms = norm(q).split(/\s+/).filter(Boolean);
       var hits = posts.filter(function (post) {
         var hay = norm(post.title + ' ' + post.date + ' ' + stripMd(post.body));
-        return terms.every(function (term) { return hay.indexOf(term) !== -1; });
+        return (!year || postYear(post) === year) && terms.every(function (term) { return hay.indexOf(term) !== -1; });
       });
       if (!hits.length) {
-        container.innerHTML = '';
-        status.textContent = t.none(q);
+        results.innerHTML = '';
+        status.textContent = t.none(q && year ? q + ' (' + year + ')' : (q || year));
         return;
       }
       status.textContent = t.count(hits.length);
-      container.innerHTML = hits.map(function (post) {
+      results.innerHTML = hits.map(function (post) {
         return '<article class="search-result"><h3><a href="/posts/' + post.slug + '.html">' +
           esc(post.title) + '</a></h3><p class="meta">' + metaLine(post) + '</p><p>' +
           esc(excerpt(post, terms)) + '</p></article>';
@@ -200,8 +250,13 @@
     }
 
     input.addEventListener('input', render);
+    input.addEventListener('search', render);
     input.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && input.value) { input.value = ''; render(); }
+      if (e.key === 'Escape' && input.value) {
+        e.preventDefault();
+        input.value = '';
+        render();
+      }
     });
     clear.addEventListener('click', function () {
       input.value = '';
