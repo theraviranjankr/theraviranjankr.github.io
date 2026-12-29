@@ -40,3 +40,7 @@ body.light .icons a,body.light .qlinks a{color:#16211b !important;opacity:1 !imp
 body.light .stat,body.light .pbtn{background:#fffdf8 !important;border:1px solid #b3c2b5 !important;color:#16211b !important;box-shadow:0 2px 8px rgba(22,45,35,.07) !important}
 body.light .tags span,body.light .tags a{background:#e2ece3 !important;color:#173d2e !important;border:1px solid #a3b8a5 !important}
 body.light .foot-links a{color:#24382d !important;opacity:1 !important}
+body.light .post h2 a,body.light .old a.title,body.light .t-blog h3 a{color:#16211b !important}
+body.light .post h2 a:hover,body.light .old a.title:hover{color:#0a5a40 !important}
+
+
