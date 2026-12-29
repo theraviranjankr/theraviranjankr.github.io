@@ -354,10 +354,10 @@ jobs:
                       git push
                     fi
           '''
-          write('.github/workflows/update-sitemap.yml', wf)
+          #write('.github/workflows/update-sitemap.yml', wf)
           for blob in [notfound, tg, pw, wf, json.dumps(person)]:
               assert 'Studienkolleg' not in blob and 'Coburg' not in blob
-          os.remove('.github/workflows/temp-improvements.yml')
+          #os.remove('.github/workflows/temp-improvements.yml')
           print('improvements applied; favicon colour', color)
           PY
       - name: Commit improvements
