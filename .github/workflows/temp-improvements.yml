@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Pillow
-        run: pip install --quiet pillo
+        run: pip install --quiet pillow
       - name: Apply improvements
         run: |
           python3 <<'PY'
