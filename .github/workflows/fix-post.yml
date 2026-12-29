@@ -8,42 +8,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Strip preview syntax and style photography header
+      - name: Make contents links absolute to the article path
         run: |
           python3 <<'PYEOF'
           text = open('blog-media.js', encoding='utf-8').read()
-          if 'origStrip' not in text:
-              text += "\n/* Preview text: drop heading markers, keep prices like $5 and $10. */\n"
-              text += "(function(){if(!window.BlogMedia||!window.BlogMedia.strip)return;var origStrip=window.BlogMedia.strip;var clean=function(body){var s=String(body||'').replace(/\\$(\\d)/g,'\\uE010$1');return origStrip(s).replace(/(^|\\s)##\\s+/g,'$1').replace(/\\uE010/g,'$');};window.BlogMedia.strip=clean;window.BlogMedia.plainText=clean;})();\n"
+          if 'rewriteHashLinks' not in text:
+              text += "\n/* Static posts use <base href=../>: point hash links at this page. */\n"
+              text += "(function(){var rewriteHashLinks=function(){document.querySelectorAll('.post-toc a[href^=\"#\"],a.skip-link[href^=\"#\"]').forEach(function(a){a.setAttribute('href',location.pathname+location.search+a.getAttribute('href'));});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rewriteHashLinks);rewriteHashLinks();new MutationObserver(rewriteHashLinks).observe(document.documentElement,{childList:true,subtree:true});})();\n"
               open('blog-media.js', 'w', encoding='utf-8').write(text)
           for fn in ('post.html', 'blog.html'):
               text = open(fn, encoding='utf-8').read()
-              text = text.replace('?v=20261230c"', '?v=20261230d"')
+              text = text.replace('?v=20261230d"', '?v=20261230e"')
               open(fn, 'w', encoding='utf-8').write(text)
-          text = open('index.html', encoding='utf-8').read()
-          old = r".replace(/\$\$?([^$]+)\$\$?/g,'$1')"
-          new = r".replace(/\$(\d)/g,'\uE010$1').replace(/\$\$?([^$]+)\$\$?/g,'$1').replace(/\uE010/g,'$')"
-          if old in text and 'uE010' not in text:
-              text = text.replace(old, new)
-              open('index.html', 'w', encoding='utf-8').write(text)
-          text = open('photography.html', encoding='utf-8').read()
-          if 'nav{position:sticky' not in text:
-              css = "nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:16px 20px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-wrap:wrap}"
-              css += ".logo{font-weight:800;color:var(--fg);text-decoration:none;letter-spacing:.02em;margin-right:auto}"
-              css += ".logo b{color:var(--acc)}"
-              css += "nav a{color:var(--mut);text-decoration:none;font-size:.92rem}"
-              css += "nav a:hover,nav a.active{color:var(--acc)}"
-              css += ".pill{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.85rem}"
-              css += "@media(max-width:640px){nav{gap:10px;padding:12px 14px}nav a{font-size:.82rem}}"
-              text = text.replace('</style>', css + '</style>', 1)
-              open('photography.html', 'w', encoding='utf-8').write(text)
-          print('preview and photography fixes added')
+          print('hash links rewritten')
           PYEOF
           node --check blog-media.js
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add blog-media.js post.html blog.html index.html photography.html
-          git commit -m "Strip heading markers in previews, style photography header"
+          git add blog-media.js post.html blog.html
+          git commit -m "Point contents links at the article page itself"
           git push
