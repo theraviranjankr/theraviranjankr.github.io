@@ -280,7 +280,7 @@ const DE={
 let lang=localStorage.getItem("lang")||"en",theme=localStorage.getItem("theme")||"dark";
 const orig=new WeakMap();
 function walk(n){if(n.nodeType===3){const t=n.textContent.trim();if(t){if(!orig.has(n))orig.set(n,n.textContent);const en=orig.get(n).trim();if(lang==="de"&&DE[en])n.textContent=orig.get(n).replace(en,DE[en]);else n.textContent=orig.get(n)}}else if(n.nodeType===1&&n.tagName!=="SCRIPT"&&n.tagName!=="STYLE"){if(n.id==="posts"){n.querySelectorAll(".badge,summary").forEach(walk);return}for(const c of n.childNodes)walk(c)}}
-function apply(){document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;(document.getElementById("langBtn")||{}).textContent=lang==="de"?"EN":"DE";(document.getElementById("themeBtn")||{}).textContent=lang==="de"?(theme==="dark"?"Hell":"Dunkel"):(theme==="dark"?"Light":"Dark");walk(document.body);dispatchEvent(new Event("langchange"))}
+function apply(){document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;document.body.classList.toggle('light',theme==='light');(document.getElementById("langBtn")||{}).textContent=lang==="de"?"EN":"DE";(document.getElementById("themeBtn")||{}).textContent=lang==="de"?(theme==="dark"?"Hell":"Dunkel"):(theme==="dark"?"Light":"Dark");walk(document.body);dispatchEvent(new Event("langchange"))}
 (document.getElementById("langBtn")||{}).onclick=()=>{lang=lang==="de"?"en":"de";localStorage.setItem("lang",lang);apply()};
 (document.getElementById("themeBtn")||{}).onclick=()=>{theme=theme==="dark"?"light":"dark";localStorage.setItem("theme",theme);apply()};
 const WORDS={en:["study","teach","code","secure","share"],de:["lernen","lehren","programmieren","absichern","teilen"]};
