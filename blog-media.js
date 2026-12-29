@@ -46,7 +46,7 @@ if(vid&&youtubeId(vid[1]))return videoHtml(youtubeId(vid[1]));
 var img=p.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
 if(img&&safeUrl(img[2],true))return '<figure class="post-figure">'+imageHtml(img[1],img[2])+(img[1].trim()?'<figcaption>'+esc(img[1].trim())+'</figcaption>':'')+'</figure>';
 return '<p>'+p.split('\n').map(function(line){return inline(line.trim());}).join('<br>')+'</p>';}).join('');}
-function strip(body){return String(body||'').replace(/^\s*\[video\]\([^)]+\)\s*$/gim,' ').replace(/!\[([^\]]*)\]\([^)]+\)/g,' $1 ').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
+function strip(body){return String(body||'').replace(/\[video\]\([^)]+\)/gi,' ').replace(/!\[([^\]]*)\]\([^)]+\)/g,' $1 ').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
 function firstImage(body){var m=String(body||'').match(/!\[([^\]]*)\]\(([^)\s]+)\)/);if(!m)return null;var src=safeUrl(m[2],true);return src?{src:src,alt:m[1]||''}:null;}
 document.addEventListener('click',function(e){
 var btn=e.target.closest?e.target.closest('.video-load'):null;if(!btn)return;
