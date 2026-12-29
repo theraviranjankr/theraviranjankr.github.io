@@ -1,0 +1,52 @@
+name: Self-host Archivo font (temporary)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/selfhost-font.yml
+
+permissions:
+  contents: write
+
+jobs:
+  selfhost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Archivo and license, patch pages
+        run: |
+          mkdir -p fonts
+          curl -fsSL "https://fonts.gstatic.com/s/archivo/v19/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLySOxK-vA.woff2" -o fonts/archivo.woff2
+          curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/OFL.txt" -o fonts/OFL.txt
+          ls -l fonts
+          python3 - <<'PY'
+          import re, pathlib
+          data = pathlib.Path('fonts/archivo.woff2').read_bytes()
+          assert data[:4] == b'wOF2', data[:4]
+          print('woff2 bytes', len(data))
+          pages = ['index.html','projects.html','blog.html','post.html','impressum.html','datenschutz.html']
+          for name in pages:
+              p = pathlib.Path(name); s = p.read_text(); orig = s
+              s = re.sub(r'<link[^>]*rel="preconnect"[^>]*fonts\.gstatic\.com[^>]*>\s*', '', s)
+              s = re.sub(r'<link[^>]*fonts\.googleapis\.com[^>]*>\s*', '', s)
+              s = s.replace('https://fonts.gstatic.com/s/archivo/v19/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLySOxK-vA.woff2', 'fonts/archivo.woff2')
+              assert 'fonts.gstatic.com' not in s, name
+              assert 'fonts.googleapis.com' not in s, name
+              if s != orig:
+                  p.write_text(s); print('patched', name)
+          p = pathlib.Path('datenschutz.html'); s = p.read_text()
+          s, n1 = re.subn(r'<p>Es werden ausschließlich Systemschriften.*?</p>', '<p>Die Schriftart Archivo wird lokal auf dieser Website gehostet (fonts/archivo.woff2), ansonsten werden ausschließlich Systemschriften Ihres Geräts verwendet. Es werden keine externen Schriften (z. B. Google Fonts) geladen.</p>', s, flags=re.S)
+          s, n2 = re.subn(r'<p>Only system fonts on your device are used\..*?</p>', '<p>The Archivo font is self-hosted on this website (fonts/archivo.woff2); otherwise only system fonts on your device are used. No external fonts (e.g. Google Fonts) are loaded.</p>', s, flags=re.S)
+          print('datenschutz replacements', n1, n2)
+          assert n1 == 1 and n2 == 1
+          p.write_text(s)
+          PY
+          git diff --stat
+      - name: Commit self-hosted font
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fonts/archivo.woff2 fonts/OFL.txt index.html projects.html blog.html post.html impressum.html datenschutz.html
+          git diff --cached --quiet || git commit -m "Self-host Archivo font, remove Google Fonts, update privacy wording"
+          git push
