@@ -17,10 +17,28 @@
   canvas.id = 'cyber-bg';
   canvas.setAttribute('aria-hidden', 'true');
   canvas.style.cssText =
-    'position:fixed;inset:0;width:100%;height:100%;z-index:-1;' +
+    'position:fixed;inset:0;width:100%;height:100%;z-index:0;' +
     'pointer-events:none;display:block';
+  /* Keep the canvas above the page background but behind the content:
+     statically positioned body children (main, footer, wrappers) are
+     raised one layer; sticky nav and fixed buttons keep their own
+     positioning and stacking, so layout and behaviour are unchanged. */
+  function raiseContent() {
+    if (!document.body) return;
+    var kids = document.body.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el === canvas) continue;
+      if (window.getComputedStyle(el).position === 'static') {
+        el.style.position = 'relative';
+        el.style.zIndex = '1';
+      }
+    }
+  }
   function mount() {
-    if (document.body && !canvas.isConnected) document.body.appendChild(canvas);
+    if (!document.body) return;
+    if (!canvas.isConnected) document.body.appendChild(canvas);
+    raiseContent();
   }
   if (document.body) mount();
   else document.addEventListener('DOMContentLoaded', mount);
@@ -40,9 +58,9 @@
   function palette() {
     return isDark()
       ? { node: '84,217,165', hub: '167,243,208', glyph: '140,235,195',
-          lineA: 0.22, nodeA: 0.85, glyphA: 0.085 }
+          lineA: 0.26, nodeA: 0.85, glyphA: 0.1 }
       : { node: '15,107,79', hub: '13,84,62', glyph: '15,107,79',
-          lineA: 0.16, nodeA: 0.65, glyphA: 0.07 };
+          lineA: 0.18, nodeA: 0.65, glyphA: 0.08 };
   }
   var pal = palette();
 
@@ -67,7 +85,7 @@
     var mobile = W < 640, area = W * H, i;
     var count = mobile
       ? Math.max(18, Math.min(40, Math.round(area / 24000)))
-      : Math.max(34, Math.min(88, Math.round(area / 21000)));
+      : Math.max(34, Math.min(92, Math.round(area / 20000)));
     nodes = [];
     for (i = 0; i < count; i++) {
       var hub = i % 9 === 0;
