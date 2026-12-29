@@ -120,7 +120,7 @@ footer .fname{font-weight:800;color:var(--tx);font-size:17px}
 <a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>
 <a href="cv.pdf" data-en="CV (PDF)" data-de="Lebenslauf (PDF)">CV (PDF)</a>
 </div>
-<div>© 2026 Raviranjan Kumar · <a href="#" style="color:var(--mut)" data-en="Back to top ↑" data-de="Nach oben ↑">Back to top ↑</a></div>
+<div>© <span id="yr"></span><script>document.getElementById('yr').textContent=new Date().getFullYear();</script> Raviranjan Kumar · <a href="#" style="color:var(--mut)" data-en="Back to top ↑" data-de="Nach oben ↑">Back to top ↑</a></div>
 </footer>
 <script>
 var lang=localStorage.getItem('lang')||'en';
