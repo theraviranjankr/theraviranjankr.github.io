@@ -25,7 +25,7 @@ var html='<footer>'
 +'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>'
 +'<a href="cv.pdf" data-en="CV (PDF)" data-de="Lebenslauf (PDF)">CV (PDF)</a>'
 +'</div>'
-+'<div>\u00a9 2026 Raviranjan Kumar \u00b7 <a href="#" style="color:var(--mut)" data-en="Back to top \u2191" data-de="Nach oben \u2191">Back to top \u2191</a></div>'
++'<div>\u00a9 '+(new Date().getFullYear())+' Raviranjan Kumar \u00b7 <a href="#" style="color:var(--mut)" data-en="Back to top \u2191" data-de="Nach oben \u2191">Back to top \u2191</a></div>'
 +'</footer>';
 function labels(){
 var lang=localStorage.getItem('lang')||'en';
