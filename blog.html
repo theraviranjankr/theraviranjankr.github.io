@@ -59,6 +59,7 @@ const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=s=>s.replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const isNew=d=>{const t=Date.parse(d);return t&&Date.now()-t<14*864e5};
 fetch("posts.txt").then(r=>r.text()).then(t=>{
+ 
  const posts=t.split(/^===$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const[title,date,...body]=s.split("\n");return{title,date,body:body.join("\n").trim()}});
  document.getElementById("posts").innerHTML=posts.map(p=>{
   const id="post-"+slug(p.title),paras=p.body.split(/\n\s*\n/),long=p.body.length>600||paras.length>4;
@@ -97,7 +98,7 @@ fetch("posts.txt").then(r=>r.text()).then(t=>{
    box.append(s)};
   if(location.hash==="#"+art.id){if(readBtn&&rest&&rest.hidden)readBtn.click();setTimeout(()=>art.scrollIntoView(),50)}
  });
- apply();
+t=t.split("\n").filter(l=>!/^\s*#/.test(l)).join("\n"); apply();
 }).catch(()=>{document.getElementById("posts").textContent="Could not load posts."});
 apply();
 </script>
@@ -119,3 +120,23 @@ addEventListener('hashchange',function(){var a=document.querySelector(location.h
 addEventListener('langchange',labels);labels();
 })();</script>
 <script>(function(){var GH='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z';document.querySelectorAll('a[aria-label="GitHub"] svg').forEach(function(s){s.innerHTML='<path fill="currentColor" d="'+GH+'"/>'});setTimeout(function(){fetch('posts.txt').then(function(r){return r.text()}).then(function(t){var clean=t.split('\n').filter(function(l){return !/^\s*#/.test(l)}).join('\n');if(clean!==t&&typeof parse==='function'&&typeof render==='function'){render(parse(clean));if(typeof apply==='function')apply()}}).catch(function(){})},600)})();</script>
+<script>(function(){fetch('posts.txt').then(function(r){return r.text()}).then(function(t){var clean=t.split('\n').filter(function(l){return !/^\s*#/.test(l)}).join('\n');if(clean===t)return;var posts=clean.split(/^===\s*$/m).map(function(s){return s.trim()}).filter(Boolean).map(function(s){var lines=s.split('\n');return{title:(lines[0]||'').trim(),date:(lines[1]||'').trim(),body:lines.slice(2).join('\n').trim()}});
+document.getElementById('posts').innerHTML=posts.map(function(p){var id='post-'+slug(p.title),paras=p.body.split(/\n\s*\n/),long=p.body.length>600||paras.length>4,url=location.origin+location.pathname+'#'+id;return '<article class="card post" id="'+id+'" data-slug="'+slug(p.title)+'" data-title="'+esc(p.title)+'" data-url="'+url+'">'
++'<h2>'+(isNew(p.date)?'<span class="badge" data-en="NEW" data-de="NEU">NEW</span> ':'')+esc(p.title)+'</h2><p class="mut">'+esc(p.date)+'</p>'
++'<p class="pre">'+esc(paras[0]||'')+'</p>'
++(long?'<div class="post-rest" hidden>'+paras.slice(1).map(function(x){return '<p class="pre">'+esc(x)+'</p>'}).join('')+'</div><button type="button" class="pbtn readmore" aria-expanded="false"><span data-en="Read more" data-de="Weiterlesen">Read more</span></button>':paras.slice(1).map(function(x){return '<p class="pre">'+esc(x)+'</p>'}).join(''))
++'<div class="post-actions"><button type="button" class="pbtn sharebtn" aria-expanded="false"><span data-en="Share" data-de="Teilen">Share</span></button>'
++'<button type="button" class="pbtn commentsbtn" aria-expanded="false"><span data-en="Comments &amp; reactions" data-de="Kommentare &amp; Reaktionen">Comments &amp; reactions</span></button></div>'
++'<div class="share-menu" hidden></div><p class="mut share-feedback" aria-live="polite"></p><div class="giscus-box"></div></article>'}).join('');
+document.querySelectorAll('.post').forEach(function(art){var title=art.dataset.title,url=art.dataset.url,fb=art.querySelector('.share-feedback'),menu=art.querySelector('.share-menu');var readBtn=art.querySelector('.readmore'),rest=art.querySelector('.post-rest');
+if(readBtn)readBtn.onclick=function(){var open=rest.hidden;rest.hidden=!open;readBtn.setAttribute('aria-expanded',String(open));var s=readBtn.querySelector('span');s.dataset.en=open?'Read less':'Read more';s.dataset.de=open?'Weniger anzeigen':'Weiterlesen';labels()};
+menu.innerHTML=(navigator.share?'<button type="button" class="pbtn nativeshare"><span data-en="Share…" data-de="Teilen…">Share…</span></button>':'')+'<button type="button" class="pbtn copylink"><span data-en="Copy link" data-de="Link kopieren">Copy link</span></button>'
++'<a class="pbtn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(title+' '+url)+'">X</a>'
++'<a class="pbtn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(title+' '+url)+'">WhatsApp</a>'
++'<a class="pbtn" target="_blank" rel="noopener" href="https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title)+'">Telegram</a>';
+var shareBtn=art.querySelector('.sharebtn');shareBtn.onclick=function(){menu.hidden=!menu.hidden;shareBtn.setAttribute('aria-expanded',String(!menu.hidden))};
+var native=menu.querySelector('.nativeshare');if(native)native.onclick=function(){navigator.share({title:title,url:url})};
+menu.querySelector('.copylink').onclick=function(){navigator.clipboard.writeText(url).then(function(){fb.textContent=lang==='de'?'Link kopiert':'Link copied'})};
+var cBtn=art.querySelector('.commentsbtn'),box=art.querySelector('.giscus-box');
+cBtn.onclick=function(){document.querySelectorAll('.giscus-box').forEach(function(b){if(b!==box)b.innerHTML=''});document.querySelectorAll('.commentsbtn').forEach(function(b){if(b!==cBtn)b.setAttribute('aria-expanded','false')});if(box.innerHTML){box.innerHTML='';cBtn.setAttribute('aria-expanded','false');return}cBtn.setAttribute('aria-expanded','true');var s=document.createElement('script');s.src='https://giscus.app/client.js';s.dataset.repo=GISCUS.repo;s.dataset.repoId=GISCUS.repoId;s.dataset.category=GISCUS.category;s.dataset.categoryId=GISCUS.categoryId;s.dataset.mapping='specific';s.dataset.term=art.dataset.slug;s.dataset.strict='0';s.dataset.reactionsEnabled='1';s.dataset.emitMetadata='0';s.dataset.inputPosition='bottom';s.dataset.theme=theme==='dark'?'dark':'light';s.dataset.lang=lang;s.dataset.loading='lazy';s.crossOrigin='anonymous';s.async=true;box.append(s)};
+if(location.hash==='#'+art.id){if(readBtn&&rest&&rest.hidden)readBtn.click();setTimeout(function(){art.scrollIntoView()},80)}});apply()}).catch(function(){})})();</script>
