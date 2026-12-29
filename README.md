@@ -23,3 +23,19 @@ Personal portfolio and blog of Raviranjan Kumar — computer science, physics an
 ## Contact
 
 theraviranjankr1@gmail.com · https://github.com/theraviranjankr
+## Write a new blog post (easy)
+
+Only edit one file: [posts.txt](https://github.com/theraviranjankr/theraviranjankr.github.io/edit/main/posts.txt)
+
+1. Copy the template at the top of `posts.txt`, paste it above the newest post (below the instructions), remove the `#` signs.
+2. Write title, date, blank line, your text (blank line between paragraphs).
+3. Keep `===` after your post, then **Commit changes** — the blog updates automatically in ~1 minute.
+
+```text
+My new post title
+1 January 2027
+
+Write here...
+
+===
+```
