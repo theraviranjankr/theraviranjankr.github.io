@@ -64,3 +64,8 @@ html[data-theme="dark"] body:not(.light) .card.reveal.in:hover{transform:transla
 html[data-theme="dark"] body:not(.light) .post.reveal.in:hover{transform:translateY(-3px)}
 html[data-theme="dark"] body:not(.light) main>h1,html[data-theme="dark"] body:not(.light) main>.sub,html[data-theme="dark"] body:not(.light) article{animation-fill-mode:backwards}
 html[data-theme="dark"] body:not(.light) input,html[data-theme="dark"] body:not(.light) textarea{background:#0d100e!important;color:#eef3ee!important;backdrop-filter:none!important}
+/* RSS subscribe link: clean RSS mark + bold text instead of an emoji.
+   The ::before icon survives the EN/DE text swap; colors work in both themes. */
+a[href="feed.xml"]{font-weight:700}
+a[href="feed.xml"]::before{content:"";display:inline-block;width:15px;height:15px;margin-right:.45rem;vertical-align:-2px;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2354d9a5' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M4 11a9 9 0 0 1 9 9'/%3E%3Cpath d='M4 4a16 16 0 0 1 16 16'/%3E%3Ccircle cx='5' cy='19' r='1.7' fill='%2354d9a5' stroke='none'/%3E%3C/svg%3E")}
+body.light a[href="feed.xml"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a5a40' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M4 11a9 9 0 0 1 9 9'/%3E%3Cpath d='M4 4a16 16 0 0 1 16 16'/%3E%3Ccircle cx='5' cy='19' r='1.7' fill='%230a5a40' stroke='none'/%3E%3C/svg%3E")}
