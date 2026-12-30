@@ -15,7 +15,7 @@ var CORE = [
   '/index.html',
   '/blog.html','/photography.html','/photos.txt',
   '/projects.html',
-  '/now.html','/uses.html','/notes.html','/german.html','/writeups.html',
+  '/now.html','/notes.html','/german.html',
   '/subscribe.html', '/impressum.html', '/datenschutz.html',
   '/post.html',
   '/offline.html',
