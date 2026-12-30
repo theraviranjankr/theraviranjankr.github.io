@@ -16,7 +16,7 @@ var html='<footer>'
   +'<a class="icon-btn" href="https://tum-de.academia.edu/RKUMAR" target="_blank" rel="noopener" aria-label="Academia.edu" title="Academia.edu"><svg aria-hidden="true" viewBox="0 0 24 24"><text x="12" y="18" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">A</text></svg></a>'
   +'<a class="icon-btn" href="https://orcid.org/0009-0002-1356-6516" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">iD</text></svg></a>'
   +'</div>'
-+'<div class="qlinks">'
++'<nav class="qlinks" aria-label="Footer">'
 +'<a href="index.html#about" data-en="About" data-de="Über mich">About</a>'
 +'<a href="projects.html" data-en="Projects" data-de="Projekte">Projects</a>'
 +'<a href="index.html#popularx" data-en="Popular on X" data-de="Beliebt auf X">Popular on X</a>'
@@ -28,16 +28,20 @@ var html='<footer>'
 +'<a href="subscribe.html">RSS</a>'
 +'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>'
 +'<a href="cv.pdf" data-en="CV (PDF)" data-de="Lebenslauf (PDF)">CV (PDF)</a>'
-+'</div>'
++'</nav>'
 +'<div>\u00a9 '+(new Date().getFullYear())+' Raviranjan Kumar \u00b7 <a href="#" style="color:var(--mut)" data-en="Back to top \u2191" data-de="Nach oben \u2191">Back to top \u2191</a></div>'
 +'</footer>';
 function labels(){
 var lang=localStorage.getItem('lang')||'en';
 document.querySelectorAll('footer [data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)});
+var q=document.querySelector('footer .qlinks');
+if(q)q.setAttribute('aria-label',lang==='de'?'Fußzeilen-Navigation':'Footer');
 }
 function apply(){
 var old=document.querySelector('footer');
 if(old){old.outerHTML=html}else{document.body.insertAdjacentHTML('beforeend',html)}
+var page=location.pathname.split('/').pop()||'index.html';
+document.querySelectorAll('footer .qlinks a').forEach(function(a){if(a.getAttribute('href')===page)a.setAttribute('aria-current','page')});
 labels();
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',apply)}else{apply()}

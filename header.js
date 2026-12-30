@@ -5,10 +5,12 @@
 function labels(){
 var lang=localStorage.getItem('lang')||'en';
 document.querySelectorAll('nav.site-header [data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)});
+var nav=document.querySelector('nav.site-header');
+if(nav)nav.setAttribute('aria-label',lang==='de'?'Hauptnavigation':'Main');
 }
 function apply(){
 var old=document.querySelector('nav');
-if(!old||old.classList.contains('site-header'))return;
+if(old&&old.classList.contains('site-header'))return;
 var langBtn=document.getElementById('langBtn');
 var themeBtn=document.getElementById('themeBtn');
 var page=location.pathname.split('/').pop()||'index.html';
@@ -25,7 +27,7 @@ nav.innerHTML='<a class="brand" href="index.html" aria-label="Raviranjan Kumar -
 +'<a href="blog.html"'+(page==='blog.html'||(page==='post.html'||location.pathname.indexOf('/posts/')!==-1)?' class="active" aria-current="page"':'')+'>Blog</a>'
 +'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>'
 +'</div><div class="htoggles"></div>';
-old.parentNode.replaceChild(nav,old);
+if(old){old.parentNode.replaceChild(nav,old);}else{document.body.insertBefore(nav,document.body.firstChild);}
 var box=nav.querySelector('.htoggles');
 if(langBtn)box.appendChild(langBtn);
 if(themeBtn)box.appendChild(themeBtn);
