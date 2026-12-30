@@ -6,7 +6,7 @@
    are never intercepted. Bump VERSION to invalidate old caches. */
 'use strict';
 
-var VERSION = 'rk-pwa-v6';
+var VERSION = 'rk-pwa-v7';
 var CORE_CACHE = VERSION;
 var RUNTIME_CACHE = VERSION;
 
@@ -15,6 +15,7 @@ var CORE = [
   '/index.html',
   '/blog.html','/photography.html','/photos.txt',
   '/projects.html',
+  '/now.html','/notes.html','/german.html',
   '/subscribe.html', '/impressum.html', '/datenschutz.html',
   '/post.html',
   '/offline.html',

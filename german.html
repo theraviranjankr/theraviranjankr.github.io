@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>German Learning Hub — Raviranjan Kumar</title>
+<meta name="description" content="German learning notes, community resources, and the Telegram Assistant Bot for German Notes.">
+<link rel="canonical" href="https://theraviranjankr.github.io/german.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="German Learning Hub — Raviranjan Kumar">
+<meta property="og:description" content="German learning notes, community resources, and the Telegram Assistant Bot.">
+<meta property="og:url" content="https://theraviranjankr.github.io/german.html">
+<meta property="og:image" content="https://theraviranjankr.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="German Learning Hub — Raviranjan Kumar">
+<meta name="twitter:description" content="German learning notes, community resources, and the Telegram Assistant Bot.">
+<meta name="twitter:image" content="https://theraviranjankr.github.io/preview.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d100e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script defer src="/pwa.js"></script>
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="light-mode.css">
+<style>
+:root{--bg:#0d100e;--card:#171c19;--line:#2b352c;--txt:#e9eee9;--mut:#bcc8bf;--acc:#54d9a5}
+body.light{--bg:#f4f6f4;--card:#ffffff;--line:#cfd8cf;--txt:#17211a;--mut:#3d4a40;--acc:#0a5a40}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.65}
+main{position:relative;z-index:1;max-width:760px;margin:2rem auto 4rem;padding:2.2rem 1.6rem;background:var(--card);border:1px solid var(--line);border-radius:18px}
+@media(max-width:820px){main{margin:1rem;padding:1.6rem 1.2rem}}
+@media(min-width:900px){main{max-width:960px;padding-left:32px;padding-right:32px}}
+h1{font-size:2.1rem;line-height:1.2;margin:.2rem 0 .6rem}
+h2{font-size:1.25rem;margin:1.8rem 0 .5rem;color:var(--acc)}
+p,li{color:var(--mut);font-weight:500}
+ul{padding-left:1.3rem}
+li{margin:.4rem 0}
+strong{color:var(--txt)}
+a{color:var(--acc);font-weight:700;text-decoration:none}
+a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<main id="main">
+<p><a href="index.html" data-en="← Back to home" data-de="← Zurück zur Startseite">← Back to home</a></p>
+<h1 data-en="German Hub (for Learners)" data-de="Deutsch-Hub (für Lernende)">German Hub (for Learners)</h1>
+<p data-en="Community resources and starter tips I share for German learners — built alongside my own C1-level study in Bavaria." data-de="Community-Ressourcen und Einstiegstipps für Deutschlernende – entstanden begleitend zu meinem eigenen C1-Studium in Bayern.">Community resources and starter tips I share for German learners — built alongside my own C1-level study in Bavaria.</p>
+
+<h2 data-en="Telegram Assistant Bot" data-de="Telegram-Assistenten-Bot">Telegram Assistant Bot</h2>
+<p data-en="Built for the German Notes community with welcome messages, level tags, weekly grammar quizzes, and daily Wort des Tages." data-de="Entwickelt für die German-Notes-Community mit Willkommensnachrichten, Sprachniveau-Tags, wöchentlichen Grammatik-Quizzen und täglichem Wort des Tages.">Built for the German Notes community with welcome messages, level tags, weekly grammar quizzes, and daily Wort des Tages.</p>
+<p><a href="https://github.com/theraviranjankr/telegram-assistant-bot" target="_blank" rel="noopener" data-en="View bot code on GitHub →" data-de="Bot-Code auf GitHub ansehen →">View bot code on GitHub →</a></p>
+
+<h2 data-en="Tips for Learners" data-de="Tipps für Lernende">Tips for Learners</h2>
+<ul>
+  <li data-en="Learn nouns together with their article (der/die/das) and one short example sentence." data-de="Nomen immer zusammen mit dem Artikel (der/die/das) und einem kurzen Beispielsatz lernen.">Learn nouns together with their article (der/die/das) and one short example sentence.</li>
+  <li data-en="Keep a short daily habit of listening and reading at your current level." data-de="Täglich kurz auf dem eigenen Niveau hören und lesen.">Keep a short daily habit of listening and reading at your current level.</li>
+  <li data-en="Review grammar weekly through real sentences instead of memorizing isolated rules." data-de="Grammatik wöchentlich anhand echter Sätze wiederholen statt isolierte Regeln auswendig zu lernen.">Review grammar weekly through real sentences instead of memorizing isolated rules.</li>
+</ul>
+
+<p style="margin-top:1.8rem"><a href="projects.html" data-en="Projects" data-de="Projekte">Projects</a> · <a href="now.html" data-en="Now" data-de="Jetzt">Now</a> · <a href="blog.html" data-en="Blog" data-de="Blog">Blog</a></p>
+</main>
+<script>
+function applyTheme(t){document.documentElement.dataset.theme=t;document.body.classList.toggle('light',t==='light');try{localStorage.setItem('theme',t)}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light')}
+function applyLang(l){document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=l==='de'?el.dataset.de:el.dataset.en});try{localStorage.setItem('lang',l)}catch(e){}}
+function toggleLang(){applyLang(document.documentElement.lang==='de'?'en':'de')}
+try{applyTheme(localStorage.getItem('theme')||'dark');applyLang(localStorage.getItem('lang')||'en')}catch(e){}
+</script>
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="cyber-bg.js"></script>
+</body>
+</html>
