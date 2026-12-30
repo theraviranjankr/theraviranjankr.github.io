@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now — Raviranjan Kumar</title>
+<meta name="description" content="What Raviranjan Kumar is currently focused on: learning, building, and living in Bavaria, Germany.">
+<link rel="canonical" href="https://theraviranjankr.github.io/now.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Now — Raviranjan Kumar">
+<meta property="og:description" content="What Raviranjan Kumar is currently focused on.">
+<meta property="og:url" content="https://theraviranjankr.github.io/now.html">
+<meta property="og:image" content="https://theraviranjankr.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Now — Raviranjan Kumar">
+<meta name="twitter:description" content="What Raviranjan Kumar is currently focused on.">
+<meta name="twitter:image" content="https://theraviranjankr.github.io/preview.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d100e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script defer src="/pwa.js"></script>
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="light-mode.css">
+<style>
+:root{--bg:#0d100e;--card:#171c19;--line:#2b352c;--txt:#e9eee9;--mut:#bcc8bf;--acc:#54d9a5}
+body.light{--bg:#f4f6f4;--card:#ffffff;--line:#cfd8cf;--txt:#17211a;--mut:#3d4a40;--acc:#0a5a40}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.65}
+main{position:relative;z-index:1;max-width:760px;margin:2rem auto 4rem;padding:2.2rem 1.6rem;background:var(--card);border:1px solid var(--line);border-radius:18px}
+@media(max-width:820px){main{margin:1rem;padding:1.6rem 1.2rem}}
+@media(min-width:900px){main{max-width:960px;padding-left:32px;padding-right:32px}}
+h1{font-size:2.1rem;line-height:1.2;margin:.2rem 0 .4rem}
+h2{font-size:1.25rem;margin:1.8rem 0 .5rem;color:var(--acc)}
+p,li{color:var(--mut);font-weight:500}
+ul{padding-left:1.3rem}
+li{margin:.4rem 0}
+strong{color:var(--txt)}
+a{color:var(--acc);font-weight:700;text-decoration:none}
+a:hover{text-decoration:underline}
+.updated{font-size:.9rem;margin-bottom:1.4rem}
+</style>
+</head>
+<body>
+<main id="main">
+<p><a href="index.html" data-en="← Back to home" data-de="← Zurück zur Startseite">← Back to home</a></p>
+<h1 data-en="Now" data-de="Jetzt">Now</h1>
+<p class="updated" data-en="Last updated: December 2026 · Bavaria, Germany" data-de="Zuletzt aktualisiert: Dezember 2026 · Bayern, Deutschland">Last updated: December 2026 · Bavaria, Germany</p>
+<p data-en="A short snapshot of what I am focused on right now." data-de="Ein kurzer Überblick darüber, worauf ich mich gerade konzentriere.">A short snapshot of what I am focused on right now.</p>
+
+<h2 data-en="Learning" data-de="Lernen">Learning</h2>
+<ul>
+  <li data-en="German language — daily practice, grammar drills, and reading." data-de="Deutsche Sprache – tägliches Üben, Grammatik und Lesen.">German language — daily practice, grammar drills, and reading.</li>
+  <li data-en="Cybersecurity fundamentals and hands-on labs on TryHackMe." data-de="Grundlagen der Cybersicherheit und praktische Übungen auf TryHackMe.">Cybersecurity fundamentals and hands-on labs on TryHackMe.</li>
+  <li data-en="Computer science and physics foundations." data-de="Grundlagen der Informatik und Physik.">Computer science and physics foundations.</li>
+</ul>
+
+<h2 data-en="Building" data-de="Projekte">Building</h2>
+<ul>
+  <li><strong data-en="Telegram Assistant Bot:" data-de="Telegram-Assistenten-Bot:">Telegram Assistant Bot:</strong> <span data-en="Improving weekly grammar quizzes and daily Wort des Tages for the German Notes community." data-de="Verbesserung der wöchentlichen Grammatik-Quizze und des täglichen Wort des Tages für die German-Notes-Community.">Improving weekly grammar quizzes and daily Wort des Tages for the German Notes community.</span></li>
+  <li><strong data-en="This website:" data-de="Diese Website:">This website:</strong> <span data-en="Writing blog posts, adding reference notes, and keeping everything fast and minimal." data-de="Blogbeiträge schreiben, kurze Notizen ergänzen und alles schnell und minimalistisch halten.">Writing blog posts, adding reference notes, and keeping everything fast and minimal.</span></li>
+</ul>
+
+<h2 data-en="Explore" data-de="Entdecken">Explore</h2>
+<p><a href="uses.html" data-en="Uses" data-de="Uses">Uses</a> · <a href="notes.html" data-en="Notes" data-de="Notizen">Notes</a> · <a href="german.html" data-en="German Hub" data-de="Deutsch-Hub">German Hub</a> · <a href="writeups.html" data-en="Writeups" data-de="Writeups">Writeups</a></p>
+</main>
+<script>
+function applyTheme(t){document.documentElement.dataset.theme=t;document.body.classList.toggle('light',t==='light');try{localStorage.setItem('theme',t)}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light')}
+function applyLang(l){document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=l==='de'?el.dataset.de:el.dataset.en});try{localStorage.setItem('lang',l)}catch(e){}}
+function toggleLang(){applyLang(document.documentElement.lang==='de'?'en':'de')}
+try{applyTheme(localStorage.getItem('theme')||'dark');applyLang(localStorage.getItem('lang')||'en')}catch(e){}
+</script>
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="cyber-bg.js"></script>
+</body>
+</html>

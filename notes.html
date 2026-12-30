@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes &amp; Cheatsheets — Raviranjan Kumar</title>
+<meta name="description" content="Short reference notes and cheatsheets for Linux, Git, Python, physics, and cybersecurity.">
+<link rel="canonical" href="https://theraviranjankr.github.io/notes.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Notes &amp; Cheatsheets — Raviranjan Kumar">
+<meta property="og:description" content="Short reference notes and cheatsheets for Linux, Git, Python, physics, and cybersecurity.">
+<meta property="og:url" content="https://theraviranjankr.github.io/notes.html">
+<meta property="og:image" content="https://theraviranjankr.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Notes &amp; Cheatsheets — Raviranjan Kumar">
+<meta name="twitter:description" content="Short reference notes and cheatsheets for Linux, Git, Python, physics, and cybersecurity.">
+<meta name="twitter:image" content="https://theraviranjankr.github.io/preview.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d100e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script defer src="/pwa.js"></script>
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="light-mode.css">
+<style>
+:root{--bg:#0d100e;--card:#171c19;--line:#2b352c;--txt:#e9eee9;--mut:#bcc8bf;--acc:#54d9a5;--code:#0a0d0b}
+body.light{--bg:#f4f6f4;--card:#ffffff;--line:#cfd8cf;--txt:#17211a;--mut:#3d4a40;--acc:#0a5a40;--code:#eef2ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.65}
+main{position:relative;z-index:1;max-width:760px;margin:2rem auto 4rem;padding:2.2rem 1.6rem;background:var(--card);border:1px solid var(--line);border-radius:18px}
+@media(max-width:820px){main{margin:1rem;padding:1.6rem 1.2rem}}
+@media(min-width:900px){main{max-width:960px;padding-left:32px;padding-right:32px}}
+h1{font-size:2.1rem;line-height:1.2;margin:.2rem 0 .6rem}
+h2{font-size:1.25rem;margin:1.8rem 0 .5rem;color:var(--acc)}
+p,li{color:var(--mut);font-weight:500}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:1rem;overflow-x:auto;color:var(--txt);font-size:.92rem}
+a{color:var(--acc);font-weight:700;text-decoration:none}
+a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<main id="main">
+<p><a href="index.html" data-en="← Back to home" data-de="← Zurück zur Startseite">← Back to home</a></p>
+<h1 data-en="Notes &amp; Cheatsheets" data-de="Notizen &amp; Spickzettel">Notes &amp; Cheatsheets</h1>
+<p data-en="Quick commands and compact notes I reach for often. Too short for a full blog post, useful enough to keep here." data-de="Kurze Befehle und kompakte Notizen, die ich oft brauche. Zu kurz für einen eigenen Blogbeitrag, aber nützlich genug für diese Seite.">Quick commands and compact notes I reach for often. Too short for a full blog post, useful enough to keep here.</p>
+
+<h2 data-en="Git Essentials" data-de="Git-Grundlagen">Git Essentials</h2>
+<pre><code>git status -s                  # compact status
+git log --oneline -n 10        # recent history
+git checkout -b feat/my-change # new branch
+git diff --stat                # changed files summary</code></pre>
+
+<h2 data-en="Linux Basics" data-de="Linux-Grundlagen">Linux Basics</h2>
+<pre><code>ls -lah                        # list with sizes &amp; hidden files
+rg "pattern" .                 # fast text search
+chmod +x script.sh             # make script executable
+ss -tulpn                      # listening ports</code></pre>
+
+<h2 data-en="Python Quick Checks" data-de="Python-Kurzchecks">Python Quick Checks</h2>
+<pre><code>python3 -m py_compile app.py   # syntax check
+python3 -m http.server 8000    # local static preview</code></pre>
+
+<p style="margin-top:1.8rem"><a href="blog.html" data-en="Full Blog" data-de="Blog">Full Blog</a> · <a href="writeups.html" data-en="Writeups" data-de="Writeups">Writeups</a> · <a href="now.html" data-en="Now" data-de="Jetzt">Now</a></p>
+</main>
+<script>
+function applyTheme(t){document.documentElement.dataset.theme=t;document.body.classList.toggle('light',t==='light');try{localStorage.setItem('theme',t)}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light')}
+function applyLang(l){document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=l==='de'?el.dataset.de:el.dataset.en});try{localStorage.setItem('lang',l)}catch(e){}}
+function toggleLang(){applyLang(document.documentElement.lang==='de'?'en':'de')}
+try{applyTheme(localStorage.getItem('theme')||'dark');applyLang(localStorage.getItem('lang')||'en')}catch(e){}
+</script>
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="cyber-bg.js"></script>
+</body>
+</html>
