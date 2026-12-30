@@ -29,8 +29,39 @@ nav.innerHTML='<a class="brand" href="index.html" aria-label="Raviranjan Kumar -
 +'</div><div class="htoggles"></div>';
 if(old){old.parentNode.replaceChild(nav,old);}else{document.body.insertBefore(nav,document.body.firstChild);}
 var box=nav.querySelector('.htoggles');
-if(langBtn)box.appendChild(langBtn);
-if(themeBtn)box.appendChild(themeBtn);
+if(!langBtn){
+  langBtn=document.createElement('button');
+  langBtn.id='langBtn';
+  langBtn.type='button';
+  langBtn.className='pill';
+  langBtn.setAttribute('aria-label','Switch language');
+  var curL=localStorage.getItem('lang')||'en';
+  langBtn.textContent=curL==='de'?'EN':'DE';
+  langBtn.onclick=function(){
+    var next=(localStorage.getItem('lang')||'en')==='de'?'en':'de';
+    if(typeof window.applyLang==='function'){window.applyLang(next);}
+    else{document.documentElement.lang=next;try{localStorage.setItem('lang',next);}catch(e){}document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+next);});}
+    langBtn.textContent=next==='de'?'EN':'DE';
+    labels();
+  };
+}
+if(!themeBtn){
+  themeBtn=document.createElement('button');
+  themeBtn.id='themeBtn';
+  themeBtn.type='button';
+  themeBtn.className='pill';
+  themeBtn.setAttribute('aria-label','Toggle theme');
+  var curT=localStorage.getItem('theme')||'dark';
+  themeBtn.textContent=curT==='dark'?'Light':'Dark';
+  themeBtn.onclick=function(){
+    var next=(localStorage.getItem('theme')||'dark')==='dark'?'light':'dark';
+    if(typeof window.applyTheme==='function'){window.applyTheme(next);}
+    else{document.documentElement.dataset.theme=next;document.body.classList.toggle('light',next==='light');try{localStorage.setItem('theme',next);}catch(e){}}
+    themeBtn.textContent=next==='dark'?'Light':'Dark';
+  };
+}
+box.appendChild(langBtn);
+box.appendChild(themeBtn);
 labels();
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',apply)}else{apply()}
