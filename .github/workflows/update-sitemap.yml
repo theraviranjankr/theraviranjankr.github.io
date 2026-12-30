@@ -6,6 +6,9 @@ on:
       - 'posts.txt'
       - 'post.html'
       - 'photography.html'
+      - 'now.html'
+      - 'notes.html'
+      - 'german.html'
   workflow_dispatch:
 permissions:
   contents: write
@@ -102,7 +105,10 @@ jobs:
                      (BASE + '/index.html', today, 'weekly', '0.9'),
                      (BASE + '/projects.html', today, 'monthly', '0.8'),
                      (BASE + '/blog.html', today, 'weekly', '0.9'),
-                     (BASE + '/photography.html', today, 'monthly', '0.7')]
+                     (BASE + '/photography.html', today, 'monthly', '0.7'),
+          (BASE + '/now.html', today, 'weekly', '0.7'),
+          (BASE + '/notes.html', today, 'monthly', '0.7'),
+          (BASE + '/german.html', today, 'monthly', '0.7')]
           for p in posts:
               entries.append((BASE + '/posts/' + p['slug'] + '.html', p['date'].isoformat(), 'monthly', '0.7'))
           sm = ['<?xml version="1.0" encoding="UTF-8"?>',
