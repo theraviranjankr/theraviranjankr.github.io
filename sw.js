@@ -6,7 +6,7 @@
    are never intercepted. Bump VERSION to invalidate old caches. */
 'use strict';
 
-var VERSION = 'rk-pwa-v5';
+var VERSION = 'rk-pwa-v6';
 var CORE_CACHE = VERSION;
 var RUNTIME_CACHE = VERSION;
 
@@ -15,7 +15,7 @@ var CORE = [
   '/index.html',
   '/blog.html','/photography.html','/photos.txt',
   '/projects.html',
-  '/subscribe.html',
+  '/subscribe.html', '/impressum.html', '/datenschutz.html',
   '/post.html',
   '/offline.html',
   '/manifest.webmanifest',
@@ -87,11 +87,11 @@ function networkFirst(event, fallbackUrl) {
 }
 
 function staleWhileRevalidate(event) {
-  return caches.match(event.request).then(function (cached) {
+  return caches.match(event.request, {ignoreSearch:true}).then(function (cached) {
     var network = fetch(event.request).then(function (response) {
       return putInCache(event.request, response);
     }).catch(function () { return cached; });
-    return cached || network;
+    event.waitUntil(network); return cached || network;
   });
 }
 
