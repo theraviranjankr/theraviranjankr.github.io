@@ -96,7 +96,7 @@ footer .fname{font-weight:800;color:var(--tx);font-size:17px}
 <h2>Telegram Assistant Bot<span class="badge">NEW</span><span class="badge live">Live</span></h2>
 <p data-en="A Telegram bot that helps with everyday tasks — answering questions, sending reminders and fetching useful information automatically." data-de="Ein Telegram-Bot, der bei alltäglichen Aufgaben hilft – er beantwortet Fragen, sendet Erinnerungen und ruft automatisch nützliche Informationen ab.">A Telegram bot that helps with everyday tasks — answering questions, sending reminders and fetching useful information automatically.</p>
 <p class="tags" data-en="Made with Python · Telegram Bot API · Automation" data-de="Erstellt mit Python · Telegram Bot API · Automatisierung">Made with Python · Telegram Bot API · Automation</p>
-<p><a class="btn" href="https://github.com/theraviranjankr" target="_blank" rel="noopener" data-en="Code" data-de="Code">Code</a></p>
+<p><a class="btn" href="https://github.com/theraviranjankr/telegram-assistant-bot" target="_blank" rel="noopener" data-en="Code" data-de="Code">Code</a> <span id="tgBotStats" class="tags" style="margin-left:10px"></span></p>
 </section>
 </div>
 </main>
@@ -127,12 +127,42 @@ var lang=localStorage.getItem('lang')||'en';
 var theme=localStorage.getItem('theme')||'dark';
 function labels(){document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=lang==='de'?el.dataset.de:el.dataset.en});document.documentElement.lang=lang;(document.getElementById('langBtn')||{}).textContent=lang==='de'?'EN':'DE';(document.getElementById('themeBtn')||{}).textContent=theme==='dark'?(lang==='de'?'Hell':'Light'):(lang==='de'?'Dunkel':'Dark');document.title=lang==='de'?'Projekte – Raviranjan Kumar':'Projects – Raviranjan Kumar'}
 function apply(){document.body.classList.toggle('light',theme==='light');labels()}
-(document.getElementById('langBtn')||{}).onclick=function(){lang=lang==='de'?'en':'de';localStorage.setItem('lang',lang);labels();checkPw()};
+(document.getElementById('langBtn')||{}).onclick=function(){lang=lang==='de'?'en':'de';localStorage.setItem('lang',lang);labels();checkPw();renderBotStats()};
 (document.getElementById('themeBtn')||{}).onclick=function(){theme=theme==='dark'?'light':'dark';localStorage.setItem('theme',theme);apply()};
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 function checkPw(){var v=(document.getElementById('pw')||{}).value,bar=document.getElementById('pwBar'),msg=document.getElementById('pwMsg');if(!v){bar.style.width='0';msg.textContent='';return}var s=0,tips=[];if(v.length>=8)s++;else tips.push(lang==='de'?'mindestens 8 Zeichen':'at least 8 characters');if(v.length>=12)s++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;else tips.push(lang==='de'?'Groß- und Kleinbuchstaben':'upper- and lowercase letters');if(/\d/.test(v))s++;else tips.push(lang==='de'?'eine Ziffer':'a digit');if(/[^A-Za-z0-9]/.test(v))s++;else tips.push(lang==='de'?'ein Sonderzeichen':'a special character');var pct=[15,30,50,70,88,100][s];bar.style.width=pct+'%';bar.style.background=s<=1?'#f85149':s<=3?'#d29922':'#2ea043';var name=lang==='de'?['Sehr schwach','Schwach','Okay','Gut','Stark','Sehr stark'][s]:['Very weak','Weak','Okay','Good','Strong','Very strong'][s];msg.textContent=name+(tips.length?((lang==='de'?' – Tipp: ':' – Tip: ')+tips.join(', ')):'')}
 document.getElementById('pw')?.addEventListener('input',checkPw);
+function renderBotStats(){
+  var el=document.getElementById('tgBotStats');
+  if(!el||!window._tgBotData)return;
+  var d=window._tgBotData,parts=[];
+  if(d.stars>0)parts.push(d.stars+' ★');
+  if(d.updated)parts.push((lang==='de'?'Aktualisiert ':'Updated ')+d.updated);
+  el.textContent=parts.join(' · ');
+}
+(function loadBotStats(){
+  var el=document.getElementById('tgBotStats');
+  if(!el)return;
+  var key='rk_tgbot_stats',now=Date.now();
+  function applyData(d){
+    if(!d||typeof d.stars!=='number')return;
+    window._tgBotData=d;
+    renderBotStats();
+  }
+  try{
+    var cached=JSON.parse(localStorage.getItem(key)||'null');
+    if(cached&&now-cached.ts<3600000){applyData(cached);return;}
+  }catch(e){}
+  fetch('https://api.github.com/repos/theraviranjankr/telegram-assistant-bot')
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(j){
+      if(!j)return;
+      var d={stars:j.stargazers_count||0,updated:(j.pushed_at||'').slice(0,10),ts:now};
+      try{localStorage.setItem(key,JSON.stringify(d));}catch(e){}
+      applyData(d);
+    }).catch(function(){});
+})();
 apply();
 </script>
 </body>
