@@ -6,7 +6,7 @@ function labels(){
 var lang=localStorage.getItem('lang')||'en';
 document.querySelectorAll('nav.site-header [data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)});
 var nav=document.querySelector('nav.site-header');
-if(nav)nav.setAttribute('aria-label',lang==='de'?'Hauptnavigation':'Main');
+if(nav)nav.setAttribute('aria-label',lang==='de'?'Hauptnavigation':'Main');var tb=document.getElementById('themeBtn');if(tb&&['Light','Dark','Hell','Dunkel'].indexOf(tb.textContent.trim())!==-1){var th=localStorage.getItem('theme')||document.documentElement.getAttribute('data-theme')||'dark';tb.textContent=th==='dark'?(lang==='de'?'Hell':'Light'):(lang==='de'?'Dunkel':'Dark');}
 }
 function apply(){
 var old=document.querySelector('nav');
@@ -52,12 +52,12 @@ if(!themeBtn){
   themeBtn.className='pill';
   themeBtn.setAttribute('aria-label','Toggle theme');
   var curT=localStorage.getItem('theme')||'dark';
-  themeBtn.textContent=curT==='dark'?'Light':'Dark';
+  themeBtn.textContent=curT==='dark'?((localStorage.getItem('lang')==='de')?'Hell':'Light'):((localStorage.getItem('lang')==='de')?'Dunkel':'Dark');
   themeBtn.onclick=function(){
     var next=(localStorage.getItem('theme')||'dark')==='dark'?'light':'dark';
     if(typeof window.applyTheme==='function'){window.applyTheme(next);}
     else{document.documentElement.dataset.theme=next;document.body.classList.toggle('light',next==='light');try{localStorage.setItem('theme',next);}catch(e){}}
-    themeBtn.textContent=next==='dark'?'Light':'Dark';
+    themeBtn.textContent=next==='dark'?((localStorage.getItem('lang')==='de')?'Hell':'Light'):((localStorage.getItem('lang')==='de')?'Dunkel':'Dark');
   };
 }
 box.appendChild(langBtn);

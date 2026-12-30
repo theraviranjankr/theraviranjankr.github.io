@@ -86,8 +86,8 @@ var lang=localStorage.getItem('lang')||'de';
 var theme=localStorage.getItem('theme')||'dark';
 function syncLabels(){document.querySelectorAll('nav.site-header [data-en],footer [data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)})}
 function applyLang(){document.documentElement.lang=lang;document.title=lang==='de'?'Impressum - Raviranjan Kumar':'Legal Notice - Raviranjan Kumar';(document.getElementById('langBtn')||{}).textContent=lang==='de'?'EN':'DE';document.querySelectorAll('[data-block]').forEach(function(el){el.hidden=el.getAttribute('data-block')!==lang});syncLabels()}
-function applyTheme(){document.documentElement.setAttribute('data-theme',theme);document.body.classList.toggle('light',theme==='light');(document.getElementById('themeBtn')||{}).textContent=theme==='dark'?'Light':'Dark';localStorage.setItem('theme',theme)}
-(document.getElementById('langBtn')||{}).onclick=function(){lang=lang==='de'?'en':'de';localStorage.setItem('lang',lang);applyLang()};
+function applyTheme(){document.documentElement.setAttribute('data-theme',theme);document.body.classList.toggle('light',theme==='light');(document.getElementById('themeBtn')||{}).textContent=theme==='dark'?(lang==='de'?'Hell':'Light'):(lang==='de'?'Dunkel':'Dark');localStorage.setItem('theme',theme)}
+(document.getElementById('langBtn')||{}).onclick=function(){lang=lang==='de'?'en':'de';localStorage.setItem('lang',lang);applyLang();applyTheme()};
 (document.getElementById('themeBtn')||{}).onclick=function(){theme=theme==='dark'?'light':'dark';applyTheme()};
 applyTheme();applyLang();
 </script>
