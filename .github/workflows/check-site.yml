@@ -46,6 +46,26 @@ jobs:
                   if not target.exists():
                       errors.append(f"{html}: missing target {ref}")
 
+          posts_path = root / "posts.txt"
+          if posts_path.exists():
+              posts_text = posts_path.read_text(encoding="utf-8", errors="ignore")
+              in_fence = False
+              for lineno, line in enumerate(posts_text.splitlines(), 1):
+                  s = line.strip()
+                  if s.startswith("```"):
+                      in_fence = not in_fence
+                      continue
+                  if in_fence or s.startswith("#"):
+                      continue
+                  for img in re.findall(r"(images/[^\s)\"'<>]+)", line):
+                      if not (root / img).exists():
+                          errors.append(f"posts.txt:{lineno}: missing image {img}")
+                  # Count unescaped $ outside inline code
+                  no_code = re.sub(r"`[^`]*`", "", line)
+                  no_esc = no_code.replace("\\$", "")
+                  if no_esc.count("$") % 2 == 1 and not s.startswith("$$"):
+                      errors.append(f"posts.txt:{lineno}: odd number of '$' math delimiters")
+
           if errors:
               print("\n".join(errors))
               sys.exit(1)
