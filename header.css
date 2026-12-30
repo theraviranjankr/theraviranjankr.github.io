@@ -22,3 +22,16 @@ nav.site-header .htoggles button:hover{border-color:var(--acc);color:var(--acc)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc,#54d9a5);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
 @media print{nav.site-header,footer,.skip-link{display:none!important}body{background:#fff;color:#000}}
+/* Photography page header (simple nav markup). */
+body>nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;gap:18px;padding:14px 22px;background:rgba(10,15,13,.94);backdrop-filter:blur(10px);border-bottom:1px solid #26322a;flex-wrap:wrap}
+body>nav a{color:#b7c4b9;text-decoration:none;font-size:.92rem;font-weight:600}
+body>nav a:first-child{font-weight:800;color:#06130c;background:#54d9a5;border-radius:9px;padding:6px 10px;margin-right:auto}
+body>nav a:hover{color:#54d9a5}
+body>nav a:first-child:hover{color:#06130c}
+body>nav button{border:1px solid #334239;background:#151d17;color:#eef5ef;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.85rem}
+body.light>nav{background:rgba(242,239,230,.98);border-bottom-color:#d8e2da}
+body.light>nav a{color:#43534a}
+body.light>nav a:first-child{background:#0a5a40;color:#fff}
+body.light>nav button{background:#fff;color:#14201a;border-color:#c9d6cc}
+@media(max-width:640px){body>nav{gap:10px;padding:12px 14px}body>nav a{font-size:.82rem}}
+@media print{body>nav{display:none!important}}
