@@ -1,17 +1,17 @@
 /* Shared site header - homepage design, fixed at top on every page */
 html{scroll-padding-top:74px}
 body{padding-top:58px}
-nav.site-header{position:fixed !important;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;gap:8px;padding:10px 22px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.10);max-width:none;margin:0;backdrop-filter:blur(10px)}
-nav.site-header .brand{display:inline-flex;align-items:center;background:var(--acc);color:#06130c;font-weight:800;border-radius:9px;padding:6px 10px;margin-right:12px;text-decoration:none;letter-spacing:.02em}
+nav.site-header{position:fixed !important;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;gap:8px;padding:10px 22px;background:var(--bg,#0a0e0b);border-bottom:1px solid var(--line,#263028);box-shadow:0 2px 14px rgba(0,0,0,.10);max-width:none;margin:0;backdrop-filter:blur(10px)}
+nav.site-header .brand{display:inline-flex;align-items:center;background:var(--acc,#54d9a5);color:#06130c;font-weight:800;border-radius:9px;padding:6px 10px;margin-right:12px;text-decoration:none;letter-spacing:.02em}
 body.light nav.site-header{background:rgba(242,239,230,.98) !important}
 body.light nav.site-header .brand{background:#0a5a40 !important;color:#ffffff !important}
 nav.site-header .hlinks{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
 nav.site-header .hlinks a{color:var(--fg,var(--tx));font-weight:600;font-size:15px;padding:7px 10px;border-radius:8px;text-decoration:none}
-nav.site-header .hlinks a:hover{color:var(--acc);background:var(--card)}
-nav.site-header .hlinks a.active{color:var(--acc)}
+nav.site-header .hlinks a:hover{color:var(--acc,#54d9a5);background:var(--card)}
+nav.site-header .hlinks a.active{color:var(--acc,#54d9a5)}
 nav.site-header .htoggles{display:flex;align-items:center;gap:8px;margin-left:auto}
-nav.site-header .htoggles button{border:1px solid var(--line);background:var(--card);color:var(--fg,var(--tx));border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:700;font-size:14px;font-family:inherit}
-nav.site-header .htoggles button:hover{border-color:var(--acc);color:var(--acc)}
+nav.site-header .htoggles button{border:1px solid var(--line,#263028);background:var(--card);color:var(--fg,var(--tx));border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:700;font-size:14px;font-family:inherit}
+nav.site-header .htoggles button:hover{border-color:var(--acc,#54d9a5);color:var(--acc,#54d9a5)}
 @media(max-width:640px){html{scroll-padding-top:126px}body{padding-top:110px}nav.site-header{flex-wrap:wrap;justify-content:center;gap:6px 8px;padding:9px 10px}nav.site-header .brand{order:1;margin-right:0}nav.site-header .htoggles{order:2;margin-left:0}nav.site-header .hlinks{order:3;flex-basis:100%;flex-wrap:nowrap;justify-content:center;gap:4px}nav.site-header .hlinks a{font-size:clamp(11.5px,3.3vw,13.5px);padding:9px 4px;white-space:nowrap}nav.site-header .htoggles button{padding:7px 12px;font-size:13px}}
 
 :focus-visible{outline:2px solid #2fd48c;outline-offset:2px}
