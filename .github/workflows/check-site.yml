@@ -1,0 +1,53 @@
+name: Check site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check JavaScript syntax
+        run: |
+          for f in *.js; do
+            node --check "$f"
+          done
+
+      - name: Check Python syntax
+        run: python3 -m py_compile password_checker.py
+
+      - name: Check manifest JSON and internal HTML links
+        run: |
+          python3 - <<'EOF'
+          import json, re, sys
+          from pathlib import Path
+
+          root = Path(".")
+          errors = []
+
+          manifest = json.loads((root / "manifest.webmanifest").read_text())
+          for icon in manifest.get("icons", []):
+              src = icon.get("src", "").lstrip("/")
+              if not (root / src).exists():
+                  errors.append(f"Missing manifest icon: {src}")
+
+          ref_re = re.compile(r"""(?:href|src)=["']([^"'#?]+)(?:[?#][^"']*)?["']""")
+          for html in sorted(root.glob("*.html")):
+              text = html.read_text(errors="ignore")
+              for m in ref_re.finditer(text):
+                  ref = m.group(1).strip()
+                  if not ref or ref.startswith(("http://", "https://", "mailto:", "tel:", "data:", "javascript:", "//")):
+                      continue
+                  target = (root / ref.lstrip("/")) if ref.startswith("/") else (html.parent / ref)
+                  if not target.exists():
+                      errors.append(f"{html}: missing target {ref}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("All checks passed.")
+          EOF
