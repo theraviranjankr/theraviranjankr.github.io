@@ -1,102 +1,97 @@
 # Raviranjan Kumar – Portfolio
 
-Personal portfolio and blog of Raviranjan Kumar — computer science, physics and cybersecurity, from India, now in Bavaria, Germany.
+Personal portfolio and blog of Raviranjan Kumar — computer science,
+physics and cybersecurity, from India, now in Bavaria, Germany.
 
 **Live site:** https://theraviranjankr.github.io
 
 ## What's here
 
-- `index.html` — the whole site (English/German toggle, light/dark theme)
-- `blog.html` — separate blog page (posts from `posts.txt`, comments and reactions via giscus)
+- `index.html` — the home page (English/German toggle, light/dark theme)
+- `blog.html` — blog index page (posts from `posts.txt`, comments and reactions via giscus)
 - `post.html` — single article page (`post.html?p=<slug>`), comments and reactions via giscus
+- `posts/` — generated static article pages, one HTML file per post (do not edit by hand)
+- `projects.html` — projects page
+- `photography.html` — photography page (photos from `photos.txt`)
+- `subscribe.html` — subscribe via RSS page
+- `impressum.html` — legal notice (Impressum)
+- `datenschutz.html` — privacy policy (Datenschutzerklärung)
+- `404.html` — custom not-found page
 - `posts.txt` — blog posts, newest first (title, date, blank line, text, `===`)
+- `photos.txt` — photography entries, newest first (see "Add a photo" below)
+- `feed.xml` — RSS feed, regenerated automatically from `posts.txt` (do not edit by hand)
+- `sitemap.xml` — regenerated automatically (do not edit by hand)
+- `manifest.webmanifest` — PWA manifest
+- `sw.js` — service worker (offline cache; bump `VERSION` when precached files change)
+- `header.css` / `site.css` / `site.js` — shared header, site styles and scripts
 - `blog-media.js` / `blog-media.css` — image, link and click-to-load YouTube rendering for posts
-- `images/` — upload blog images here, then reference `images/filename.jpg` in a post
-- `photo.jpg` — About section photo
+- `images/` — upload blog and photography images here, then reference `images/filename.jpg` in a post
+- `photo.jpg` — original, whole uncropped About photo (fallback and source for the WebP versions; keep it)
+- `photo.webp` / `photo-480.webp` / `photo-960.webp` — generated WebP versions of the About photo
+- `preview.png` — social sharing preview image (Open Graph / Twitter)
+- `favicon.svg` / `favicon.ico` — site icons
 - `cv.pdf` — one-page public CV
 - `password_checker.py` — Password Strength Checker project code
-- `preview.png` — social sharing preview image
-- `favicon.svg` — site icon
-
-## Projects
-
-- **Telegram Assistant Bot** — live bot for the German Notes community: welcome messages, German level tags, weekly grammar quiz, daily Wort des Tages. Code: https://github.com/theraviranjankr/telegram-assistant-bot
-- **Password Strength Checker** — rates password strength locally; nothing is stored or sent.
-
-## Contact
-
-- GitHub: https://github.com/theraviranjankr
-- LinkedIn: https://www.linkedin.com/in/theraviranjankr
-- TryHackMe: https://tryhackme.com/p/theraviranjankr
+- `.well-known/security.txt` — security contact information
+- `.gitignore` — Python, editor and OS junk to keep out of the repo
 
 ## Write a new blog post
 
-Edit only `posts.txt`: paste a new post above the newest one, below the `#` instructions. Commit — the blog list, article page and `sitemap.xml` update automatically in about a minute (a GitHub Action regenerates the sitemap with each post's article URL).
+In short: add the post to `posts.txt`, commit to `main`, and let GitHub
+Actions regenerate `posts/`, `feed.xml` and `sitemap.xml` — never edit
+those generated files by hand.
 
-```text
-My new post title
-1 January 2027
+1. Open `posts.txt` in this repo (pencil icon to edit).
+2. Add the new post **at the top**, like this:
 
-Write here...
+   ```
+   My new post title
+   2026-07-12
 
-===
-```
+   Write the post here. Blank lines make new paragraphs.
+   Use **bold**, *italic*, `code`, [links](https://example.com),
+   # headings, - bullet lists and > quotes.
+   ===
+   ```
 
-### Images, links & videos in a post
+   Keep a `===` line between posts (the last post needs none).
+3. Commit to `main`. The site updates in a minute or two, and the
+   "Generate article pages" Action rebuilds `posts/`, `feed.xml`
+   and `sitemap.xml` automatically — do not edit those by hand.
 
-Yes — you can add all three while writing in `posts.txt`. Copy-paste these into the post text:
+### Blog syntax
 
-```text
-![Caption text](https://example.com/photo.jpg)
+Inside a post:
 
-![Caption text](images/my-photo.jpg)
+- `**bold**`, `*italic*`, `` `code` ``, `[text](https://example.com)`
+- `# Heading` and `## Smaller heading`
+- `- item` lines for a bullet list, `> text` for a quote
+- Fenced code blocks with triple backticks; `$$...$$` for math (KaTeX)
+- `![caption](images/photo.jpg)` — image on its own line
+  (upload the file to `images/` first). Optional width:
+  `![caption|480](images/photo.jpg)`
+- A YouTube link on its own line becomes a click-to-load player
+- `[[more]]` on its own line marks where the blog preview cuts off
 
-Read [link text](https://example.com) or just paste https://example.com
+## Add a photo
 
-[video](https://www.youtube.com/watch?v=XXXX)
-```
+1. Upload the image file to `images/` (Add file → Upload files).
+2. Open `photos.txt` and add an entry **at the top**:
 
-- **Image:** put it on its own line with a blank line before/after. The caption shows under the image (and is its alt text); clicking the image opens it full size. Images are responsive, rounded and lazy-loaded. The newest post's first image also appears as a thumbnail in the blog preview.
-- **Your own image:** in this repo open the `images/` folder, then **Add file → Upload files**, choose the photo (file name with no spaces, e.g. `my-photo.jpg`) and **Commit changes**. Then reference it exactly as `images/my-photo.jpg` as above.
-- **Link:** `[link text](https://example.com)` opens in a new tab. A bare `https://…` URL in the text becomes clickable automatically.
-- **YouTube video:** `[video](https://www.youtube.com/watch?v=XXXX)` or `[video](https://youtu.be/XXXX)` on its own line. Visitors first see a 16:9 placeholder; the `youtube-nocookie.com` player loads only after they click it (see `datenschutz.html`).
-- Do not paste raw HTML (e.g. `<img …>`): it is escaped and shown as plain text. Only `http(s)` and safe relative (`images/…`) URLs are allowed.
+   ```
+   images/my-photo.jpg
+   2026-07-12
+   A short caption
+   ===
+   ```
 
-- `post.html` — single article page (`post.html?p=<slug>`), comments and reactions via giscus
-- `sitemap.xml` — regenerated by GitHub Actions on each commit (7 URLs currently; one per page/post)
+   The caption line is optional. Keep a `===` line between entries
+   (the last entry needs none).
+3. Commit to `main`. The photography page picks it up automatically.
 
-## Blog syntax (posts.txt)
+## Editing the site
 
-Besides images, links and click-to-load YouTube embeds, posts support:
-
-- **Section headings** - a line starting with `## ` becomes a heading with an
-  anchor link. With 3 or more headings the article automatically shows a
-  Contents / Inhalt box (smooth scrolling, active section highlighted).
-- **Math equations** - inline `$E = mc^2$` inside a sentence, or display math
-  with `$$` on its own lines around the LaTeX. Rendering uses self-hosted
-  KaTeX (`vendor/katex/`, no CDN); its CSS/JS/fonts load only on article
-  pages that actually contain math. A lone price like `$5 and $10` stays
-  plain text; write `\$` for a literal dollar sign before math.
-  Update KaTeX later via Actions -> "Vendor KaTeX" -> Run workflow.
-- **Code blocks** - fenced blocks such as ```` ```python ```` ... ```` ``` ````
-  render with syntax colours and a copy button (python, javascript, java,
-  c, bash, html, css, json and more). Inline code uses single backticks:
-  `` `print()` ``. Raw HTML is always escaped.
-- **Previous / next post** cards appear automatically at the end of each
-  article, following the order in `posts.txt` (newest first).
-- Article pages also have a reading progress bar, an A- / A+ text-size
-  toggle (remembered in localStorage), a back-to-top button, a
-  skip-to-content link, visible keyboard focus and a print stylesheet.
-
-Blog previews, search and the RSS feed strip the `##`, `$` and code-fence
-syntax and keep readable text.
-
-## Photography page
-
-`photography.html` is driven by `photos.txt`, like the blog:
-
-1. Upload image files (WebP/JPG, about 1600px wide) to `images/photography/`.
-2. Add one line per photo to `photos.txt`:
-   `filename | caption | place / date (optional)`
-3. Commit - the gallery updates automatically, with a lightbox for
-   full-size viewing. Until photos are listed it shows "Photos coming soon".
+Edit the HTML files directly and commit to `main` — GitHub Pages
+publishes automatically. Keep the light/dark theme variables and the
+English/German `data-en` / `data-de` attributes in sync when changing
+text on `index.html`.
