@@ -7,43 +7,7 @@
     <description>Notes on computer science, physics, cybersecurity and building things.</description>
     <language>en</language>
     <atom:link href="https://theraviranjankr.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 30 Dec 2026 00:01:27 GMT</lastBuildDate>
-    <item>
-      <title>Temporary test post - math, code and contents</title>
-      <link>https://theraviranjankr.github.io/posts/temporary-test-post-math-code-and-contents.html</link>
-      <guid isPermaLink="true">https://theraviranjankr.github.io/posts/temporary-test-post-math-code-and-contents.html</guid>
-      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
-      <description><![CDATA[This temporary post verifies the new blog features. Inline math E = mc^2, inline code print(), a link and prices 5 and 10 that must stay plain text.]]></description>
-      <content:encoded><![CDATA[This temporary post verifies the new blog features. Inline math E = mc^2, inline code print(), a link and prices 5 and 10 that must stay plain text.
-
-First section
-
-A display equation on its own lines:
-
-\int_0^1 x^2 \, dx = \frac{1}{3}
-
-Code example
-
-# comment inside code is kept
-
-def energy(m, c=299_792_458):
-
-    return m * c ** 2  # <raw> & "quotes" stay escaped
-
-print(energy(1))
-
-Long equation
-
-\frac{-b \pm \sqrt{b^2 - 4ac}}{2a} + \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6} + \alpha + \beta + \gamma + \delta + \epsilon + \zeta + \eta + \theta
-
-Filler paragraph one. Reading progress, text size and back-to-top need a reasonably long article, so this temporary post repeats a few neutral paragraphs. The quick brown fox jumps over the lazy dog while the reader scrolls through the article.
-
-Filler paragraph two. Headings above should appear in the contents box, the active section should highlight while scrolling, and the previous-post card below should point to the newest real article.
-
-Filler paragraph three. Equations should be readable in dark and light mode, code should keep its colours and copy button, and long equations should scroll sideways on a narrow screen instead of breaking the layout.
-
-Filler paragraph four. This post is temporary and will be removed again after verification, leaving the three real posts unchanged.]]></content:encoded>
-    </item>
+    <lastBuildDate>Wed, 30 Dec 2026 00:05:00 GMT</lastBuildDate>
     <item>
       <title>Is an electric rocket possible? My most popular reply, revisited</title>
       <link>https://theraviranjankr.github.io/posts/is-an-electric-rocket-possible-my-most-popular-reply-revisited.html</link>
