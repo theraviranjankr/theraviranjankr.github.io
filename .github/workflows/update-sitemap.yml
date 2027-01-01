@@ -150,9 +150,11 @@ jobs:
           (BASE + '/now.html', git_date('now.html'), 'weekly', '0.7'),
           (BASE + '/notes.html', git_date('notes.html'), 'monthly', '0.7'),
           (BASE + '/german.html', git_date('german.html'), 'monthly', '0.7'),
+                   (BASE + '/recommendations.html', git_date('recommendations.html','recommendations.txt'), 'monthly', '0.7'),
                    (BASE + '/subscribe.html', git_date('subscribe.html'), 'monthly', '0.5'),
                    (BASE + '/impressum.html', git_date('impressum.html'), 'yearly', '0.3'),
-                   (BASE + '/datenschutz.html', git_date('datenschutz.html'), 'yearly', '0.3')]
+                   (BASE + '/datenschutz.html', git_date('datenschutz.html'), 'yearly', '0.3'),
+                   (BASE + '/copyright.html', git_date('copyright.html'), 'yearly', '0.3')]
           for p in posts:
               entries.append((BASE + '/posts/' + p['slug'] + '.html', p['date'].isoformat(), 'monthly', '0.7'))
           sm = ['<?xml version="1.0" encoding="UTF-8"?>',
