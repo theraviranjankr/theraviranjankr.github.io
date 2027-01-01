@@ -117,6 +117,7 @@ html{scroll-behavior:smooth}
 .password-gate button:hover{border-color:var(--acc,#54d9a5);color:var(--acc,#54d9a5)}
 .password-error{color:var(--err,#e08a8a)}
 .password-note{color:var(--mut,#a7b3ab);font-size:.9em;line-height:1.5}
+.blog-search{margin:0 0 26px}.blog-search-label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.14em;margin:0 0 8px}.blog-search-row{display:flex;gap:8px}.blog-search-row input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line,#2b332e);background:var(--card,#171c19);color:var(--fg,#e9eee9);font:inherit}.blog-search button{padding:10px 16px;border-radius:999px;border:1px solid var(--line,#2b332e);background:var(--card,#171c19);color:var(--fg,#e9eee9);font:inherit;cursor:pointer;min-height:44px}.blog-year-filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.blog-year-filter button[aria-pressed="true"]{background:var(--acc,#54d9a5);color:#0b0f0d;border-color:transparent;font-weight:700}.blog-search-status{min-height:1.2em;margin:8px 0 0;color:var(--mut,#8fa0b3)}
 /* Print: clean article, no interactive chrome */
 @media print{
 .reading-progress,.back-to-top,.article-tools,.code-copy,.share,.prev-next,.related-posts,#comments,.giscus{display:none!important}

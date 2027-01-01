@@ -57,7 +57,7 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 <link rel="stylesheet" href="header.css">
 <link rel="stylesheet" href="footer.css">
 <link rel="stylesheet" href="light-mode.css">
-<link rel="stylesheet" href="blog-media.css?v=20270101e">
+<link rel="stylesheet" href="blog-media.css?v=20270101f">
 <style>/*perf: reserve final layout, keep above-fold visible*/body>nav:not(.site-header){display:none!important}.hero.reveal,.hero .reveal,.stats.reveal,.stats .reveal{opacity:1!important;transform:none!important;transition:none!important}main>.hero,main>.stats{animation:none!important}.hero img.casual{display:none!important}img.casual{aspect-ratio:700/1105;height:auto}#posts,.t-blog{min-height:220px}.mut,.xmeta,.xrank{color:#a9bbae!important}.badge{color:#06281a!important;background:#7ee8b7!important}</style>
 <script type="application/ld+json">
 {
@@ -98,11 +98,11 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 <main>
 <h1>Blog</h1>
 <p class="sub" id="intro">Notes on computer science, physics, cybersecurity and building in public.</p>
-<p style="margin:0 0 1.2rem"><a href="subscribe.html" data-en="Subscribe via RSS" data-de="Per RSS abonnieren">Subscribe via RSS</a></p>
+<p style="margin:0 0 1.2rem"><a href="subscribe.html" data-en="Subscribe via RSS" data-de="Per RSS abonnieren">Subscribe via RSS</a></p><div id="blog-search" class="blog-search"><label class="blog-search-label" for="blog-search-input">SEARCH POSTS</label><div class="blog-search-row"><input id="blog-search-input" type="search" autocomplete="off" placeholder="Search posts"><button id="blog-search-clear" type="button" hidden>Clear</button></div><div id="blog-year-filter" class="blog-year-filter" role="group" aria-label="Filter by year"><button type="button" aria-pressed="true">All years</button><button type="button" aria-pressed="false">2026</button></div><p id="blog-search-status" class="blog-search-status" role="status" aria-live="polite"></p></div>
 <div id="tagFilters" class="tag-filters" hidden></div><div id="posts"><p class="sub">Loading posts...</p></div>
 </main>
 <footer>&copy; <span id="yr"></span> Raviranjan Kumar</footer>
-<script src="cyber-bg.js" defer></script><script src="blog-media.js?v=20270101e"></script><script defer src="/blog-enhance.js?v=20270101e"></script>
+<script src="cyber-bg.js" defer></script><script src="blog-media.js?v=20270101f"></script><script defer src="/blog-enhance.js?v=20270101f"></script>
 <script>
 var lang=localStorage.getItem('lang')||'en';
 var theme=localStorage.getItem('theme')||'dark';
@@ -130,7 +130,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 applyTheme();applyLang();
 fetch('posts.txt',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(txt){posts=BlogMedia.parsePosts(txt).filter(BlogMedia.isPublished);render()});
 </script>
-</body>
+<script>if('serviceWorker'in navigator&&navigator.serviceWorker.controller){var rkSwReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(rkSwReloaded)return;rkSwReloaded=true;location.reload();});navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();}).catch(function(){});}</script></body>
 </html>
 <script defer src="footer.js"></script>
 <script defer src="header.js"></script>

@@ -8,7 +8,7 @@
       window.location.protocol === 'https:' &&
       window.location.hostname === 'theraviranjankr.github.io') {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(function () {
+      if (navigator.serviceWorker.controller) { var rkSwReloaded = false; navigator.serviceWorker.addEventListener('controllerchange', function () { if (rkSwReloaded) return; rkSwReloaded = true; location.reload(); }); } navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(function (reg) { if (reg) reg.update(); }).catch(function () {
         /* Offline support is optional; the site works without it. */
       });
     });

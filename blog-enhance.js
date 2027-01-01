@@ -112,10 +112,10 @@
   /* ---------- Search on blog.html ---------- */
   function initSearch(posts) {
     var container = document.getElementById('posts');
-    if (!container || document.getElementById('blog-search')) return;
+    if (!container) return; let wrap = document.getElementById('blog-search');
     injectStyles();
 
-    var wrap = document.createElement('div');
+    if (!wrap) { wrap = document.createElement('div');
     wrap.className = 'blog-search';
     wrap.id = 'blog-search';
     wrap.innerHTML =
@@ -126,7 +126,7 @@
       '</div>' +
       '<div class="blog-year-filter" role="group"></div>' +
       '<p class="blog-search-status" id="blog-search-status" role="status" aria-live="polite"></p>';
-    container.parentNode.insertBefore(wrap, container);
+    container.parentNode.insertBefore(wrap, container); }
 
     var input = wrap.querySelector('input');
     var clear = wrap.querySelector('#blog-search-clear');
