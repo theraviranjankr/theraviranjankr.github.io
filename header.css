@@ -76,3 +76,38 @@ nav.site-header .hmenu{display:flex;flex-direction:column;position:static;min-wi
 nav.site-header .hmenu a{display:block;width:100%;box-sizing:border-box;padding:14px 12px;font-size:17px;border-radius:10px}
 nav.site-header .hmenu a.active{color:var(--acc,#54d9a5);background:var(--card,rgba(84,217,165,.1))}
 }
+/* Unified header every page + mobile side drawer (2027-01-01). Final rules win over page nav overrides. */
+nav.site-header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:auto!important;max-width:none!important;margin:0!important;min-height:56px;box-sizing:border-box;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;padding:10px 22px!important}
+nav.site-header .brand,body>nav>a:first-child{box-sizing:border-box!important;width:46px!important;height:36px!important;min-width:46px;aspect-ratio:46/36;padding:0!important;margin:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;font-size:16px!important;line-height:1!important;font-weight:800;letter-spacing:.02em;border-radius:9px!important;text-decoration:none!important}
+nav.site-header .hlinks{display:flex;align-items:center;gap:2px;flex-wrap:nowrap;margin:0;padding:0}
+nav.site-header .hlinks>a,nav.site-header .hmore>summary{font-size:15px!important;line-height:1.2;padding:7px 10px!important;white-space:nowrap}
+nav.site-header .htoggles{display:flex!important;align-items:center!important;gap:8px!important;margin-left:auto!important;flex:0 0 auto!important;order:2}
+nav.site-header .htoggles button{box-sizing:border-box;min-height:36px;padding:7px 14px!important;font-size:14px!important;line-height:1.2;border-radius:999px!important;white-space:nowrap}
+nav.site-header .hburger{order:3;flex:0 0 auto}
+body>nav{padding:10px 22px!important;gap:8px!important;min-height:56px;box-sizing:border-box}
+.hbackdrop{display:none}
+body.menu-locked{overflow:hidden!important}
+@media(min-width:641px) and (max-width:920px){nav.site-header{padding:10px 14px!important;gap:4px!important}nav.site-header .hlinks>a,nav.site-header .hmore>summary{font-size:14px!important;padding:7px 6px!important}nav.site-header .htoggles button{padding:7px 10px!important}}
+@media(max-width:640px){
+html{scroll-padding-top:72px!important}
+body{padding-top:62px!important}
+nav.site-header{padding:10px 14px!important;gap:8px!important}
+nav.site-header .brand{position:relative;z-index:2}
+nav.site-header .htoggles{position:relative;z-index:2;gap:6px!important}
+nav.site-header .htoggles button{min-height:40px;padding:7px 10px!important;font-size:13px!important}
+nav.site-header>button.hburger{display:inline-flex!important;position:relative;z-index:2;width:44px;height:44px;min-height:44px}
+.hbackdrop{display:block;position:fixed;inset:0;z-index:990;background:rgba(2,8,5,.58);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+body.menu-locked .hbackdrop{opacity:1;visibility:visible;transition:opacity .3s ease}
+nav.site-header.has-burger .hlinks{display:flex!important;flex-direction:column;flex-wrap:nowrap;align-items:stretch;position:fixed!important;top:0;right:0;bottom:0;left:auto;width:min(82vw,320px);height:100dvh;box-sizing:border-box;margin:0;padding:84px 18px 28px;gap:4px;overflow-y:auto;overscroll-behavior:contain;background:#0e1511;border-left:1px solid var(--line,#263028);box-shadow:-20px 0 44px rgba(0,0,0,.5);z-index:1;transform:translateX(105%);visibility:hidden;transition:transform .32s ease,visibility 0s linear .32s}
+body.light nav.site-header.has-burger .hlinks{background:#f2efe6}
+nav.site-header.has-burger.menu-open .hlinks{transform:translateX(0);visibility:visible;transition:transform .32s ease}
+nav.site-header .hlinks>a{display:block;width:100%;box-sizing:border-box;padding:13px 12px!important;font-size:17px!important;border-radius:10px}
+nav.site-header .hmore{display:block;width:100%;margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#263028)}
+nav.site-header .hmore>summary{display:none!important}
+nav.site-header .hmore::before{content:'More';display:block;padding:6px 12px 4px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+html[lang=de] nav.site-header .hmore::before{content:'Mehr'}
+nav.site-header .hmenu,nav.site-header .hmore-menu{display:flex!important;flex-direction:column;position:static!important;min-width:0;width:100%;box-sizing:border-box;margin:0;padding:0;background:transparent;border:0;box-shadow:none}
+nav.site-header .hmenu a,nav.site-header .hmore-menu a{display:block;width:100%;box-sizing:border-box;padding:13px 12px!important;font-size:17px!important;border-radius:10px}
+nav.site-header:not(.has-burger) .hlinks{display:flex;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){nav.site-header.has-burger .hlinks,.hbackdrop{transition:none!important}}
