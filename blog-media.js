@@ -1,4 +1,4 @@
-/* Blog syntax for posts.txt: images, links, click-to-load YouTube,
+/* Journal syntax for posts.txt: images, links, click-to-load YouTube,
    ## section headings (+ table of contents from 3 headings),
    inline math $...$, display math $$...$$ on its own lines (self-hosted
    KaTeX in vendor/katex/, loaded only when an article contains math),

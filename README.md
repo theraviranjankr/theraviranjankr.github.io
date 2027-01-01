@@ -1,6 +1,6 @@
 # Raviranjan Kumar – Portfolio
 
-Personal portfolio and blog of Raviranjan Kumar — computer science,
+Personal portfolio and journal of Raviranjan Kumar — computer science,
 physics and cybersecurity, from India, now in Bavaria, Germany.
 
 **Live site:** https://theraviranjankr.github.io
@@ -8,7 +8,7 @@ physics and cybersecurity, from India, now in Bavaria, Germany.
 ## What's here
 
 - `index.html` — the home page (English/German toggle, light/dark theme)
-- `blog.html` — blog index page (posts from `posts.txt`, comments and reactions via giscus)
+- `blog.html` — journal index page (posts from `posts.txt`, comments and reactions via giscus)
 - `post.html` — single article page (`post.html?p=<slug>`), comments and reactions via giscus
 - `posts/` — generated static article pages, one HTML file per post (do not edit by hand)
 - `projects.html` — projects page
@@ -17,7 +17,7 @@ physics and cybersecurity, from India, now in Bavaria, Germany.
 - `impressum.html` — legal notice (Impressum)
 - `datenschutz.html` — privacy policy (Datenschutzerklärung)
 - `404.html` — custom not-found page
-- `posts.txt` — blog posts, newest first (title, date, blank line, text, `===`)
+- `posts.txt` — journal entries, newest first (title, date, blank line, text, `===`)
 - `photos.txt` — photography entries, newest first (see "Add a photo" below)
 - `feed.xml` — RSS feed, regenerated automatically from `posts.txt` (do not edit by hand)
 - `sitemap.xml` — regenerated automatically (do not edit by hand)
@@ -25,7 +25,7 @@ physics and cybersecurity, from India, now in Bavaria, Germany.
 - `sw.js` — service worker (offline cache; bump `VERSION` when precached files change)
 - `header.css` / `site.css` / `site.js` — shared header, site styles and scripts
 - `blog-media.js` / `blog-media.css` — image, link and click-to-load YouTube rendering for posts
-- `images/` — upload blog and photography images here, then reference `images/filename.jpg` in a post
+- `images/` — upload journal and photography images here, then reference `images/filename.jpg` in a post
 - `photo.jpg` — original, whole uncropped About photo (fallback and source for the WebP versions; keep it)
 - `photo.webp` / `photo-480.webp` / `photo-960.webp` — generated WebP versions of the About photo
 - `preview.png` — social sharing preview image (Open Graph / Twitter)
@@ -35,7 +35,7 @@ physics and cybersecurity, from India, now in Bavaria, Germany.
 - `.well-known/security.txt` — security contact information
 - `.gitignore` — Python, editor and OS junk to keep out of the repo
 
-## Write a new blog post
+## Write a new journal entry
 
 In short: add the post to `posts.txt`, commit to `main`, and let GitHub
 Actions regenerate `posts/`, `feed.xml` and `sitemap.xml` — never edit
@@ -59,7 +59,7 @@ those generated files by hand.
    "Generate article pages" Action rebuilds `posts/`, `feed.xml`
    and `sitemap.xml` automatically — do not edit those by hand.
 
-### Blog syntax
+### Journal syntax
 
 Inside a post:
 
@@ -71,7 +71,7 @@ Inside a post:
   (upload the file to `images/` first). Optional width:
   `![caption|480](images/photo.jpg)`
 - A YouTube link on its own line becomes a click-to-load player
-- `[[more]]` on its own line marks where the blog preview cuts off
+- `[[more]]` on its own line marks where the journal preview cuts off
 
 ## Add a photo
 

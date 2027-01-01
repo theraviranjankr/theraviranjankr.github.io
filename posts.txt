@@ -1,9 +1,9 @@
 # HOW TO WRITE A NEW POST (only edit this file):
 # 1. Copy the template below, paste it at the very top (above the newest post, below these instructions), remove the # signs
 # 2. Write title, date, blank line, your text
-# 3. Keep === after your post, then Commit changes — blog updates automatically in ~1 minute
-# 4. Fully automatic: blog list, article page and sitemap.xml update themselves after you commit.
-#    Google/Bing find the new post via the sitemap and blog links (indexing still takes days).
+# 3. Keep === after your post, then Commit changes — journal updates automatically in ~1 minute
+# 4. Fully automatic: journal list, article page and sitemap.xml update themselves after you commit.
+#    Google/Bing find the new post via the sitemap and journal links (indexing still takes days).
 #
 # IMAGES, LINKS, VIDEOS & X POSTS — copy-paste into your post text (remove the leading #):
 # Image from the web (own line, blank line before/after; caption shows under it, click opens full size):
@@ -52,9 +52,9 @@
 #
 # Optional metadata lines go directly under the date, in any order,
 # before the blank line and the post text:
-# Tags: Python, Cybersecurity, German   (blog filter chips + search;
-#                                         shown on cards and the post)
-# Sticky: yes       (pinned to the top of the blog and homepage, with a
+# Tags: Chemistry, Physics (subject only, max 3, English subjects:   (no topics, tools, people or places;
+#                                         Physics/Chemistry/Computer Science/Cybersecurity/Programming/German; Journal filter + article only)
+# Sticky: yes       (pinned to the top of the journal and homepage, with a
 #                    "Pinned" badge)
 # Author: Jane Doe  (displayed author; default is Raviranjan Kumar)
 # Draft: yes        (hidden everywhere, including the direct link)
@@ -65,7 +65,7 @@
 #
 # Scheduled posts: just use a future date, e.g. "2 January 2027". The post
 # stays hidden until that date in the Europe/Berlin timezone, then appears
-# automatically in the blog/homepage/post page (client-side date check, no
+# automatically in the journal/homepage/post page (client-side date check, no
 # rebuild needed). Sitemap and feed are static files: a daily workflow run
 # after midnight Berlin adds the post there on its date.
 #
@@ -88,7 +88,7 @@
 # ===
 Iodometrie: Kupfer iodometrisch bestimmen
 1 January 2027
-Tags: Chemie, Iodometrie, Titration, Redoxreaktion, Kupfer
+Tags: Chemistry
 
 Quantitative Bestimmung einer Kupfersulfat-Lösung durch indirekte iodometrische Titration mit Natriumthiosulfat und Stärke als Indikator. In einer Doppelbestimmung ergaben sich 9,95 mL und 10,05 mL Maßlösung; der Mittelwert von 10,00 mL entspricht genau dem Sollwert.
 
@@ -288,7 +288,7 @@ Entsorgt wird getrennt nach den Vorgaben des Laborpersonals, etwa für Säuren, 
 ===
 Is an electric rocket possible? My most popular reply, revisited
 29 December 2026
-tags: Physics, Space, Electric propulsion, Ion thrusters
+tags: Physics
 
 In January 2023, I saw a question on X: "Is an electric rocket possible?"
 
@@ -376,7 +376,7 @@ You can read my original reply here: [my reply on X](https://x.com/theraviranjan
 ===
 Building a Telegram bot for German learners
 29 December 2026
-tags: Telegram, Python, Bots, German learning, Community
+tags: Computer Science, Programming, German
 
 My German Notes community on Telegram has grown to more than 15,600 channel subscribers and 2,000 group members. Answering every new member by hand was impossible, so I built a small Python bot that says hello for me.
 
@@ -386,7 +386,7 @@ It runs on a small cloud server and the code is public on my GitHub. Building so
 ===
 From physics problems to security
 29 December 2026
-tags: Physics, Cybersecurity, Web security, Career
+tags: Physics, Cybersecurity, Computer Science
 
 From October 2021 to October 2025, I solved students' advanced physics problems as a Subject Matter Expert at Chegg India.
 

@@ -13,7 +13,7 @@ on:
   schedule:
     # 23:05 UTC = after midnight in Europe/Berlin (00:05 CET / 01:05 CEST):
     # refreshes sitemap/feed so scheduled posts are listed on their date.
-    # Blog/post visibility itself is client-side and needs no rebuild.
+    # Journal/post visibility itself is client-side and needs no rebuild.
     - cron: '5 23 * * *'
 permissions:
   contents: write
@@ -187,7 +187,7 @@ jobs:
               + '<?xml-stylesheet type="text/xsl" href="feed.xsl"?>\n'
               + '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">\n'
               + '  <channel>\n'
-              + '    <title>Raviranjan Kumar — Blog</title>\n'
+              + '    <title>Raviranjan Kumar — Journal</title>\n'
               + '    <link>' + BASE + '/blog.html</link>\n'
               + '    <description>Notes on computer science, physics, cybersecurity and building things.</description>\n'
               + '    <language>en</language>\n'
@@ -204,10 +204,10 @@ jobs:
               page = template
               page = page.replace('<head>', '<head>\n<base href="../">', 1)
               page = page.replace('<!--POST_SLUG-->', '<script>window.__POST_SLUG__=' + json.dumps(p['slug']) + ';</script>', 1)
-              page = re.sub(r'<title>.*?</title>', '<title>' + html.escape(p['title'] if p['date'].isoformat() <= today else 'Blog') + ' — Raviranjan Kumar</title>', page, count=1, flags=re.S)
+              page = re.sub(r'<title>.*?</title>', '<title>' + html.escape(p['title'] if p['date'].isoformat() <= today else 'Journal') + ' — Raviranjan Kumar</title>', page, count=1, flags=re.S)
               link = BASE + '/posts/' + p['slug'] + '.html'
               page = re.sub(r'<link rel="canonical"[^>]*>', '<link rel="canonical" href="' + link + '">', page, count=1)
-              excerpt = (p['paras'][0][:160] if p['paras'] else '') if p['date'].isoformat() <= today else 'A post on the blog of Raviranjan Kumar.'
+              excerpt = (p['paras'][0][:160] if p['paras'] else '') if p['date'].isoformat() <= today else 'A post on the journal of Raviranjan Kumar.'
               page = re.sub(r'<meta name="description"[^>]*>', '<meta name="description" content="' + html.escape(excerpt, quote=True) + '">', page, count=1)
               fname = 'posts/' + p['slug'] + '.html'
               keep.add(fname)

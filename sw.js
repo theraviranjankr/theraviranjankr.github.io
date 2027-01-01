@@ -1,12 +1,12 @@
 /* Raviranjan Kumar — service worker.
    HTML and posts.txt/feed are network-first, so GitHub Pages updates and
-   new blog posts show up promptly when online; the cache is only an
+   new journal entries show up promptly when online; the cache is only an
    offline fallback. Static assets use stale-while-revalidate.
    Cross-origin requests (giscus, share links, analytics-free embeds)
    are never intercepted. Bump VERSION to invalidate old caches. */
 'use strict';
 
-var VERSION = 'rk-pwa-v19';
+var VERSION = 'rk-pwa-v20';
 var CORE_CACHE = VERSION;
 var RUNTIME_CACHE = VERSION;
 
@@ -110,7 +110,7 @@ self.addEventListener('fetch', function (event) {
     event.respondWith(networkFirst(event, '/offline.html'));
     return;
   }
-  // Blog data and feeds: fresh first so new posts appear immediately.
+  // Journal data and feeds: fresh first so new posts appear immediately.
   if (/\/(posts\.txt|photos\.txt|feed\.xml|sitemap\.xml)$/.test(url.pathname)) {
     event.respondWith(networkFirst(event));
     return;

@@ -30,7 +30,7 @@ article p{color:#c9d4cb;margin:0}
 </head>
 <body>
 <main>
-<p><a class="back" href="https://theraviranjankr.github.io/blog.html">Back to the blog</a></p>
+<p><a class="back" href="https://theraviranjankr.github.io/blog.html">Back to the journal</a></p>
 <h1><xsl:value-of select="rss/channel/title"/></h1>
 <p class="sub"><xsl:value-of select="rss/channel/description"/></p>
 <div class="note">

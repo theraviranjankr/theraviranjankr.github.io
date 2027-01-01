@@ -24,7 +24,7 @@ nav.innerHTML='<a class="brand" href="index.html" aria-label="Raviranjan Kumar -
 +'<a href="projects.html"'+active('projects.html')+' data-en="Projects" data-de="Projekte">Projects</a>'
 +'<a href="index.html#skills" data-en="Skills" data-de="Kenntnisse">Skills</a>'
 +'<a href="index.html#experience" data-en="Experience" data-de="Erfahrung">Experience</a>'
-+'<a href="blog.html"'+(page==='blog.html'||(page==='post.html'||location.pathname.indexOf('/posts/')!==-1)?' class="active" aria-current="page"':'')+'>Blog</a>'
++'<a href="blog.html"'+(page==='blog.html'||(page==='post.html'||location.pathname.indexOf('/posts/')!==-1)?' class="active" aria-current="page"':'')+'>Journal</a>'
 +'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>' + '<details class="hmore"><summary class="' + (['now.html','notes.html','german.html','photography.html','impressum.html','datenschutz.html','subscribe.html'].indexOf(page)>-1?'active':'') + '" data-en="More" data-de="Mehr">More</summary><div class="hmenu"><a href="now.html"'+active('now.html')+' data-en="Now" data-de="Jetzt">Now</a><a href="notes.html"'+active('notes.html')+' data-en="Notes" data-de="Notizen">Notes</a><a href="german.html"'+active('german.html')+' data-en="German Hub" data-de="Deutsch-Hub">German Hub</a><a href="photography.html"'+active('photography.html')+' data-en="Photography" data-de="Fotografie">Photography</a></div></details>'
 +'</div><div class="htoggles"></div>';
 if(old){old.parentNode.replaceChild(nav,old);}else{document.body.insertBefore(nav,document.body.firstChild);}
@@ -108,7 +108,7 @@ btn.addEventListener('click',function(){setOpen(!nav.classList.contains('menu-op
 document.addEventListener('click',function(e){if(nav.classList.contains('menu-open')&&!nav.contains(e.target))setOpen(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('menu-open')){setOpen(false);btn.focus();}});
 links.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
-window.addEventListener('resize',function(){if(window.innerWidth>640&&nav.classList.contains('menu-open'))setOpen(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>900&&nav.classList.contains('menu-open'))setOpen(false);});
 var langBtn=document.getElementById('langBtn');
 if(langBtn)langBtn.addEventListener('click',function(){setTimeout(label,0);});
 nav.appendChild(btn);
@@ -133,7 +133,7 @@ nav.innerHTML='<a class="brand" href="index.html" aria-label="Raviranjan Kumar -
 +'<a href="projects.html"'+active('projects.html')+' data-en="Projects" data-de="Projekte">Projects</a>'
 +'<a href="index.html#skills" data-en="Skills" data-de="Kenntnisse">Skills</a>'
 +'<a href="index.html#experience" data-en="Experience" data-de="Erfahrung">Experience</a>'
-+'<a href="blog.html"'+active('blog.html')+'>Blog</a>'
++'<a href="blog.html"'+active('blog.html')+'>Journal</a>'
 +'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>'
 +'<details class="hmore"><summary class="'+(['now.html','notes.html','german.html','photography.html','impressum.html','datenschutz.html','subscribe.html'].indexOf(page)>-1?'active':'')+'" data-en="More" data-de="Mehr">More</summary><div class="hmenu">'
 +'<a href="now.html"'+active('now.html')+' data-en="Now" data-de="Jetzt">Now</a>'
@@ -176,7 +176,7 @@ btn.addEventListener('click',function(){setOpen(!nav.classList.contains('menu-op
 document.addEventListener('click',function(e){if(nav.classList.contains('menu-open')&&!nav.contains(e.target))setOpen(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('menu-open')){setOpen(false);btn.focus();}});
 links.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
-window.addEventListener('resize',function(){if(window.innerWidth>640&&nav.classList.contains('menu-open'))setOpen(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>900&&nav.classList.contains('menu-open'))setOpen(false);});
 var langBtn=document.getElementById('langBtn');
 if(langBtn)langBtn.addEventListener('click',function(){setTimeout(label,0);});
 nav.appendChild(btn);
@@ -214,7 +214,7 @@ if(menu)s.setAttribute('aria-controls',menu.id);
 function sync(){s.setAttribute('aria-expanded',d.open?'true':'false');}
 sync();
 d.addEventListener('toggle',sync);
-s.addEventListener('click',function(e){e.stopPropagation();});
+s.setAttribute('aria-haspopup','true');s.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();d.open=!d.open;sync();});s.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();d.open=true;sync();var f=d.querySelector('.hmenu a,.hmore-menu a');if(f)f.focus();}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target)){d.open=false;sync();}});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;sync();s.focus();}});
 });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMore);else initMore();

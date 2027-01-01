@@ -1,4 +1,4 @@
-/* Blog search (blog.html) + related posts (post.html and posts/*.html).
+/* Journal search (blog.html) + related posts (post.html and posts/*.html).
    Both read posts.txt, so future posts work automatically with no
    format change. Search filters by title and full text; related posts
    are ranked by shared keywords in title and body. */
@@ -144,21 +144,21 @@
 
     function texts() {
       if (isDE()) return {
-        label: 'Beiträge durchsuchen',
+        label: 'Journal durchsuchen',
         placeholder: 'Titel, Text, Tags oder Autor durchsuchen …',
         clear: 'Löschen',
         allYears: 'Alle Jahre',
         filterYear: 'Nach Jahr filtern',
-        none: function (q) { return 'Keine Beiträge gefunden für „' + q + '“.'; },
-        count: function (n) { return n + (n === 1 ? ' Beitrag gefunden' : ' Beiträge gefunden'); }
+        none: function (q) { return 'Keine Journaleinträge gefunden für „' + q + '“.'; },
+        count: function (n) { return n + (n === 1 ? ' Journaleintrag gefunden' : ' Journaleinträge gefunden'); }
       };
       return {
-        label: 'Search posts',
+        label: 'Search the journal',
         placeholder: 'Search title, text, tags or author …',
         clear: 'Clear',
         allYears: 'All years',
         filterYear: 'Filter by year',
-        none: function (q) { return 'No posts found for “' + q + '”.'; },
+        none: function (q) { return 'No journal entries found for “' + q + '”.'; },
         count: function (n) { return n + (n === 1 ? ' post found' : ' posts found'); }
       };
     }
@@ -271,7 +271,7 @@
     render();
   }
 
-  /* ---------- Related posts on article pages ---------- */
+  /* ---------- Related journal entries on article pages ---------- */
   function currentSlug() {
     if (window.__POST_SLUG__) return window.__POST_SLUG__;
     var m = window.location.pathname.match(/\/posts\/([^/]+)\.html$/);
@@ -312,7 +312,7 @@
     section.setAttribute('aria-labelledby', 'related-posts-heading');
 
     function render() { if (!section.isConnected) place(); section.innerHTML = '<h2 id="related-posts-heading">' +
-        (isDE() ? 'Ähnliche Beiträge' : 'Related posts') + '</h2>' +
+        (isDE() ? 'Ähnliche Journaleinträge' : 'Related journal entries') + '</h2>' +
         '<div class="related-grid">' + scored.map(function (s) {
           return '<a class="related-card" href="/posts/' + s.post.slug + '.html">' +
             '<h3>' + esc(isDE()?(s.post.titleDe||s.post.deTitle||s.post.title_de||s.post.title):(s.post.titleEn||s.post.enTitle||s.post.title_en||s.post.title)) + '</h3>' +

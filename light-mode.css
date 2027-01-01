@@ -1,5 +1,5 @@
 /* Light mode fixes - scoped to body.light so approved dark mode is untouched.
-   Loaded by index, blog, projects and post pages. */
+   Loaded by index, journal, projects and post pages. */
 body.light{
 --bg:#f2efe6;--card:#fffdf8;--fg:#16211b;--tx:#16211b;
 --mut:#3d4f45;--line:#b3c2b5;--acc:#0a5a40;--acc2:#0a5a40;

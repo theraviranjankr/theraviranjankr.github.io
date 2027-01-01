@@ -221,10 +221,10 @@ nav .sp{flex:1}
   ]
 }
 </script>
-<link rel="alternate" type="application/rss+xml" title="Raviranjan Kumar – Blog" href="https://theraviranjankr.github.io/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Raviranjan Kumar – Journal" href="https://theraviranjankr.github.io/feed.xml">
 <link rel="stylesheet" href="blog-media.css?v=20270101e"><script src="blog-media.js?v=20270101e"></script></head>
 <body>
-<nav><a class="logo" href="#" aria-label="Home">RK</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#blog">Blog</a><a href="#contactH">Contact</a><span class="sp"></span><button id="langBtn" type="button">DE</button><button id="themeBtn" type="button">Light</button></nav>
+<nav><a class="logo" href="#" aria-label="Home">RK</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#blog">Journal</a><a href="#contactH">Contact</a><span class="sp"></span><button id="langBtn" type="button">DE</button><button id="themeBtn" type="button">Light</button></nav>
 <main id="home">
 <div class="hero"><div>
 <h1>Raviranjan Kumar</h1>
@@ -232,7 +232,7 @@ nav .sp{flex:1}
 <p class="mut">Open to Werkstudent roles in IT &amp; cybersecurity · Bavaria, Germany</p>
 <p class="term" id="term" aria-hidden="true"></p>
 <p>I am Raviranjan Kumar, a mathematics and physics enthusiast doing my Bachelor's in Bavaria, Germany. I love solving hard problems and sharing what I learn.</p>
-<p><a class="btn primary" href="#projects">View Projects</a><a class="btn ghost" href="#blog">Blog</a><a class="btn ghost" href="https://github.com/theraviranjankr">GitHub</a><a class="btn ghost" href="cv.pdf">Download CV</a></p>
+<p><a class="btn primary" href="#projects">View Projects</a><a class="btn ghost" href="#blog">Journal</a><a class="btn ghost" href="https://github.com/theraviranjankr">GitHub</a><a class="btn ghost" href="cv.pdf">Download CV</a></p>
 </div><img class="casual "id="about-photo"  src="photo-500.webp" srcset="photo-250.webp 250w, photo-500.webp 500w" sizes="240px" width="700" height="1105" loading="lazy" decoding="async" fetchpriority="low" alt="Portrait of Raviranjan Kumar"></div>
 <div class="stats">
 <div class="stat"><b>C1</b><span>German (DSH-2)</span></div>
@@ -275,7 +275,7 @@ nav .sp{flex:1}
 <li><strong>DSH-2</strong> — German C1 language examination</li>
 <li><strong>School</strong> — Mathematics and Physics focus</li>
 </ul>
-<h2 id="blog">Blog</h2>
+<h2 id="blog">Journal</h2>
 <p class="mut">Posts are in English.</p>
 <div id="posts">Loading…</div>
 <h2 id="explore">Explore</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px"><article class="card"><h3><a href="now.html">Now</a></h3><p>What I am focused on at the moment.</p><p><a href="now.html">Open →</a></p></article><article class="card"><h3><a href="notes.html">Notes</a></h3><p>Cheatsheets and quick references I keep coming back to.</p><p><a href="notes.html">Open →</a></p></article><article class="card"><h3><a href="german.html">German Hub</a></h3><p>Resources and practice for learning German.</p><p><a href="german.html">Open →</a></p></article></div><h2 id="contactH">Contact</h2>
@@ -288,7 +288,7 @@ nav .sp{flex:1}
 </main>
 <script>
 const DE={
-"About":"Über mich","Projects":"Projekte","Skills":"Kenntnisse","Experience":"Erfahrung","Blog":"Blog","Contact":"Kontakt","Light":"Hell","Dark":"Dunkel",
+"About":"Über mich","Projects":"Projekte","Skills":"Kenntnisse","Experience":"Erfahrung","Journal":"Journal","Contact":"Kontakt","Light":"Hell","Dark":"Dunkel",
 "Computer science · physics · cybersecurity":"Informatik · Physik · Cybersecurity",
 "Open to Werkstudent roles in IT & cybersecurity · Bavaria, Germany":"Offen für Werkstudentenstellen in IT & Cybersecurity · Bayern, Deutschland",
 "I am Raviranjan Kumar, a mathematics and physics enthusiast doing my Bachelor's in Bavaria, Germany. I love solving hard problems and sharing what I learn.":"Ich bin Raviranjan Kumar, ein Mathematik- und Physik-Enthusiast und mache meinen Bachelor in Bayern, Deutschland. Ich löse gern schwierige Probleme und teile, was ich lerne.",
@@ -316,7 +316,7 @@ const DE={
 "Currently learning":"Aktuell lerne ich",
 "Education":"Bildungsweg","Now":"Jetzt","Bachelor's studies, Bavaria, Germany":"Bachelorstudium, Bayern, Deutschland",
 "German C1 language examination":"Deutschprüfung auf C1-Niveau","School":"Schule","Mathematics and Physics focus":"Schwerpunkt Mathematik und Physik",
-"Posts are in English.":"Beiträge sind auf Englisch (EN).",
+"Posts are in English.":"Journaleinträge sind auf Englisch (EN).",
 "Email":"E-Mail","Message me":"Nachricht schreiben","Back to top":"Nach oben","Loading…":"Lädt…","Read more":"Weiterlesen","NEW":"NEU",
 "Write a post":"Beitrag schreiben","Edit my page":"Seite bearbeiten","Save":"Speichern","Cancel":"Abbrechen","Explore":"Entdecken","Notes":"Notizen","German Hub":"Deutsch-Hub","What I am focused on at the moment.":"Woran ich gerade arbeite.","Cheatsheets and quick references I keep coming back to.":"Cheatsheets und Kurzreferenzen, auf die ich immer wieder zurückgreife.","Resources and practice for learning German.":"Ressourcen und Übung zum Deutschlernen.","Open →":"Öffnen →"
 };
@@ -337,7 +337,7 @@ function esc(s){return s.replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 function isNew(d){const t=Date.parse(d);return t&&Date.now()-t<14*864e5}
 document.querySelectorAll("#projList .card").forEach(c=>{if(isNew(c.dataset.date))c.querySelector("h3")?.insertAdjacentHTML("afterbegin",'<span class="badge">NEW</span>')});
 fetch("posts.txt").then(r=>r.text()).then(t=>{const posts=BlogMedia.sortPosts(BlogMedia.parsePosts(t).filter(BlogMedia.isPublished));
-(document.getElementById("posts")||{}).innerHTML=posts.map(p=>{const paras=p.body.split(/\n\s*\n/);const first=paras[0]||"",rest=paras.slice(1).join("\n\n");return `<article class="card">${BlogMedia.stickyHtml(p)}<h3>${isNew(p.date)?'<span class="badge">NEW</span>':""}${esc(p.title)}</h3><div class="mut">${esc(p.author)} · ${esc(p.date)}</div>${BlogMedia.tagHtml(p)}<p class="pre">${esc(BlogMedia.strip(first))}</p>${rest?`<details><summary>Read more</summary><p class="pre">${esc(rest)}</p></details>`:""}</article>`}).join("")||"No posts yet.";apply()}).catch(()=>{(document.getElementById("posts")||{}).textContent="Could not load posts."});
+(document.getElementById("posts")||{}).innerHTML=posts.map(p=>{const paras=p.body.split(/\n\s*\n/);const first=paras[0]||"",rest=paras.slice(1).join("\n\n");return `<article class="card">${BlogMedia.stickyHtml(p)}<h3>${isNew(p.date)?'<span class="badge">NEW</span>':""}${esc(p.title)}</h3><div class="mut">${esc(p.author)} · ${esc(p.date)}</div>${BlogMedia.tagHtml(p)}<p class="pre">${esc(BlogMedia.strip(first))}</p>${rest?`<details><summary>Read more</summary><p class="pre">${esc(rest)}</p></details>`:""}</article>`}).join("")||"No journal entries yet.";apply()}).catch(()=>{(document.getElementById("posts")||{}).textContent="Could not load posts."});
 function route(){const h=location.hash.slice(1);if(!h)scrollTo(0,0);else document.getElementById(h)?.scrollIntoView()}
 addEventListener("hashchange",route);route();apply();
 </script>
@@ -449,9 +449,9 @@ addEventListener("langchange",labels);
 fetch("posts.txt").then(r=>r.text()).then(t=>{
  const posts=BlogMedia.sortPosts(BlogMedia.parsePosts(t).filter(BlogMedia.isPublished)).slice(0,2);
  const tile=document.querySelector("#home>.t-blog");if(!tile)return;
- tile.innerHTML='<h2 id="blog"><span data-en="Latest from the blog" data-de="Neuestes aus dem Blog">Latest from the blog</span></h2>'
- +posts.map(p=>'<article class="card">'+BlogMedia.stickyHtml(p)+'<h3><a href="posts/'+p.slug+'.html">'+esc(p.title)+'</a></h3><div class="mut">'+esc(p.author)+' · '+esc(p.date)+'</div>'+BlogMedia.tagHtml(p)+'<p>'+esc(BlogMedia.strip(p.body.split(/\n\s*\n/)[0]).slice(0,220))+'…</p><a href="blog.html#post-'+slug(p.title)+'"><span data-en="Read post" data-de="Beitrag lesen">Read post</span></a></article>').join("")
- +'<p><a class="btn primary" href="blog.html"><span data-en="All blog posts" data-de="Alle Blogbeiträge">All blog posts</span></a></p>';
+ tile.innerHTML='<h2 id="blog"><span data-en="Latest from the journal" data-de="Neuestes aus dem Journal">Latest from the journal</span></h2>'
+ +posts.map(p=>'<article class="card">'+BlogMedia.stickyHtml(p)+'<h3><a href="posts/'+p.slug+'.html">'+esc(p.title)+'</a></h3><div class="mut">'+esc(p.author)+' · '+esc(p.date)+'</div>'+BlogMedia.tagHtml(p)+'<p>'+esc(BlogMedia.strip(p.body.split(/\n\s*\n/)[0]).slice(0,220))+'…</p><a href="blog.html#post-'+slug(p.title)+'"><span data-en="Read entry" data-de="Eintrag lesen">Read entry</span></a></article>').join("")
+ +'<p><a class="btn primary" href="blog.html"><span data-en="All journal entries" data-de="Alle Journaleinträge">All journal entries</span></a></p>';
  labels();
 }).catch(()=>{});
 })();
@@ -483,7 +483,7 @@ var contact=document.querySelector('.t-contact');
 if(contact){contact.innerHTML='<h2 id="contact"><span data-en="Contact" data-de="Kontakt">Contact</span></h2><p class="mut"><span data-en="Find me on:" data-de="Finde mich auf:">Find me on:</span></p>'+iconRow()}
 var foot=document.querySelector('footer');
 if(foot){foot.innerHTML='<div class="foot-grid"><div><strong>Raviranjan Kumar</strong><p class="mut"><span data-en="Computer science, physics and cybersecurity — Bavaria, Germany." data-de="Informatik, Physik und Cybersecurity — Bayern, Deutschland.">Computer science, physics and cybersecurity — Bavaria, Germany.</span></p>'+iconRow()+'<p><a href="mailto:theraviranjankr1@gmail.com">theraviranjankr1@gmail.com</a></p></div>'
-+'<nav class="foot-links" aria-label="Footer"><a href="#about"><span data-en="About" data-de="Über mich">About</span></a><a href="#projects"><span data-en="Projects" data-de="Projekte">Projects</span></a><a href="#popularx">Popular on X</a><a href="blog.html">Blog</a><a href="#contact"><span data-en="Contact" data-de="Kontakt">Contact</span></a><a href="cv.pdf"><span data-en="Download CV" data-de="Lebenslauf herunterladen">Download CV</span></a></nav></div>'
++'<nav class="foot-links" aria-label="Footer"><a href="#about"><span data-en="About" data-de="Über mich">About</span></a><a href="#projects"><span data-en="Projects" data-de="Projekte">Projects</span></a><a href="#popularx">Popular on X</a><a href="blog.html">Journal</a><a href="#contact"><span data-en="Contact" data-de="Kontakt">Contact</span></a><a href="cv.pdf"><span data-en="Download CV" data-de="Lebenslauf herunterladen">Download CV</span></a></nav></div>'
 +'<p class="mut">© '+(new Date().getFullYear())+' Raviranjan Kumar · <a href="#top"><span data-en="Back to top" data-de="Nach oben">Back to top</span></a></p>'}
 function labels(){var de=document.documentElement.lang==='de';document.querySelectorAll('.t-popularx [data-en],.t-contact [data-en],footer [data-en]').forEach(function(e){e.textContent=de?e.dataset.de:e.dataset.en});setTimeout(cleanDSH,60)}
 addEventListener('langchange',labels);labels();cleanDSH();
@@ -495,7 +495,7 @@ addEventListener('langchange',labels);labels();cleanDSH();
 var GH='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z';
 function fixGH(){document.querySelectorAll('a[aria-label="GitHub"] svg').forEach(function(s){s.innerHTML='<path fill="currentColor" d="'+GH+'"/>'})}
 if(!document.querySelector('footer')){var contact=document.querySelector('.t-contact');var row=contact?contact.querySelector('.icon-row'):null;var foot=document.createElement('footer');foot.style.cssText='max-width:1180px;margin:28px auto;padding:28px 20px;border-top:1px solid var(--line)';foot.innerHTML='<div class="foot-grid"><div><strong>Raviranjan Kumar</strong><p class="mut"><span data-en="Computer science, physics and cybersecurity — Bavaria, Germany." data-de="Informatik, Physik und Cybersecurity — Bayern, Deutschland.">Computer science, physics and cybersecurity — Bavaria, Germany.</span></p><div class="foot-icons"></div><p><a href="mailto:theraviranjankr1@gmail.com">theraviranjankr1@gmail.com</a></p></div>'
-+'<nav class="foot-links" aria-label="Footer"><a href="#about"><span data-en="About" data-de="Über mich">About</span></a><a href="#projects"><span data-en="Projects" data-de="Projekte">Projects</span></a><a href="#popularx">Popular on X</a><a href="blog.html">Blog</a><a href="#contact"><span data-en="Contact" data-de="Kontakt">Contact</span></a><a href="cv.pdf"><span data-en="Download CV" data-de="Lebenslauf herunterladen">Download CV</span></a></nav></div>'
++'<nav class="foot-links" aria-label="Footer"><a href="#about"><span data-en="About" data-de="Über mich">About</span></a><a href="#projects"><span data-en="Projects" data-de="Projekte">Projects</span></a><a href="#popularx">Popular on X</a><a href="blog.html">Journal</a><a href="#contact"><span data-en="Contact" data-de="Kontakt">Contact</span></a><a href="cv.pdf"><span data-en="Download CV" data-de="Lebenslauf herunterladen">Download CV</span></a></nav></div>'
 +'<p class="mut">© '+(new Date().getFullYear())+' Raviranjan Kumar · <a href="#top"><span data-en="Back to top" data-de="Nach oben">Back to top</span></a></p>';if(row)foot.querySelector('.foot-icons')?.appendChild(row.cloneNode(true));document.body.appendChild(foot)}
 function labels(){var de=document.documentElement.lang==='de';document.querySelectorAll('footer [data-en]').forEach(function(e){e.textContent=de?e.dataset.de:e.dataset.en})}
 addEventListener('langchange',labels);labels();fixGH();

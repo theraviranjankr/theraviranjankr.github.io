@@ -54,12 +54,12 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 <meta property="og:site_name" content="Raviranjan Kumar">
 <meta name="application-name" content="Raviranjan Kumar">
 <meta name="apple-mobile-web-app-title" content="Raviranjan Kumar">
-<meta property="og:title" content="Blog – Raviranjan Kumar">
+<meta property="og:title" content="Journal – Raviranjan Kumar">
 <meta property="og:description" content="Articles on computer science, physics, and cybersecurity by Raviranjan Kumar.">
 <meta property="og:url" content="https://theraviranjankr.github.io/blog.html">
 <meta property="og:image" content="https://theraviranjankr.github.io/preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Blog – Raviranjan Kumar">
+<meta name="twitter:title" content="Journal – Raviranjan Kumar">
 <meta name="twitter:description" content="Articles on computer science, physics, and cybersecurity by Raviranjan Kumar.">
 <meta name="twitter:image" content="https://theraviranjankr.github.io/preview.png">
 </head>
@@ -68,7 +68,7 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 <a class="logo" href="index.html">Raviranjan Kumar</a>
 <a href="index.html#about" data-en="About" data-de="Über mich">About</a>
 <a href="projects.html" data-en="Projects" data-de="Projekte">Projects</a>
-<a href="blog.html">Blog</a>
+<a href="blog.html">Journal</a>
 <a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>
 <button class="pill" id="langBtn" type="button">DE</button>
 <button class="pill" id="themeBtn" type="button">Light</button>
@@ -80,7 +80,7 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 var lang=localStorage.getItem('lang')||'en';
 var theme=localStorage.getItem('theme')||'dark';
 var post=null;
-var T={en:{back:'\u2190 Back to blog',by:'By',share:'Share',copy:'Copy link',copied:'Link copied!',comments:'Comments & reactions',csub:'Sign in with GitHub to comment or react.',nf:'Post not found',nfp:'Sorry, this post does not exist or may have moved.',loading:'Loading post...'},de:{back:'\u2190 Zurück zum Blog',by:'Von',share:'Teilen',copy:'Link kopieren',copied:'Link kopiert!',comments:'Kommentare & Reaktionen',csub:'Mit GitHub anmelden, um zu kommentieren oder zu reagieren.',nf:'Beitrag nicht gefunden',nfp:'Dieser Beitrag existiert nicht oder wurde verschoben.',loading:'Beitrag wird geladen...'}};
+var T={en:{back:'\u2190 Back to journal',by:'By',share:'Share this journal entry',copy:'Copy link',copied:'Link copied!',comments:'Comments & reactions',csub:'Sign in with GitHub to comment or react.',nf:'Post not found',nfp:'Sorry, this post does not exist or may have moved.',loading:'Loading post...'},de:{back:'\u2190 Zurück zum Journal',by:'Von',share:'Diesen Journaleintrag teilen',copy:'Link kopieren',copied:'Link kopiert!',comments:'Kommentare & Reaktionen',csub:'Mit GitHub anmelden, um zu kommentieren oder zu reagieren.',nf:'Beitrag nicht gefunden',nfp:'Dieser Beitrag existiert nicht oder wurde verschoben.',loading:'Beitrag wird geladen...'}};
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function slugify(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 function parsePosts(txt){txt=(function(){var f=false;return txt.split('\n').filter(function(l){var t=l.trim();if(t.slice(0,3)==='```'){f=!f;return true}return f||t[0]!=='#'||t[1]==='#'}).join('\n')})();return txt.split(/^===$/m).map(function(b){return b.trim()}).filter(Boolean).map(function(b){var lines=b.split('\n');var title=(lines[0]||'').trim();var date='';var start=1;if(lines[1]&&/^(\d{1,2}\s+\w+\s+\d{4}|\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4})$/.test(lines[1].trim())){date=lines[1].trim();start=2}return{title:title,date:date,slug:slugify(title),paras:lines.slice(start).join('\n').split(/\n\s*\n/).map(function(p){return p.trim()}).filter(Boolean)}}).filter(function(p){return p.title})}
@@ -102,8 +102,8 @@ return '<a class="prev-next-card '+cls+'" href="posts/'+esc(p.slug)+'.html">'
 +'<span class="prev-next-label">'+label+'</span>'
 +'<span class="prev-next-title">'+esc(p.title)+'</span>'
 +(p.date?'<span class="prev-next-date">'+esc(BlogMedia.formatDate?BlogMedia.formatDate(p.date,lang):p.date)+'</span>':'')+'</a>';}
-return '<nav class="prev-next" aria-label="'+(de?'Weitere Beiträge':'More posts')+'">'
-+card(older,de?'← Vorheriger Beitrag':'← Previous post','prev')
+return '<nav class="prev-next" aria-label="'+(de?'Weitere Journaleinträge':'More journal entries')+'">'
++card(older,de?'← Vorheriger Journaleintrag':'← Previous journal entry','prev')
 +card(newer,de?'Nächster Beitrag →':'Next post →','next')+'</nav>';}
 function unlocked(){try{return sessionStorage.getItem('post-unlock-'+post.slug)==='1'}catch(e){return false}}
 function passwordGate(){var t=T[lang];var de=lang==='de';document.title=(de?'Passwortgeschützter Beitrag':'Password-protected post')+' - Raviranjan Kumar';document.getElementById('main').innerHTML='<div class="password-gate"><h1>'+(de?'Passwortgeschützter Beitrag':'Password-protected post')+'</h1><p>'+(de?'Gib das Passwort ein, um diesen Beitrag zu lesen.':'Enter the password to read this post.')+'</p><form id="passwordForm"><label for="passwordInput">'+(de?'Passwort':'Password')+'</label><input id="passwordInput" type="password" autocomplete="current-password" required><button type="submit">'+(de?'Beitrag öffnen':'Open post')+'</button></form><p class="password-error" id="passwordError" role="alert" hidden>'+(de?'Falsches Passwort.':'Incorrect password.')+'</p><p class="password-note">'+(de?'Hinweis: Dies ist nur eine einfache Zugangssperre im Browser, keine echte Sicherheit oder Verschlüsselung.':'Note: This is only a simple browser gate, not real security or encryption.')+'</p><p><a class="back" href="blog.html">'+t.back+'</a></p></div>';document.getElementById('passwordForm').onsubmit=function(e){e.preventDefault();if(document.getElementById('passwordInput').value===post.password){try{sessionStorage.setItem('post-unlock-'+post.slug,'1')}catch(err){}render()}else{document.getElementById('passwordError').hidden=false}}}
