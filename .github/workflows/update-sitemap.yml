@@ -59,9 +59,9 @@ jobs:
                       out.append(l)
                   continue
                   if not t:
-                  continue
+                      continue
                   if not fence and t.startswith('#') and not t.startswith('##'):
-                  continue
+                      continue
                   out.append(l)
               return out
           def clean_paras(paras):
