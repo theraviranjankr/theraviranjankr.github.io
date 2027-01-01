@@ -24,7 +24,9 @@ jobs:
   update-sitemap:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4        with:          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Generate sitemap.xml, feed.xml and static post pages
         run: |
           python3 <<'PYEOF'
