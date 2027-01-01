@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">Verbalstil und Nominalstil im Vergleich</title>
+<desc id="d">Zwei Spalten zeigen denselben Inhalt einmal mit Verben und einmal mit Nomen.</desc>
+<rect width="1200" height="675" rx="36" fill="#f8f3e7"/>
+<text x="600" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-weight="700" fill="#1d2733">Verbalstil und Nominalstil</text>
+<text x="600" y="118" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" fill="#52606d">Gleicher Inhalt, andere Wirkung</text>
+<rect x="70" y="155" width="480" height="370" rx="28" fill="#dff2ee" stroke="#147d73" stroke-width="4"/>
+<rect x="650" y="155" width="480" height="370" rx="28" fill="#fdeccb" stroke="#b7791f" stroke-width="4"/>
+<text x="310" y="220" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#0d5c55">VERBALSTIL</text>
+<text x="890" y="220" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#8a5a12">NOMINALSTIL</text>
+<text x="310" y="275" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#1d2733">Verben tragen die Handlung</text>
+<text x="890" y="275" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#1d2733">Nomen verdichten die Handlung</text>
+<text x="310" y="345" text-anchor="middle" font-family="Georgia,serif" font-size="29" fill="#1d2733">Wir prüfen die Daten,</text>
+<text x="310" y="388" text-anchor="middle" font-family="Georgia,serif" font-size="29" fill="#1d2733">weil Fehler möglich sind.</text>
+<text x="890" y="345" text-anchor="middle" font-family="Georgia,serif" font-size="29" fill="#1d2733">Die Prüfung der Daten erfolgt</text>
+<text x="890" y="388" text-anchor="middle" font-family="Georgia,serif" font-size="29" fill="#1d2733">wegen möglicher Fehler.</text>
+<text x="310" y="465" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#0d5c55">klar, lebendig, persönlich</text>
+<text x="890" y="465" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#8a5a12">formell, sachlich, kompakt</text>
+<path d="M565 335 H635 M620 318 L638 335 L620 352 M580 318 L562 335 L580 352" fill="none" stroke="#1d2733" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="190" y="560" width="820" height="66" rx="33" fill="#1d2733"/>
+<text x="600" y="603" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Faustregel: erst klar mit Verben, dann gezielt verdichten</text>
+</svg>
