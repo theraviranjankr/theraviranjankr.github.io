@@ -6,7 +6,7 @@
 <script>window.__POST_SLUG__="building-a-telegram-bot-for-german-learners";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Building a Telegram bot for German learners — Raviranjan Kumar</title>
-<meta name="description" content="My German Notes community on Telegram has grown to more than 15,600 channel subscribers and 2,000 group members. Answering every new member by hand was impossib">
+<meta name="description" content="">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0d100e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script defer src="/pwa.js"></script>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
@@ -47,7 +47,7 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 <link rel="stylesheet" href="header.css">
 <link rel="stylesheet" href="footer.css">
 <link rel="stylesheet" href="light-mode.css">
-<link rel="stylesheet" href="blog-media.css?v=20270101d">
+<link rel="stylesheet" href="blog-media.css?v=20270101e">
 <style>/*perf: reserve final layout, keep above-fold visible*/body>nav:not(.site-header){display:none!important}.hero.reveal,.hero .reveal,.stats.reveal,.stats .reveal{opacity:1!important;transform:none!important;transition:none!important}main>.hero,main>.stats{animation:none!important}.hero img.casual{display:none!important}img.casual{aspect-ratio:700/1105;height:auto}#posts,.t-blog{min-height:220px}.mut,.xmeta,.xrank{color:#a9bbae!important}.badge{color:#06281a!important;background:#7ee8b7!important}</style>
 <link rel="canonical" href="https://theraviranjankr.github.io/posts/building-a-telegram-bot-for-german-learners.html">
 <meta property="og:type" content="article">
@@ -72,7 +72,7 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 </nav>
 <main id="main"><p id="loading">Loading post...</p></main>
 <footer>&copy; <span id="yr"></span> Raviranjan Kumar</footer>
-<script src="cyber-bg.js" defer></script><script src="blog-media.js?v=20270101d"></script><script defer src="/blog-enhance.js?v=20270101e"></script>
+<script src="cyber-bg.js" defer></script><script src="blog-media.js?v=20270101e"></script><script defer src="/blog-enhance.js?v=20270101e"></script>
 <script>
 var lang=localStorage.getItem('lang')||'en';
 var theme=localStorage.getItem('theme')||'dark';
@@ -102,13 +102,15 @@ return '<a class="prev-next-card '+cls+'" href="posts/'+esc(p.slug)+'.html">'
 return '<nav class="prev-next" aria-label="'+(de?'Weitere Beiträge':'More posts')+'">'
 +card(older,de?'← Vorheriger Beitrag':'← Previous post','prev')
 +card(newer,de?'Nächster Beitrag →':'Next post →','next')+'</nav>';}
-function render(){var t=T[lang];var url=articleUrl();var enc=encodeURIComponent(url);var et=encodeURIComponent(post.title);
+function unlocked(){try{return sessionStorage.getItem('post-unlock-'+post.slug)==='1'}catch(e){return false}}
+function passwordGate(){var t=T[lang];var de=lang==='de';document.title=(de?'Passwortgeschützter Beitrag':'Password-protected post')+' - Raviranjan Kumar';document.getElementById('main').innerHTML='<div class="password-gate"><h1>'+(de?'Passwortgeschützter Beitrag':'Password-protected post')+'</h1><p>'+(de?'Gib das Passwort ein, um diesen Beitrag zu lesen.':'Enter the password to read this post.')+'</p><form id="passwordForm"><label for="passwordInput">'+(de?'Passwort':'Password')+'</label><input id="passwordInput" type="password" autocomplete="current-password" required><button type="submit">'+(de?'Beitrag öffnen':'Open post')+'</button></form><p class="password-error" id="passwordError" role="alert" hidden>'+(de?'Falsches Passwort.':'Incorrect password.')+'</p><p class="password-note">'+(de?'Hinweis: Dies ist nur eine einfache Zugangssperre im Browser, keine echte Sicherheit oder Verschlüsselung.':'Note: This is only a simple browser gate, not real security or encryption.')+'</p><p><a class="back" href="blog.html">'+t.back+'</a></p></div>';document.getElementById('passwordForm').onsubmit=function(e){e.preventDefault();if(document.getElementById('passwordInput').value===post.password){try{sessionStorage.setItem('post-unlock-'+post.slug,'1')}catch(err){}render()}else{document.getElementById('passwordError').hidden=false}}}
+function render(){if(post&&post.password&&!unlocked()){passwordGate();return}var t=T[lang];var url=articleUrl();var enc=encodeURIComponent(url);var et=encodeURIComponent(post.title);
 document.title=post.title+' - Raviranjan Kumar';
 var desc=(window.BlogMedia?BlogMedia.strip(post.paras.join(' ')):(post.paras[0]||'')).slice(0,155);setMeta('og:title',post.title,1);setMeta('og:description',desc,1);setMeta('og:url',articleUrl(),1);setMeta('twitter:title',post.title);setMeta('twitter:description',desc);var can=document.querySelector('link[rel="canonical"]');if(can)can.href=articleUrl();var m=document.querySelector('meta[name="description"]');if(m&&post.paras[0])m.setAttribute('content',(window.BlogMedia?BlogMedia.strip(post.paras.join(' ')):post.paras[0]).slice(0,155));
 var prevGiscus=document.getElementById('giscus');
 var keepGiscus=prevGiscus&&prevGiscus.querySelector('iframe.giscus-frame');
 if(keepGiscus&&prevGiscus.parentNode)prevGiscus.parentNode.removeChild(prevGiscus);
-(document.getElementById('main')||{}).innerHTML='<a class="back" href="blog.html">'+t.back+'</a><article><h1>'+esc(post.title)+'</h1><div class="byline">'+t.by+' <strong>Raviranjan Kumar</strong>'+(post.date?' &middot; '+esc(post.date):'')+' &middot; '+readingMinutes(post)+' '+(lang==='de'?'Min. Lesezeit':'min read')+'</div><div class="body">'+(window.BlogMedia?BlogMedia.renderBody(post.paras.join('\n\n')):post.paras.map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join(''))+'</div>'+prevNextHtml()+'<div class="share"><span>'+t.share+':</span><button type="button" id="copyBtn">'+t.copy+'</button><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+et+'&url='+enc+'">X</a><a target="_blank" rel="noopener" href="https://wa.me/?text='+et+'%20'+enc+'">WhatsApp</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url='+enc+'&text='+et+'">Telegram</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url='+enc+'">LinkedIn</a></div></article><section class="comments"><h2>'+t.comments+'</h2><p class="sub">'+t.csub+'</p><div id="giscus"></div></section>';
+(document.getElementById('main')||{}).innerHTML='<a class="back" href="blog.html">'+t.back+'</a><article><h1>'+esc(post.title)+'</h1><div class="byline">'+t.by+' <strong>'+esc(post.author||'Raviranjan Kumar')+'</strong>'+(post.date?' &middot; '+esc(post.date):'')+' &middot; '+readingMinutes(post)+' '+(lang==='de'?'Min. Lesezeit':'min read')+'</div>'+BlogMedia.stickyHtml(post)+BlogMedia.tagHtml(post)+'<div class="body">'+(window.BlogMedia?BlogMedia.renderBody(post.paras.join('\n\n')):post.paras.map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join(''))+'</div>'+prevNextHtml()+'<div class="share"><span>'+t.share+':</span><button type="button" id="copyBtn">'+t.copy+'</button><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+et+'&url='+enc+'">X</a><a target="_blank" rel="noopener" href="https://wa.me/?text='+et+'%20'+enc+'">WhatsApp</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url='+enc+'&text='+et+'">Telegram</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url='+enc+'">LinkedIn</a></div></article><section class="comments"><h2>'+t.comments+'</h2><p class="sub">'+t.csub+'</p><div id="giscus"></div></section>';
 (document.getElementById('copyBtn')||{}).onclick=function(){var b=this;navigator.clipboard.writeText(url).then(function(){b.textContent=t.copied;setTimeout(function(){b.textContent=t.copy},2000)})};
 if(keepGiscus){var slot=document.getElementById('giscus');if(slot&&slot.parentNode)slot.parentNode.replaceChild(prevGiscus,slot);var fr=prevGiscus.querySelector('iframe.giscus-frame');if(fr){var sendLang=function(){if(fr.contentWindow)fr.contentWindow.postMessage({giscus:{setConfig:{lang:lang}}},'https://giscus.app')};fr.addEventListener('load',sendLang,{once:true});sendLang();}}else{loadGiscus()}}
 function loadGiscus(){var box=document.getElementById('giscus');if(!box)return;box.innerHTML='';var s=document.createElement('script');s.src='https://giscus.app/client.js';s.setAttribute('data-repo','theraviranjankr/theraviranjankr.github.io');s.setAttribute('data-repo-id','R_kgDOQ5qE2w');s.setAttribute('data-category','General');s.setAttribute('data-category-id','DIC_kwDOQ5qE284C0hX_');s.setAttribute('data-mapping','specific');s.setAttribute('data-term',post.slug);s.setAttribute('data-strict','1');s.setAttribute('data-reactions-enabled','1');s.setAttribute('data-emit-metadata','0');s.setAttribute('data-input-position','top');s.setAttribute('data-theme',theme==='light'?'light':'dark_dimmed');s.setAttribute('data-lang',lang);s.setAttribute('data-loading','lazy');s.crossOrigin='anonymous';s.async=true;box.appendChild(s)}
@@ -118,7 +120,7 @@ function notFound(){var t=T[lang];document.title=t.nf+' - Raviranjan Kumar';(doc
 (document.getElementById('yr')||{}).textContent=new Date().getFullYear();
 applyTheme();applyLang();
 var slug=new URLSearchParams(location.search).get('post')||window.__POST_SLUG__||location.pathname.split('/').pop().replace(/\.html$/,'')||'';
-fetch('posts.txt',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(txt){var posts=parsePosts(txt);window.__allPosts=posts;post=posts.filter(function(p){return p.slug===slug})[0]||null;if(post)render();else notFound()}).catch(notFound);
+fetch('posts.txt',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(txt){var posts=BlogMedia.parsePosts(txt);window.__allPosts=posts.filter(BlogMedia.isPublished);post=posts.filter(function(p){return p.slug===slug})[0]||null;if(!post||post.draft||(post.dateISO&&post.dateISO>BlogMedia.berlinToday())){post=null;notFound()}else render()}).catch(notFound);
 </script>
 </body>
 </html>
