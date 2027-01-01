@@ -111,3 +111,21 @@ nav.site-header .hmenu a,nav.site-header .hmore-menu a{display:block;width:100%;
 nav.site-header:not(.has-burger) .hlinks{display:flex;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){nav.site-header.has-burger .hlinks,.hbackdrop{transition:none!important}}
+/* Mobile drawer: More is a real expand/collapse row, not a dead label. */
+@media(max-width:640px){
+nav.site-header .hmore::before{content:none!important;display:none!important}
+html[lang=de] nav.site-header .hmore::before{content:none!important}
+nav.site-header .hmore>summary{display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;min-height:48px;padding:13px 12px!important;font-size:17px!important;font-weight:600;line-height:1.2;cursor:pointer;list-style:none;border-radius:10px;color:var(--fg,var(--tx,#e9eee9));touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+nav.site-header .hmore>summary::-webkit-details-marker{display:none}
+nav.site-header .hmore>summary::marker{content:''}
+nav.site-header .hmore>summary::after{content:'\25BE';margin-left:auto;font-size:18px;line-height:1;transition:transform .2s ease}
+nav.site-header .hmore[open]>summary::after{transform:rotate(180deg)}
+nav.site-header .hmore>summary.active{color:var(--acc,#54d9a5)}
+nav.site-header .hmore>summary:active,nav.site-header .hmore>summary:hover{background:rgba(127,127,127,.14)}
+nav.site-header .hmore>summary:focus-visible{outline:2px solid var(--acc,#54d9a5);outline-offset:-2px}
+body.light nav.site-header .hmore>summary{color:#43534a}
+body.light nav.site-header .hmore>summary.active{color:#0a5a40}
+nav.site-header .hmore:not([open])>.hmenu,nav.site-header .hmore:not([open])>.hmore-menu{display:none!important}
+nav.site-header .hmore[open]>.hmenu,nav.site-header .hmore[open]>.hmore-menu{display:flex!important}
+@media(prefers-reduced-motion:reduce){nav.site-header .hmore>summary::after{transition:none}}
+}
