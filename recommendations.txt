@@ -34,6 +34,12 @@ CERN | Geneva, Switzerland | https://visit.cern/ | Visit the home of the Large H
 Museum Island, Berlin | Berlin, Germany | https://www.smb.museum/en/ | Five world-class museums on one island in the Spree. | Fünf Museen von Weltrang auf einer Insel in der Spree. | Travel
 Neuschwanstein Castle | Bavaria, Germany | https://www.neuschwanstein.de/englisch/tourist/ | The fairytale castle in the Bavarian Alps. | Das Märchenschloss in den bayerischen Alpen. | Travel
 
+[Podcasts|Podcasts]
+Sternengeschichten | Florian Freistetter | https://sternengeschichten.podigee.io/ | Astronomy stories in German, from planets to cosmology. | Astronomische Geschichten auf Deutsch, von Planeten bis Kosmologie. | Astronomy
+Easy German Podcast | Easy German | https://www.easygerman.org/podcast | Natural German conversations with transcripts, ideal for listening practice. | Natürliches Deutsch mit Transkripten, ideal zum Hörverstehen. | German
+DW Deutsch lernen | Deutsche Welle | https://learngerman.dw.com/ | German courses and audio from Deutsche Welle for every level. | Deutschkurse und Audio der Deutschen Welle für jedes Niveau. | German
+Methodisch inkorrekt | Nicolas Wöhrl and Reinhard Remfort | https://minkorrekt.de/ | Two physicists discuss current research, experiments and science news. | Zwei Physiker besprechen aktuelle Forschung, Experimente und Wissenschaftsnachrichten. | Science
+
 [Channels|Kanäle]
 3Blue1Brown | YouTube | https://www.youtube.com/@3blue1brown | Visual mathematics that makes hard ideas click. | Visuelle Mathematik, bei der schwierige Ideen plötzlich klicken. | Maths
 Easy German | YouTube | https://www.youtube.com/@EasyGerman | Real German from the streets, with subtitles. | Echtes Deutsch von der Straße, mit Untertiteln. | German
