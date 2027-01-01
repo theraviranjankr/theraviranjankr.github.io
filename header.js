@@ -200,3 +200,22 @@ new MutationObserver(function(){var t=document.documentElement.getAttribute('dat
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/* More disclosure: keep aria-expanded in sync with the native details toggle (desktop dropdown and mobile drawer row). The summary is not a link, and its click is kept from bubbling to the drawer's link-close handler, so tapping More expands/collapses without closing the drawer; tapping a More item link still closes it. */
+(function(){
+function initMore(){
+document.querySelectorAll('nav.site-header .hmore,.hmore').forEach(function(d){
+if(d.dataset.moreAria)return;
+d.dataset.moreAria='1';
+var s=d.querySelector(':scope > summary');
+if(!s)return;
+var menu=d.querySelector(':scope > .hmenu,:scope > .hmore-menu');
+if(menu&&!menu.id)menu.id='hmoreMenu';
+if(menu)s.setAttribute('aria-controls',menu.id);
+function sync(){s.setAttribute('aria-expanded',d.open?'true':'false');}
+sync();
+d.addEventListener('toggle',sync);
+s.addEventListener('click',function(e){e.stopPropagation();});
+});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMore);else initMore();
+})();
