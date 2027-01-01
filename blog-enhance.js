@@ -22,7 +22,7 @@
   function stripMd(s) {
     return String(s)
       .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
-      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/\[(video|tweet|pdf)\]\([^)]*\)/g, ' ')      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
       .replace(/\\\$/g,' ').replace(/[#>*`_~$-]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
