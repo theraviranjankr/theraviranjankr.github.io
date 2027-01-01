@@ -76,7 +76,7 @@ jobs:
                       out.append(l)
                   continue
                   if t == '$$':
-                  continue
+                      continue
                   if t.startswith('$$') and t.endswith('$$') and len(t) > 4:
                       t = t[2:-2].strip()
                   t = re.sub(r'^##\s+', '', t)
