@@ -126,3 +126,17 @@ html{scroll-behavior:smooth}
 .code-block pre{white-space:pre-wrap;word-break:break-word}
 a{color:#000;text-decoration:none}
 }
+/* Blog index mobile (2027-01-01): older-post rows stack and meta wraps, so
+   author/date/Read more are fully visible without sideways scrolling.
+   Root cause was .old .meta{white-space:nowrap} in blog.html. Desktop unchanged. */
+@media(max-width:640px){
+.old{flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.old a.title{min-width:0;overflow-wrap:break-word}
+.old .meta{flex-wrap:wrap;white-space:normal;gap:6px 12px;width:100%;min-width:0}
+.old .meta>*{min-width:0;overflow-wrap:break-word}
+.old .read{white-space:nowrap}
+.post{padding:20px;min-width:0}
+.post h2{overflow-wrap:break-word}
+.share button,.share a{max-width:100%}
+.blog-search-row,.year-filters{flex-wrap:wrap;min-width:0}
+}
