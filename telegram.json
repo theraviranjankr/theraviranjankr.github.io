@@ -1,7 +1,79 @@
 {
- "updated": "2027-01-01T22:51:30.672614+00:00",
+ "updated": "2027-01-01T23:11:46.139569+00:00",
  "channels": {
-  "theraviranjankr1": [],
-  "aufnahmeprufung": []
+  "theraviranjankr1": [
+   {
+    "id": 1719,
+    "text": "",
+    "date": "2026-12-31",
+    "link": "https://t.me/theraviranjankr1/1719",
+    "embed": "https://t.me/theraviranjankr1/1719?embed=1"
+   },
+   {
+    "id": 1718,
+    "text": "",
+    "date": "2026-12-28",
+    "link": "https://t.me/theraviranjankr1/1718",
+    "embed": "https://t.me/theraviranjankr1/1718?embed=1"
+   },
+   {
+    "id": 1717,
+    "text": "",
+    "date": "2026-12-22",
+    "link": "https://t.me/theraviranjankr1/1717",
+    "embed": "https://t.me/theraviranjankr1/1717?embed=1"
+   },
+   {
+    "id": 1716,
+    "text": "",
+    "date": "2026-11-08",
+    "link": "https://t.me/theraviranjankr1/1716",
+    "embed": "https://t.me/theraviranjankr1/1716?embed=1"
+   },
+   {
+    "id": 1715,
+    "text": "",
+    "date": "2026-10-31",
+    "link": "https://t.me/theraviranjankr1/1715",
+    "embed": "https://t.me/theraviranjankr1/1715?embed=1"
+   }
+  ],
+  "aufnahmeprufung": [
+   {
+    "id": 241,
+    "text": "",
+    "date": "2027-01-01",
+    "link": "https://t.me/aufnahmeprufung/241",
+    "embed": "https://t.me/aufnahmeprufung/241?embed=1"
+   },
+   {
+    "id": 240,
+    "text": "",
+    "date": "2026-12-22",
+    "link": "https://t.me/aufnahmeprufung/240",
+    "embed": "https://t.me/aufnahmeprufung/240?embed=1"
+   },
+   {
+    "id": 239,
+    "text": "",
+    "date": "2026-09-28",
+    "link": "https://t.me/aufnahmeprufung/239",
+    "embed": "https://t.me/aufnahmeprufung/239?embed=1"
+   },
+   {
+    "id": 238,
+    "text": "",
+    "date": "2026-09-23",
+    "link": "https://t.me/aufnahmeprufung/238",
+    "embed": "https://t.me/aufnahmeprufung/238?embed=1"
+   },
+   {
+    "id": 237,
+    "text": "",
+    "date": "2026-09-17",
+    "link": "https://t.me/aufnahmeprufung/237",
+    "embed": "https://t.me/aufnahmeprufung/237?embed=1"
+   }
+  ]
  }
 }
