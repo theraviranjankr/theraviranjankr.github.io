@@ -5,6 +5,10 @@ physics and cybersecurity, from India, now in Bavaria, Germany.
 
 **Live site:** https://theraviranjankr.github.io
 
+**YouTube:** https://www.youtube.com/@theraviranjankr
+
+**Social:** [Instagram](https://www.instagram.com/theraviranjankr/) · [Facebook](https://www.facebook.com/theraviranjankr) · [TikTok](https://www.tiktok.com/@theraviranjankr) · [Threads](https://www.threads.net/@theraviranjankr) · [Snapchat](https://www.snapchat.com/add/theraviranjankr)
+
 ## What's here
 
 - `index.html` — the home page (English/German toggle, light/dark theme)
@@ -16,6 +20,7 @@ physics and cybersecurity, from India, now in Bavaria, Germany.
 - `subscribe.html` — subscribe via RSS page
 - `impressum.html` — legal notice (Impressum)
 - `datenschutz.html` — privacy policy (Datenschutzerklärung)
+- `copyright.html` — copyright / Urheberrecht notice
 - `404.html` — custom not-found page
 - `posts.txt` — journal entries, newest first (title, date, blank line, text, `===`)
 - `photos.txt` — photography entries, newest first (see "Add a photo" below)

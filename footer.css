@@ -13,3 +13,8 @@ footer .qlinks a:hover{color:var(--tx,var(--fg));background:var(--card)}
 @media (prefers-reduced-motion:reduce){footer .icon-btn{transition:none}footer .icon-btn:hover{transform:none}}
 
 :focus-visible{outline:2px solid var(--acc,#2fd48c);outline-offset:2px}
+footer .visitor-counter{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin:0 auto 12px;padding:7px 14px;width:fit-content;max-width:92vw;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font-size:.82rem}
+footer .visitor-counter strong{color:var(--tx,var(--fg));font-variant-numeric:tabular-nums}
+footer .live-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:vc-pulse 2s infinite}
+@keyframes vc-pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@media (prefers-reduced-motion:reduce){footer .live-dot{animation:none}}
