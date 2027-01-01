@@ -42,7 +42,7 @@ jobs:
           def parse_date(s):
               s = s.strip()
               for de, en in [('Januar','January'),('Februar','February'),('März','March'),('Mai','May'),('Juni','June'),('Juli','July'),('Oktober','October'),('Dezember','December')]:
-                    s = s.replace(de, en)
+                    s = re.sub(r'\b' + de + r'\b', en, s)
               for fmt in ('%Y-%m-%d', '%d %B %Y', '%d.%m.%Y', '%d %b %Y'):
                   try:
                       return datetime.strptime(s, fmt).date()
