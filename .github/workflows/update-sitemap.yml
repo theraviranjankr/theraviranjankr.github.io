@@ -57,7 +57,7 @@ jobs:
                   if t.startswith('```'):
                       fence = not fence
                       out.append(l)
-                  continue
+                      continue
                   if not t:
                       continue
                   if not fence and t.startswith('#') and not t.startswith('##'):
