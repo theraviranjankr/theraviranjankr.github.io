@@ -83,6 +83,200 @@
 # Write here...
 #
 # ===
+Iodometrie: Kupfer iodometrisch bestimmen
+1 January 2027
+Tags: Chemie, Iodometrie, Titration, Redoxreaktion, Kupfer
+
+Quantitative Bestimmung einer Kupfersulfat-Lösung durch indirekte iodometrische Titration mit Natriumthiosulfat und Stärke als Indikator. In einer Doppelbestimmung ergaben sich 9,95 mL und 10,05 mL Maßlösung; der Mittelwert von 10,00 mL entspricht genau dem Sollwert.
+
+![Laborarbeitsplatz mit Erlenmeyerkolben und Kupfersulfat-Lösungen](images/iodometrie/laborarbeitsplatz.jpeg)
+
+## Einleitung
+
+**Versuchsziel.** Bestimmt werden sollte das Volumen V einer vorgelegten Kupfersulfat-Pentahydrat-Lösung (CuSO₄·5H₂O), deren Konzentration bekannt war: c(Cu²⁺) = 0,1 mol/L. Dazu oxidieren die Cu²⁺-Ionen Iodid zu Iod. Das freigesetzte Iod wird anschließend mit einer Natriumthiosulfat-Maßlösung titriert; Stärke zeigt als Indikator den Endpunkt an.
+
+**Hypothese.** Der Istwert sollte innerhalb der Messunsicherheit nahe am Sollwert liegen, mit einer Abweichung von nur wenigen Prozent. Da beide Lösungen eine Konzentration von 0,1 mol/L haben und 1 mol Cu²⁺ genau 1 mol Thiosulfat entspricht, sollte das Titrationsvolumen etwa so groß sein wie das vorgelegte Volumen der Kupferlösung.
+
+## Sachanalyse
+
+### Qualitative und quantitative Analyse
+
+Die analytische Chemie beantwortet zwei Fragen: Welche Stoffe sind vorhanden, und wie viel davon? Die qualitative Analyse weist Stoffe nach, zum Beispiel über Nachweisreaktionen mit Farbänderung oder Niederschlag – etwa der tiefblaue Kupfer-Ammin-Komplex. Die quantitative Analyse bestimmt Mengen, zum Beispiel durch Gravimetrie, Titration oder physikalische Messgrößen.
+
+Bei einer Titration wird eine Maßlösung bekannter Konzentration bis zum Äquivalenzpunkt zugegeben. Aus dem Stoffmengenverhältnis der Reaktionsgleichung und der Beziehung n = c · V folgt die gesuchte Stoffmenge. Der Umschlagpunkt wird über einen Indikator oder eine Messgröße sichtbar. In diesem Versuch ist Cu²⁺ an seiner blauen Farbe qualitativ erkennbar; quantitativ wird mit Natriumthiosulfat (c = 0,1 mol/L) titriert, und der Äquivalenzpunkt zeigt sich am Verschwinden der blauen Iod-Stärke-Färbung.
+
+### Redoxreaktionen
+
+Redoxreaktionen sind Elektronenübertragungen: Bei der Oxidation werden Elektronen abgegeben und die Oxidationszahl steigt, bei der Reduktion werden Elektronen aufgenommen und die Oxidationszahl sinkt. Beide Teilreaktionen laufen immer gleichzeitig ab. Das Reduktionsmittel gibt Elektronen ab, das Oxidationsmittel nimmt sie auf. Mit Standardpotenzialen lässt sich abschätzen, in welche Richtung eine Redoxreaktion freiwillig abläuft. Hier spielen die Paare Cu²⁺/Cu⁺, I₂/I⁻ und S₄O₆²⁻/S₂O₃²⁻ zusammen, in zwei aufeinanderfolgenden Reaktionen: Zuerst wirkt Cu²⁺ als Oxidationsmittel (Cu²⁺ → Cu⁺) und Iodid als Reduktionsmittel (2 I⁻ → I₂). Danach wirkt Iod als Oxidationsmittel (I₂ → 2 I⁻) und Thiosulfat als Reduktionsmittel (2 S₂O₃²⁻ → S₄O₆²⁻).
+
+### Iodometrie und indirekte Redoxreaktion
+
+Bei der Iodometrie steht das Paar I₂/I⁻ im Mittelpunkt. Thiosulfat reduziert Iod zu Iodid und wird dabei zu Tetrathionat oxidiert:
+
+$$
+I_2 + 2S_2O_3^{2-} \rightarrow 2I^- + S_4O_6^{2-}
+$$
+
+Viele Oxidationsmittel lassen sich nicht direkt titrieren. Bei der Substitutionstitration gibt man stattdessen Kaliumiodid im Überschuss zu: Das Oxidationsmittel setzt eine äquivalente Menge Iod frei, und dieses Iod wird titriert. So wird das Oxidationsmittel indirekt bestimmt. Für Kupfer gilt:
+
+$$
+2Cu^{2+} + 4I^- \rightarrow 2CuI\downarrow + I_2
+$$
+
+Kupfer wird von der Oxidationsstufe +II nach +I reduziert, Iodid von −I nach 0 oxidiert. Das weiße, schwer lösliche Kupfer(I)-iodid fällt aus; seine geringe Löslichkeit verschiebt das Gleichgewicht nach rechts, obwohl die Standardpotenziale E°(Cu²⁺/Cu⁺) = +0,16 V und E°(I₂/I⁻) = +0,54 V das zunächst nicht erwarten lassen. Der Iodidüberschuss wirkt zugleich als Reduktionsmittel und hält das Iod als lösliches Triiodid in Lösung (I₂ + I⁻ ⇌ I₃⁻). Schwefelsäure verhindert die Bildung basischer Kupfersalze beziehungsweise von Cu(OH)₂.
+
+Aus der Stöchiometrie 2 Cu²⁺ ≙ 1 I₂ ≙ 2 S₂O₃²⁻ folgt n(Cu²⁺) = n(S₂O₃²⁻). Mit M(Cu) = 63,55 g/mol entspricht 1 mL Natriumthiosulfat-Lösung der Konzentration 0,1 mol/L genau 0,1 mmol Cu²⁺, also 6,35 mg Cu²⁺. Im Versuch wurden je Ansatz 2 g Kaliumiodid eingesetzt, also etwa 12 mmol I⁻ (M(KI) = 166,0 g/mol) – ein Vielfaches der benötigten Menge. Das Iod färbt die Lösung braun, das Kupfer(I)-iodid fällt weiß aus, und angesäuert wurde mit 9 mL Schwefelsäure der Konzentration 2,5 mol/L.
+
+![Abbildung 1: Reaktionsschema der iodometrischen Kupferbestimmung](images/iodometrie/abb1-reaktionsschema.png)
+
+### Der Iod-Stärke-Komplex
+
+Stärke besteht aus Amylose, die eine Helix bildet, und Amylopektin. Polyiodid-Ionen wie I₃⁻ und I₅⁻ lagern sich in den Hohlraum der Amylose-Helix ein; der entstehende Komplex ist intensiv blau bis blauschwarz gefärbt und ein sehr empfindlicher Iodnachweis. Die Stärke darf erst kurz vor dem Endpunkt zugegeben werden, wenn die Lösung nur noch schwach gelb ist: Sonst bildet sich ein zu stabiler Komplex, der das Iod nur langsam wieder freigibt und den Endpunkt verfälscht. Am Endpunkt ist alles Iod reduziert, und die blaue Farbe verschwindet.
+
+Im Versuch wurden 1 g Stärke in 50 mL Wasser erhitzt, bis die Lösung klar war. Davon wurden bei schwach gelber Färbung 2 mL mit der Pasteurpipette zugegeben; die Lösung wurde blauschwarz und bei weiterer Titration schließlich farblos beziehungsweise beige-trüb.
+
+![Abbildung 2: Amylose-Helix des Iod-Stärke-Komplexes](images/iodometrie/abb2-amylose-helix.png)
+
+![Abbildung 2: Stärke als Indikator](images/iodometrie/abb2-staerkeflasche.jpeg)
+
+### Potentiometrie als Vergleichsverfahren
+
+Bei der Potentiometrie wird die Spannung zwischen einer Mess- und einer Bezugselektrode praktisch stromlos gemessen. Für ein Ion gilt nach der Nernst-Gleichung bei 25 °C näherungsweise E = E° + (0,059 V / z) · lg c(Ion). Bei einer potentiometrischen Titration verfolgt man das Potenzial oder den pH-Wert; der Äquivalenzpunkt liegt am Wendepunkt der Titrationskurve. Das Verfahren liefert quantitative Ergebnisse und zugleich qualitative Aussagen, etwa über den Säurecharakter einer Lösung. Es braucht keinen Indikator und eignet sich auch für gefärbte oder trübe Lösungen.
+
+Zum Vergleich: Bei einer Säure-Base-Titration werden Protonen übertragen (Brønsted-Konzept), zum Beispiel HCl + NaOH → NaCl + H₂O beziehungsweise H₃O⁺ + OH⁻ → 2 H₂O. Der pH-Wert ist definiert als pH = −log c(H₃O⁺) mit der Konzentration in mol/L; neutral bedeutet pH 7. Die Glaselektrode als Einstabmesskette vereint Membran- und Bezugselektrode (Ag/AgCl) in einem Stab. Das Membranpotenzial ändert sich um etwa 59 mV pro pH-Einheit; kalibriert wird mit Pufferlösungen.
+
+In diesem Versuch wurde der Endpunkt visuell mit Stärke bestimmt und kein pH-Wert gemessen – die Lösung ist durch die Schwefelsäure ohnehin stark sauer. Potentiometrisch wäre hier eine Platin-Redoxelektrode sinnvoll, keine pH-Elektrode; die Potentiometrie dient deshalb als Vergleichsverfahren.
+
+![Abbildung 3: Glaselektrode](images/iodometrie/abb3-glaselektrode.jpeg)
+
+![Abbildung 3: Einstabmesskette (Schema)](images/iodometrie/abb3-einstabmesskette.gif)
+
+## Materialien und Versuchsaufbau
+
+### Chemikalien
+
+- **Kupfersulfat-Pentahydrat-Lösung** (CuSO₄·5H₂O), c = 0,1 mol/L – Probelösung
+- **Kaliumiodid** (KI), 2 g je Ansatz – Iodid-Quelle und Reduktionsmittel
+- **Natriumthiosulfat-Pentahydrat-Lösung** (Na₂S₂O₃·5H₂O), c = 0,1 mol/L – Maßlösung
+- **Schwefelsäure** (H₂SO₄), c = 2,5 mol/L, 9 mL je Ansatz – zum Ansäuern
+- **Stärke** ((C₆H₁₀O₅)ₙ), 1 g in 50 mL entionisiertem Wasser – Indikator
+- **Entionisiertes Wasser** (H₂O) – Lösungsmittel
+
+### Geräte
+
+Zwei Messkolben (100 mL) für die Doppelbestimmung, zwei Erlenmeyerkolben (250 mL) mit Stopfen, Messzylinder beziehungsweise Pipette für die 9 mL Schwefelsäure, eine weiße Unterlage, eine Bürette mit Vorratsflasche für die Natriumthiosulfat-Lösung (c = 0,1 mol/L) und Gummiball zum Einstellen des Nullpunkts, Bechergläser für Kaliumiodid und Stärke, eine Heizplatte mit Rührfisch, Waage und Spatel sowie Pasteurpipette, Trichter und Spritzflasche.
+
+Beim Aufbau sitzt die Bürette auf der Vorratsflasche; mit dem Gummiball wird der Nullpunkt bei 0,00 mL eingestellt. Darunter steht der Erlenmeyerkolben, der während der Titration geschwenkt wird, damit der Farbumschlag gut zu erkennen ist.
+
+![Abbildung 4: Laborgeräte für die iodometrische Titration](images/iodometrie/abb4-laborgeraete.png)
+
+![Abbildung 5: Versuchsaufbau der Titration (Schema)](images/iodometrie/abb5-titration-schema.png)
+
+![Abbildung 5: Versuchsaufbau der Titration](images/iodometrie/abb5-titration-foto.jpeg)
+
+## Durchführung
+
+1. **Stärkelösung herstellen:** 1 g Stärke in 50 mL entionisiertem Wasser erhitzen, bis die Lösung klar ist.
+2. **Doppelbestimmung vorbereiten:** Die Kupfersulfat-Lösung (c = 0,1 mol/L) in den Messkolben vorlegen, bis zur Eichmarke auffüllen und mischen.
+3. **Ansäuern:** In jeden der beiden Erlenmeyerkolben (250 mL, mit Stopfen) je 9 mL Schwefelsäure (c = 2,5 mol/L) geben.
+4. **Kaliumiodid zugeben:** Je 2 g Kaliumiodid in etwa 20 mL Wasser lösen und zugeben – eingewogen wurden 2,00 g beziehungsweise 2,02 g. Mit dem Stopfen verschließen und schwenken.
+5. **Reagieren lassen und titrieren:** Etwa 20 Minuten reagieren lassen, dann mit Natriumthiosulfat-Lösung (c = 0,1 mol/L) titrieren.
+6. **Endpunkt bestimmen:** Sobald die Lösung nur noch schwach gelb ist, 2 mL Stärkelösung mit der Pasteurpipette zugeben und weiter titrieren, bis die blaue Farbe vollständig verschwunden ist. Den Verbrauch an der Bürette ablesen.
+
+![Abbildung 6: Messkolben mit Kupfersulfat-Lösung](images/iodometrie/abb6-messkolben.jpeg)
+
+![Abbildung 7: Zugabe des Kaliumiodids](images/iodometrie/abb7-ki-zugabe.jpeg)
+
+![Abbildung 8: Titration zu Beginn – orangebraune Lösung](images/iodometrie/abb8-titration-beginn.jpeg)
+
+![Abbildung 9: Endpunkt der Titration – beige, trübe Suspension](images/iodometrie/abb9-endpunkt.jpeg)
+
+## Messwerte und Beobachtungen
+
+- **Bestimmung 1:** Messkolben 100 mL; pipettierte Stammlösung 10 mL; Bürette von 0,00 mL auf 9,95 mL, Verbrauch also 9,95 mL; Kaliumiodid 2,00 g; Wasser etwas mehr als 20 mL.
+- **Bestimmung 2:** Messkolben 100 mL; pipettierte Stammlösung 10 mL; Bürette von 0,00 mL auf 10,05 mL, Verbrauch also 10,05 mL; Kaliumiodid 2,02 g; Wasser fast genau 20 mL.
+
+Die angesäuerte Kupferlösung war schwach blau. Nach der Zugabe des Kaliumiodids wurde sie orange bis dunkelbraun – die Farbe des Iods beziehungsweise Triiodids –, und ein beiger Niederschlag von Kupfer(I)-iodid fiel aus. Während der Titration hellte sich die Farbe von Braun nach Gelb auf. Nach der Stärkezugabe wurde die Lösung blauschwarz; am Endpunkt verschwand das Blau, und es blieb eine beige-graue, trübe Suspension zurück. Die kleinen Unterschiede bei Wassermenge und Kaliumiodid-Einwaage zwischen den beiden Ansätzen sind für das Ergebnis ohne Bedeutung, wie die Diskussion zeigt.
+
+![Abbildung 10: Orangebraune Proben nach der Kaliumiodid-Zugabe](images/iodometrie/abb10-orangebraune-proben.jpeg)
+
+![Abbildung 11: Farbverlauf während der Titration](images/iodometrie/abb11-farbverlauf.png)
+
+## Auswertung
+
+Die beiden Teilreaktionen lauten:
+
+$$
+2Cu^{2+} + 4I^- \rightarrow 2CuI\downarrow + I_2
+$$
+
+$$
+I_2 + 2S_2O_3^{2-} \rightarrow 2I^- + S_4O_6^{2-}
+$$
+
+Die Farben erzählen den Verlauf: Braun zeigt das freigesetzte Iod, Gelb den Rest kurz vor dem Endpunkt, Blau den Iod-Stärke-Komplex und das Verschwinden des Blaus, dass alles Iod reduziert ist.
+
+Wegen n(Cu²⁺) = n(S₂O₃²⁻) gilt für die Berechnung:
+
+$$
+n(Cu^{2+}) = c(Na_2S_2O_3) \cdot V(Na_2S_2O_3), \qquad V(CuSO_4) = \frac{n(Cu^{2+})}{c(Cu^{2+})}
+$$
+
+Beide Konzentrationen betragen 0,1 mol/L, also ist das gesuchte Volumen der Kupferlösung zahlenmäßig gleich dem Verbrauch an Maßlösung. Die Kupfermasse folgt mit 6,35 mg Cu²⁺ pro Milliliter Maßlösung, die prozentuale Abweichung aus (Istwert − Sollwert) / Sollwert · 100 % mit dem Sollwert 10,00 mL.
+
+- **Bestimmung 1:** Verbrauch 9,95 mL; n(Cu²⁺) = 0,995 mmol; V(CuSO₄-Lösung) = 9,95 mL; m(Cu²⁺) = 63,2 mg; Abweichung −0,5 %.
+- **Bestimmung 2:** Verbrauch 10,05 mL; n(Cu²⁺) = 1,005 mmol; V(CuSO₄-Lösung) = 10,05 mL; m(Cu²⁺) = 63,8 mg; Abweichung +0,5 %.
+- **Mittelwert:** Verbrauch 10,00 mL; n(Cu²⁺) = 1,000 mmol; V(CuSO₄-Lösung) = 10,00 mL; Abweichung 0,0 %.
+
+## Diskussion
+
+Der Mittelwert von 10,00 mL trifft den Sollwert von 10,00 mL genau; die Einzelwerte weichen mit −0,5 % und +0,5 % nur geringfügig ab. Die Hypothese – eine Abweichung von nur wenigen Prozent – ist damit bestätigt. Die Differenz zwischen den beiden Bestimmungen beträgt 0,10 mL, also etwa 1 % beziehungsweise rund zwei Tropfen zu je 0,05 mL. Dass die Abweichungen in beide Richtungen zeigen, spricht für zufällige Fehler; bei nur zwei Messungen bleibt die Aussagekraft allerdings begrenzt.
+
+Mögliche Fehlerquellen:
+
+- **Endpunkt erkennen:** In der beige-trüben Kupfer(I)-iodid-Suspension ist der Farbumschlag schwer zu sehen; ein Tropfen entspricht etwa 0,05 mL.
+- **Bürette ablesen:** Ablese- und Nullpunktfehler liegen in der Größenordnung von 0,05 mL.
+- **Iodverlust:** Iod ist flüchtig; entweicht es, wird der Verbrauch zu klein.
+- **Luftoxidation:** In saurer Lösung kann Luftsauerstoff Iodid zu Iod oxidieren; dann wird der Verbrauch zu groß.
+- **Adsorption:** Kupfer(I)-iodid kann Iod adsorbieren und den Endpunkt verzögern.
+- **Stärke zu früh zugegeben:** Ein zu stabiler Iod-Stärke-Komplex gibt das Iod nur langsam frei und verfälscht den Endpunkt.
+- **Kaliumiodid-Einwaage:** Der Unterschied zwischen 2,00 g und 2,02 g entspricht nur etwa 0,12 mmol und ist im großen Überschuss bedeutungslos; die Iodmenge wird allein durch das Kupfer bestimmt.
+- **Wassermenge:** Mehr oder weniger Wasser verdünnt nur; die Stoffmenge bleibt unverändert, allenfalls der Farbumschlag wird schwerer erkennbar.
+- **Titer der Maßlösung:** Der Titer der Thiosulfat-Lösung wurde nicht bestimmt; Thiosulfat-Lösungen sind nicht unbegrenzt stabil.
+
+Verbesserungen wären eine Dreifachbestimmung, eine weiße Unterlage mit Vergleichskolben, tropfenweises Titrieren auf Augenhöhe, das Abmessen des Wassers mit dem Messzylinder und eine potentiometrische Endpunktbestimmung mit einer Platin-Elektrode.
+
+## Fazit
+
+Die indirekte iodometrische Titration ergab 9,95 mL und 10,05 mL, im Mittel 10,00 mL – genau der Sollwert von 10,00 mL, mit Abweichungen von −0,5 %, +0,5 % und 0,0 % für den Mittelwert. Kupfer setzt eine äquivalente Menge Iod frei, die mit Thiosulfat titriert und mit Stärke als Indikator angezeigt wird; wegen n(Cu²⁺) = n(S₂O₃²⁻) folgt das gesuchte Volumen direkt aus dem Verbrauch. Die Hypothese ist bestätigt.
+
+## Sicherheit und Entsorgung
+
+Schutzbrille mit Seitenschutz, Handschuhe und Laborkittel sind Pflicht; im Labor wird nicht gegessen, getrunken oder geraucht. Es gelten die Laborordnung und die Anweisungen des Laborpersonals.
+
+Kupfersulfat ist umweltschädlich, reizend und ätzend: Hautkontakt vermeiden und nicht ins Abwasser geben. Schwefelsäure (c = 2,5 mol/L) ist ätzend; bei Kontakt mit viel Wasser spülen. Kaliumiodid, Natriumthiosulfat und Stärke erfordern keine besonderen Maßnahmen.
+
+Entsorgt wird getrennt nach den Vorgaben des Laborpersonals, etwa für Säuren, Basen und Feststoffe. Kupferhaltige Lösungen und Kupfer(I)-iodid gehören als Schwermetallabfall in den Sammelbehälter und nicht in den Ausguss; wässrige Stärkelösung wird nach Anweisung entsorgt. Es gilt das Verursacherprinzip: Wer Abfall erzeugt, sorgt für seine ordnungsgemäße Entsorgung.
+
+## Literatur
+
+[1] Riedel, Janiak: Anorganische Chemie, 9. Auflage, De Gruyter, Berlin 2015.
+
+[2] Jander, Jahr: Maßanalyse, 18. Auflage, De Gruyter, Berlin 2012.
+
+[3] Mortimer, Müller: Chemie – Basiswissen der Chemie, 12. Auflage, Thieme, Stuttgart 2015.
+
+[4] Holleman, Wiberg: Lehrbuch der Anorganischen Chemie, 103. Auflage, De Gruyter, Berlin 2017.
+
+[5] Harris: Lehrbuch der Quantitativen Analyse, 8. Auflage, Springer Spektrum, Berlin.
+
+[6] Otto: Analytische Chemie, 4. Auflage, Wiley-VCH, Weinheim 2011.
+
+[7] Atkins, de Paula: Physikalische Chemie, 5. Auflage, Wiley-VCH, Weinheim 2013.
+
+[8] Blume: Tipp des Monats, November 2011, Nr. 173, chemieunterricht.de.
+
+===
 Is an electric rocket possible? My most popular reply, revisited
 29 December 2026
 
