@@ -50,16 +50,6 @@
 # Write here...
 #
 # ===
-Temporary X embed test
-1 January 2027
-
-This temporary post tests click-to-load X embeds and will be removed.
-
-[tweet](https://x.com/jack/status/20)
-
-[tweet](https://twitter.com/jack/status/20)
-
-===
 Is an electric rocket possible? My most popular reply, revisited
 29 December 2026
 
