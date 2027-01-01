@@ -9,7 +9,8 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0d100e">
 <script defer src="/pwa.js"></script>
-<style>
+<link rel="stylesheet" href="/header.css"><link rel="stylesheet" href="/footer.css"><link rel="stylesheet" href="/light-mode.css">
+<style>main{padding:110px 22px 60px;text-align:center}body{display:block!important}
   body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d100e;color:#e9eee9;
     font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
   .rk{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:16px;background:#0f6b4f;
@@ -33,5 +34,7 @@
     <a href="/projects.html">Projects · Projekte</a>
   </nav>
 </main>
+<script>function curLang(){try{return localStorage.getItem('lang')||'en'}catch(e){return'en'}}function applyLang(l){try{localStorage.setItem('lang',l)}catch(e){}document.documentElement.lang=l;document.querySelectorAll('[data-en]').forEach(function(el){var v=el.getAttribute('data-'+l);if(v!==null)el.textContent=v});if(window.__rkHeaderLabels)window.__rkHeaderLabels();if(window.__rkFooterLabels)window.__rkFooterLabels();}function toggleLang(){applyLang(curLang()==='de'?'en':'de')}function applyTheme(t){try{localStorage.setItem('theme',t)}catch(e){}document.documentElement.setAttribute('data-theme',t);document.body.classList.toggle('light',t==='light');if(window.__rkHeaderLabels)window.__rkHeaderLabels();}function toggleTheme(){var t='dark';try{t=localStorage.getItem('theme')||'dark'}catch(e){}applyTheme(t==='light'?'dark':'light')}applyLang(curLang());try{applyTheme(localStorage.getItem('theme')||'dark')}catch(e){applyTheme('dark')}</script>
+<script src="/header.js" defer></script><script src="/footer.js" defer></script>
 </body>
 </html>

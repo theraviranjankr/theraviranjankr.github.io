@@ -8,7 +8,8 @@ document.querySelectorAll('nav.site-header [data-en]').forEach(function(el){el.t
 var nav=document.querySelector('nav.site-header');
 if(nav)nav.setAttribute('aria-label',lang==='de'?'Hauptnavigation':'Main');var tb=document.getElementById('themeBtn');if(tb&&['Light','Dark','Hell','Dunkel'].indexOf(tb.textContent.trim())!==-1){var th=localStorage.getItem('theme')||document.documentElement.getAttribute('data-theme')||'dark';tb.textContent=th==='dark'?(lang==='de'?'Hell':'Light'):(lang==='de'?'Dunkel':'Dark');}
 }
-function apply(){
+function systemStyle(){if(document.getElementById('rk-system'))return;var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();var groups={'index.html':['#2fd48c','#0b7a4b'],'blog.html':['#2fd48c','#0b7a4b'],'post.html':['#2fd48c','#0b7a4b'],'impressum.html':['#7dd3fc','#1d4ed8'],'datenschutz.html':['#7dd3fc','#1d4ed8'],'copyright.html':['#7dd3fc','#1d4ed8'],'recommendations.html':['#ff6fa5','#be185d'],'photography.html':['#fbbf24','#b45309'],'projects.html':['#22d3ee','#0369a1'],'now.html':['#2dd4bf','#0f766e'],'notes.html':['#a78bfa','#6d28d9'],'german.html':['#818cf8','#4338ca'],'subscribe.html':['#2fd48c','#0b7a4b']};var acc=groups[page]||(location.pathname.indexOf('/posts/')>-1?groups['blog.html']:['#2fd48c','#0b7a4b']);var s=document.createElement('style');s.id='rk-system';s.textContent='body{--acc:'+acc[0]+'!important}body.light{--acc:'+acc[1]+'!important}main{max-width:1040px!important;margin-left:auto!important;margin-right:auto!important}h1{font-size:clamp(2rem,5vw,2.6rem)!important;line-height:1.15!important}h2{font-size:1.5rem!important;line-height:1.25!important}h3{font-size:1.1rem!important;line-height:1.35!important}.card{border-radius:16px!important}a,button,.btn,.pill,.tag{transition:color .15s ease,background-color .15s ease,border-color .15s ease,transform .15s ease}a:hover,button:hover,.btn:hover,.pill:hover{filter:brightness(1.12)}a:active,button:active,.btn:active,.pill:active,.card:active{transform:scale(.98)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}.site-header a[aria-current="page"],footer a[aria-current="page"]{color:var(--acc)!important;font-weight:800;text-decoration:underline;text-underline-offset:4px}img{max-width:100%;height:auto}table{display:block;max-width:100%;overflow-x:auto}html,body{overflow-x:hidden}body{font-size:16px}@media(max-width:700px){main{padding:96px 16px 48px!important}h1{font-size:2rem!important}.site-header a,.site-header button,.site-header summary,footer a,footer button{min-height:44px;display:inline-flex;align-items:center}footer{padding:20px 16px 32px!important}.card{padding:18px!important}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}';document.head.appendChild(s);}
+  function apply() { systemStyle();
 var old=document.querySelector('nav');
 if(old&&old.classList.contains('site-header'))return;
 var langBtn=document.getElementById('langBtn');
@@ -18,14 +19,14 @@ function active(p){return page===p?' class="active" aria-current="page"':''}
 var nav=document.createElement('nav');
 nav.className='site-header';
 nav.setAttribute('aria-label','Main');
-nav.innerHTML='<a class="brand" href="index.html" aria-label="Raviranjan Kumar - home">RK</a>'
+nav.innerHTML='<a class="brand" href="/index.html" aria-label="Raviranjan Kumar - home">RK</a>'
 +'<div class="hlinks">'
-+'<a href="index.html#about" data-en="About" data-de="Über mich">About</a>'
-+'<a href="projects.html"'+active('projects.html')+' data-en="Projects" data-de="Projekte">Projects</a>'
-+'<a href="index.html#skills" data-en="Skills" data-de="Kenntnisse">Skills</a>'
-+'<a href="index.html#experience" data-en="Experience" data-de="Erfahrung">Experience</a>'
-+'<a href="blog.html"'+(page==='blog.html'||(page==='post.html'||location.pathname.indexOf('/posts/')!==-1)?' class="active" aria-current="page"':'')+'>Journal</a>'
-+'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>' + '<details class="hmore"><summary class="' + (['now.html','notes.html','german.html','photography.html','impressum.html','datenschutz.html','recommendations.html','subscribe.html'].indexOf(page)>-1?'active':'') + '" data-en="More" data-de="Mehr">More</summary><div class="hmenu"><a href="now.html"'+active('now.html')+' data-en="Now" data-de="Jetzt">Now</a><a href="notes.html"'+active('notes.html')+' data-en="Notes" data-de="Notizen">Notes</a><a href="german.html"'+active('german.html')+' data-en="German Hub" data-de="Deutsch-Hub">German Hub</a><a href="photography.html"'+active('photography.html')+' data-en="Photography" data-de="Fotografie">Photography</a><a href="recommendations.html"'+active('recommendations.html')+' data-en="My Recommendations" data-de="Meine Empfehlungen">My Recommendations</a></div></details>'
++'<a href="/index.html"'+active('index.html')+' data-en="Home" data-de="Startseite">Home</a>'
++'<a href="/projects.html"'+active('projects.html')+' data-en="Projects" data-de="Projekte">Projects</a>'
++'<a href="/photography.html"'+active('photography.html')+' data-en="Photography" data-de="Fotografie">Photography</a>'
++'<a href="/recommendations.html"'+active('recommendations.html')+' data-en="Recommendations" data-de="Empfehlungen">Recommendations</a>'
++'<a href="/blog.html"'+(page==='blog.html'||(page==='post.html'||location.pathname.indexOf('/posts/')!==-1)?' class="active" aria-current="page"':'')+'>Journal</a>'
+'<details class="hmore"><summary class="' + (['now.html','notes.html','german.html','photography.html','impressum.html','datenschutz.html','recommendations.html','subscribe.html'].indexOf(page)>-1?'active':'') + '" data-en="More" data-de="Mehr">More</summary><div class="hmenu"><a href="/now.html"'+active('now.html')+' data-en="Now" data-de="Jetzt">Now</a><a href="/notes.html"'+active('notes.html')+' data-en="Notes" data-de="Notizen">Notes</a><a href="/german.html"'+active('german.html')+' data-en="German Hub" data-de="Deutsch-Hub">German Hub</a><a href="/subscribe.html"'+active('subscribe.html')+' data-en="Subscribe" data-de="Abonnieren">Subscribe</a></div></details>'
 +'</div><div class="htoggles"></div>';
 if(old){old.parentNode.replaceChild(nav,old);}else{document.body.insertBefore(nav,document.body.firstChild);}
 var box=nav.querySelector('.htoggles');document.addEventListener('click',function(e){var d=nav.querySelector('.hmore');if(d&&d.open&&!d.contains(e.target))d.open=false;});document.addEventListener('keydown',function(e){var d=nav.querySelector('.hmore');if(e.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus();}});
@@ -127,19 +128,19 @@ var page=location.pathname.split('/').pop()||'index.html';
 function active(p){return page===p?' class="active" aria-current="page"':'';}
 nav.classList.add('site-header');
 nav.setAttribute('aria-label','Main');
-nav.innerHTML='<a class="brand" href="index.html" aria-label="Raviranjan Kumar - home">RK</a>'
+nav.innerHTML='<a class="brand" href="/index.html" aria-label="Raviranjan Kumar - home">RK</a>'
 +'<div class="hlinks" id="siteNavLinks">'
-+'<a href="index.html#about" data-en="About" data-de="Über mich">About</a>'
-+'<a href="projects.html"'+active('projects.html')+' data-en="Projects" data-de="Projekte">Projects</a>'
-+'<a href="index.html#skills" data-en="Skills" data-de="Kenntnisse">Skills</a>'
-+'<a href="index.html#experience" data-en="Experience" data-de="Erfahrung">Experience</a>'
-+'<a href="blog.html"'+active('blog.html')+'>Journal</a>'
-+'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>'
++'<a href="/index.html"'+active('index.html')+' data-en="Home" data-de="Startseite">Home</a>'
++'<a href="/projects.html"'+active('projects.html')+' data-en="Projects" data-de="Projekte">Projects</a>'
++'<a href="/photography.html"'+active('photography.html')+' data-en="Photography" data-de="Fotografie">Photography</a>'
++'<a href="/recommendations.html"'+active('recommendations.html')+' data-en="Recommendations" data-de="Empfehlungen">Recommendations</a>'
++'<a href="/blog.html"'+active('blog.html')+' data-en="Journal" data-de="Journal">Journal</a>'
+
 +'<details class="hmore"><summary class="'+(['now.html','notes.html','german.html','photography.html','impressum.html','datenschutz.html','recommendations.html','subscribe.html'].indexOf(page)>-1?'active':'')+'" data-en="More" data-de="Mehr">More</summary><div class="hmenu">'
-+'<a href="now.html"'+active('now.html')+' data-en="Now" data-de="Jetzt">Now</a>'
-+'<a href="notes.html"'+active('notes.html')+' data-en="Notes" data-de="Notizen">Notes</a>'
-+'<a href="german.html"'+active('german.html')+' data-en="German Hub" data-de="Deutsch-Hub">German Hub</a>'
-+'<a href="photography.html"'+active('photography.html')+' data-en="Photography" data-de="Fotografie">Photography</a>'
++'<a href="/now.html"'+active('now.html')+' data-en="Now" data-de="Jetzt">Now</a>'
++'<a href="/notes.html"'+active('notes.html')+' data-en="Notes" data-de="Notizen">Notes</a>'
++'<a href="/german.html"'+active('german.html')+' data-en="German Hub" data-de="Deutsch-Hub">German Hub</a>'
++'<a href="/subscribe.html"'+active('subscribe.html')+' data-en="Subscribe" data-de="Abonnieren">Subscribe</a>'
 +'</div></details></div><div class="htoggles"></div>';
 var box=nav.querySelector('.htoggles');
 if(langBtn)box.appendChild(langBtn);

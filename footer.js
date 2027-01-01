@@ -23,21 +23,21 @@ var html='<footer>'
   +'<a class="icon-btn" href="https://orcid.org/0009-0002-1356-6516" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">iD</text></svg></a>'
   +'</div>'
 +'<nav class="qlinks" aria-label="Footer">'
-+'<a href="index.html#about" data-en="About" data-de="Über mich">About</a>'
-+'<a href="projects.html" data-en="Projects" data-de="Projekte">Projects</a>'
-+'<a href="index.html#popularx" data-en="Popular on X" data-de="Beliebt auf X">Popular on X</a>'
-+'<a href="blog.html">Journal</a>'
-+'<a href="now.html" data-en="Now" data-de="Jetzt">Now</a>'
-+'<a href="notes.html" data-en="Notes" data-de="Notizen">Notes</a>'
-+'<a href="german.html" data-en="German Hub" data-de="Deutsch-Hub">German Hub</a>'
-+'<a href="photography.html" data-en="Photography" data-de="Fotografie">Photography</a>'
-+'<a href="recommendations.html" data-en="My Recommendations" data-de="Meine Empfehlungen">My Recommendations</a>'
-+'<a href="subscribe.html">RSS</a>'
-+'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>'
-+'<a href="cv.pdf" data-en="CV (PDF)" data-de="Lebenslauf (PDF)">CV (PDF)</a>'
++'<a href="/index.html#about" data-en="About" data-de="Über mich">About</a>'
++'<a href="/projects.html" data-en="Projects" data-de="Projekte">Projects</a>'
++'<a href="/index.html#popularx" data-en="Popular on X" data-de="Beliebt auf X">Popular on X</a>'
++'<a href="/blog.html">Journal</a>'
++'<a href="/now.html" data-en="Now" data-de="Jetzt">Now</a>'
++'<a href="/notes.html" data-en="Notes" data-de="Notizen">Notes</a>'
++'<a href="/german.html" data-en="German Hub" data-de="Deutsch-Hub">German Hub</a>'
++'<a href="/photography.html" data-en="Photography" data-de="Fotografie">Photography</a>'
++'<a href="/recommendations.html" data-en="My Recommendations" data-de="Meine Empfehlungen">My Recommendations</a>'
++'<a href="/subscribe.html">RSS</a>'
++'<a href="/index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>'
++'<a href="/cv.pdf" data-en="CV (PDF)" data-de="Lebenslauf (PDF)">CV (PDF)</a>'
 +'</nav>'
 +'<div class="visitor-counter" aria-live="polite" title="Unique visitors are counted once per browser; online now is an estimate from the last 5 minutes"><span data-en="Visitors" data-de="Besucher">Visitors</span> <strong id="visitorTotal">–</strong><span class="vc-sep" aria-hidden="true">·</span><span data-en="Views" data-de="Aufrufe">Views</span> <strong id="visitorViews">–</strong><span class="vc-sep" aria-hidden="true">·</span><span class="live-dot" aria-hidden="true"></span><span data-en="Online now" data-de="Jetzt online">Online now</span> <strong id="visitorLive">–</strong></div>'
-+'<div>\u00a9 '+(new Date().getFullYear())+' RAVIRANJAN KUMAR.&nbsp;<span data-en="All rights reserved." data-de="Alle Rechte vorbehalten.">All rights reserved.</span> \u00b7 <a href="#" style="color:var(--mut)" data-en="Back to top \u2191" data-de="Nach oben \u2191">Back to top \u2191</a></div>'
++'<div>\u00a9 '+(new Date().getFullYear())+' RAVIRANJAN KUMAR.&nbsp;<span data-en="All rights reserved." data-de="Alle Rechte vorbehalten.">All rights reserved.</span> \u00b7 <a href="/#" style="color:var(--mut)" data-en="Back to top \u2191" data-de="Nach oben \u2191">Back to top \u2191</a></div>'
 +'</footer>';
 function labels(){
 var lang=localStorage.getItem('lang')||'en';
@@ -45,17 +45,17 @@ document.querySelectorAll('footer [data-en]').forEach(function(el){el.textConten
 var q=document.querySelector('footer .qlinks');
 if(q)q.setAttribute('aria-label',lang==='de'?'Fußzeilen-Navigation':'Footer');
 }
-function apply(){
+function apply(){if(!document.querySelector('script[src$="pwa.js"]')){var ps=document.createElement('script');ps.src='/pwa.js';ps.defer=true;document.body.appendChild(ps);}
 var old=document.querySelector('footer');
 if(old){old.outerHTML=html}else{document.body.insertAdjacentHTML('beforeend',html)}
 var page=location.pathname.split('/').pop()||'index.html';
-document.querySelectorAll('footer .qlinks a').forEach(function(a){if(a.getAttribute('href')===page)a.setAttribute('aria-current','page')});
+document.querySelectorAll('footer .qlinks a').forEach(function(a){if(a.getAttribute('href')==='/'+page||a.getAttribute('href')===page)a.setAttribute('aria-current','page')});
 labels();
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',apply)}else{apply()}
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='langBtn'){setTimeout(labels,60)}});
 })();
-(function(){function legal(){var q=document.querySelector('footer .qlinks');if(!q||q.querySelector('a[href="impressum.html"]'))return;q.insertAdjacentHTML('beforeend','<a href="impressum.html" data-en="Legal Notice" data-de="Impressum">Legal Notice</a><a href="datenschutz.html" data-en="Privacy Policy" data-de="Datenschutz">Privacy Policy</a><a href="copyright.html" data-en="Copyright" data-de="Urheberrecht">Copyright</a>');var lang=localStorage.getItem('lang')||'en';q.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)})}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',legal)}else{legal()}})();
+(function(){function legal(){var q=document.querySelector('footer .qlinks');if(!q||q.querySelector('a[href="/impressum.html"]'))return;q.insertAdjacentHTML('beforeend','<a href="/impressum.html" data-en="Legal Notice" data-de="Impressum">Legal Notice</a><a href="/datenschutz.html" data-en="Privacy Policy" data-de="Datenschutz">Privacy Policy</a><a href="/copyright.html" data-en="Copyright" data-de="Urheberrecht">Copyright</a>');var lang=localStorage.getItem('lang')||'en';q.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)})}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',legal)}else{legal()}})();
 /* Visitor counter (Abacus, no account, no cookies). Unique = once per browser via localStorage; online now = heartbeat estimate for the current 5-minute bucket, refreshed every 30s. Respects Do Not Track and localhost. */
 (function(){
 function counter(){

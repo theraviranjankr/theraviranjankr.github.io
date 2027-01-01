@@ -64,6 +64,17 @@ a:hover{text-decoration:underline}
 </ul>
 
 <p style="margin-top:1.8rem"><a href="projects.html" data-en="Projects" data-de="Projekte">Projects</a> · <a href="now.html" data-en="Now" data-de="Jetzt">Now</a> · <a href="notes.html" data-en="Notes" data-de="Notizen">Notes</a> · <a href="blog.html" data-en="Journal" data-de="Journal">Journal</a></p>
+<section aria-labelledby="tgTitle" style="margin-top:44px">
+<h2 id="tgTitle" data-en="Telegram channels" data-de="Telegram-Kanäle">Telegram channels</h2>
+<p data-en="Latest posts from my two Telegram channels, side by side. Nothing is loaded from Telegram until you click load." data-de="Aktuelle Beiträge aus meinen beiden Telegram-Kanälen, nebeneinander. Von Telegram wird nichts geladen, bis du auf Laden klickst.">Latest posts from my two Telegram channels, side by side. Nothing is loaded from Telegram until you click load.</p>
+<button id="tgLoad" type="button" style="min-height:44px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer" data-en="Load Telegram posts" data-de="Telegram-Beiträge laden">Load Telegram posts</button>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px">
+<div class="card" style="padding:18px"><h3 data-en="German Notes A1-B2" data-de="German Notes A1-B2">German Notes A1-B2</h3><p>@theraviranjankr1</p><div class="tg-slot" data-src="https://t.me/s/theraviranjankr1"></div><p><a href="https://t.me/theraviranjankr1" target="_blank" rel="noopener" data-en="Open channel on Telegram" data-de="Kanal auf Telegram öffnen">Open channel on Telegram</a></p></div>
+<div class="card" style="padding:18px"><h3 data-en="Aufnahmeprüfung (ANP) &amp; FSP" data-de="Aufnahmeprüfung (ANP) &amp; FSP">Aufnahmeprüfung (ANP) &amp; FSP</h3><p>@aufnahmeprufung</p><div class="tg-slot" data-src="https://t.me/s/aufnahmeprufung"></div><p><a href="https://t.me/aufnahmeprufung" target="_blank" rel="noopener" data-en="Open channel on Telegram" data-de="Kanal auf Telegram öffnen">Open channel on Telegram</a></p></div>
+</div>
+<p style="font-size:.9rem" data-en="Privacy: after clicking load, your browser connects directly to telegram.org / t.me and Telegram may set cookies. See the privacy policy." data-de="Datenschutz: Nach dem Klick auf Laden verbindet sich dein Browser direkt mit telegram.org / t.me und Telegram kann Cookies setzen. Siehe Datenschutzerklärung.">Privacy: after clicking load, your browser connects directly to telegram.org / t.me and Telegram may set cookies. See the privacy policy.</p>
+</section>
+<script>document.getElementById('tgLoad').addEventListener('click',function(){document.querySelectorAll('.tg-slot').forEach(function(slot){if(slot.dataset.loaded)return;slot.dataset.loaded='1';var f=document.createElement('iframe');f.src=slot.dataset.src;f.title='Telegram channel preview';f.loading='lazy';f.style.cssText='width:100%;height:560px;border:1px solid var(--line);border-radius:12px;background:#fff';slot.appendChild(f);});this.disabled=true;});</script>
 </main>
 <script>
 function applyTheme(t){document.documentElement.dataset.theme=t;document.body.classList.toggle('light',t==='light');try{localStorage.setItem('theme',t)}catch(e){}}

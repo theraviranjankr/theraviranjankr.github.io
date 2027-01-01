@@ -1,6 +1,6 @@
 # My Recommendations - editable data for recommendations.html
 # How to edit: add, remove or change one line per recommendation, then commit.
-# Format: Title | Creator / year | Official link | English note | German note | Tag
+# Format: Title | Creator / year | Official link | English note | German note | Tag | Affiliate (optional: affiliate/referral/yes marks the link sponsored with a badge; leave empty for plain links)
 # Section headers look like [Movies|Filme]. Lines starting with # are ignored.
 # Starter picks: replace these with personal favourites over time.
 
@@ -10,12 +10,14 @@ Arrival | Denis Villeneuve, 2016 | https://www.paramount.com/movies/arrival | A 
 The Martian | Ridley Scott, 2015 | https://www.20thcenturystudios.com/movies/the-martian | Botany, engineering and calm problem-solving on Mars. | Botanik, Ingenieurskunst und ruhiges Problemlösen auf dem Mars. | Space
 
 [Books|Bücher]
+The Power of Your Subconscious Mind | Joseph Murphy | https://www.goodreads.com/book/show/68984.The_Power_of_Your_Subconscious_Mind | A personal pick on how beliefs and the subconscious mind shape habits, confidence and everyday life. | Eine persönliche Empfehlung darüber, wie Überzeugungen und das Unterbewusstsein Gewohnheiten, Selbstvertrauen und den Alltag prägen. | Personal pick
 Surely You're Joking, Mr. Feynman! | Richard P. Feynman | https://wwnorton.com/books/9780393355628 | Curiosity, humour and a physicist who loved figuring things out. | Neugier, Humor und ein Physiker, der liebend gern Dinge herausfand. | Physics
 A Brief History of Time | Stephen Hawking | https://www.hawking.org.uk/ | Big questions about the universe, explained for non-specialists. | Große Fragen über das Universum, erklärt für Nicht-Spezialisten. | Cosmology
 Fluent Forever | Gabriel Wyner | https://fluent-forever.com/ | A practical system for learning languages with spaced repetition. | Ein praktisches System zum Sprachenlernen mit verteiltem Wiederholen. | German
 The Design of Everyday Things | Don Norman | https://jnd.org/ | Why good design feels obvious - and bad design confuses everyone. | Warum gutes Design sich selbst erklärt - und schlechtes alle verwirrt. | Design
 
 [Websites|Webseiten]
+vhb - Virtuelle Hochschule Bayern | Virtuelle Hochschule Bayern | https://www.vhb.org/ | Online courses from Bavarian universities - many free for students in Bavaria, from languages to computer science. | Online-Kurse bayerischer Hochschulen - viele für Studierende in Bayern kostenlos, von Sprachen bis Informatik. | Learning
 DW Learn German | Deutsche Welle | https://www.dw.com/en/learn-german/s-2469 | Free German courses and exercises for every level. | Kostenlose Deutschkurse und Übungen für jedes Niveau. | German
 TryHackMe | TryHackMe | https://tryhackme.com/ | Hands-on cybersecurity rooms, from beginner to advanced. | Praktische Cybersecurity-Räume, von Anfänger bis Fortgeschritten. | Cybersecurity
 MIT OpenCourseWare | MIT | https://ocw.mit.edu/ | Free course materials from MIT, including physics and computer science. | Kostenlose Kursmaterialien vom MIT, darunter Physik und Informatik. | Learning
