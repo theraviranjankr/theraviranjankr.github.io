@@ -59,7 +59,7 @@ footer{text-align:center;color:var(--mut);padding:28px 22px 40px;border-top:1px 
 <a class="btn ghost" href="https://letterboxd.com/theraviranjankr/lists/" target="_blank" rel="noopener" data-en="Open lists" data-de="Listen öffnen">Open lists</a>
 <button class="btn ghost" id="lbLoad" type="button" data-en="Load recent Letterboxd activity" data-de="Aktuelle Letterboxd-Aktivität laden">Load recent Letterboxd activity</button>
 </div>
-<p class="privacy" data-en="Privacy: nothing is loaded from Letterboxd until you click the load button. Then your browser fetches the public RSS feed directly from letterboxd.com." data-de="Datenschutz: Von Letterboxd wird nichts geladen, bis du auf den Lade-Button klickst. Dann lädt dein Browser den öffentlichen RSS-Feed direkt von letterboxd.com.">Privacy: nothing is loaded from Letterboxd until you click the load button. Then your browser fetches the public RSS feed directly from letterboxd.com.</p>
+<p class="privacy" data-en="Privacy: nothing is loaded from Letterboxd until you click the load button. Then your browser loads recent films from this site, updated daily from the public Letterboxd RSS feed." data-de="Datenschutz: Von Letterboxd wird nichts geladen, bis du auf den Lade-Button klickst. Dann lädt dein Browser den öffentlichen RSS-Feed direkt von letterboxd.com.">Privacy: nothing is loaded from Letterboxd until you click the load button. Then your browser loads recent films from this site, updated daily from the public Letterboxd RSS feed.</p>
 <div id="lbResults" aria-live="polite"></div>
 </section>
 <section class="letterboxd" aria-labelledby="grTitle">
@@ -113,5 +113,6 @@ try{applyTheme(localStorage.getItem('theme')||'dark')}catch(e){applyTheme('dark'
 <script src="header.js" defer></script>
 <script src="footer.js" defer></script>
 <script src="pwa.js" defer></script>
+<script>(function(){var old=document.getElementById('lbLoad');if(!old)return;var btn=old.cloneNode(true);old.parentNode.replaceChild(btn,old);btn.addEventListener('click',function(){var box=document.getElementById('lbResults');var de=(localStorage.getItem('lang')==='de');box.innerHTML='<p>'+(de?'Lädt aktuelle Filme...':'Loading recent films...')+'</p>';fetch('/data/letterboxd.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){var items=d.items||[];box.innerHTML=items.length?'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px">'+items.map(function(it){return '<article class="card" style="text-align:center">'+(it.poster?'<img src="'+it.poster+'" alt="" loading="lazy" style="width:100%;height:auto;border-radius:10px">':'')+'<p><a href="'+it.link+'" target="_blank" rel="noopener">'+it.title.replace(/</g,'&lt;')+'</a>'+(it.rating?'<br>★ '+it.rating:'')+'<br><small>'+(it.date||'')+'</small></p></article>'}).join('')+'</div>':'<p>'+(de?'Noch keine Filme. Öffne das Profil.':'No films yet. Open the profile.')+'</p>';}).catch(function(){box.innerHTML='<p>'+(de?'Aktuelle Filme werden bald aktualisiert. Öffne das Profil.':'Recent films will update soon. Open the profile.')+'</p>';});});})();</script>
 </body>
 </html>
