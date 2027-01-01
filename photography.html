@@ -108,7 +108,7 @@ function render(){
 var gallery=document.getElementById('gallery');
 var empty=document.getElementById('emptyState');
 empty.hidden=photos.length>0;
-var perPage=40,pages=Math.max(1,Math.ceil(photos.length/perPage));
+var perPage=30,pages=Math.max(1,Math.ceil(photos.length/perPage));
 var page=parseInt(new URLSearchParams(location.search).get('page')||'1',10);if(!(page>=1))page=1;if(page>pages)page=pages;
 var start=(page-1)*perPage;
 gallery.innerHTML=photos.slice(start,start+perPage).map(function(p,j){var i=start+j;
