@@ -117,3 +117,71 @@ label();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/* Side drawer: backdrop, scroll lock, and canonical header for pages with hardcoded nav markup (e.g. photography), which the builder above skips. */
+(function(){
+function canonical(nav){
+if(!nav||nav.querySelector('.hlinks'))return nav;
+var langBtn=document.getElementById('langBtn');
+var themeBtn=document.getElementById('themeBtn');
+var page=location.pathname.split('/').pop()||'index.html';
+function active(p){return page===p?' class="active" aria-current="page"':'';}
+nav.classList.add('site-header');
+nav.setAttribute('aria-label','Main');
+nav.innerHTML='<a class="brand" href="index.html" aria-label="Raviranjan Kumar - home">RK</a>'
++'<div class="hlinks" id="siteNavLinks">'
++'<a href="index.html#about" data-en="About" data-de="Über mich">About</a>'
++'<a href="projects.html"'+active('projects.html')+' data-en="Projects" data-de="Projekte">Projects</a>'
++'<a href="index.html#skills" data-en="Skills" data-de="Kenntnisse">Skills</a>'
++'<a href="index.html#experience" data-en="Experience" data-de="Erfahrung">Experience</a>'
++'<a href="blog.html"'+active('blog.html')+'>Blog</a>'
++'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>'
++'<details class="hmore"><summary class="'+(['now.html','notes.html','german.html','photography.html','impressum.html','datenschutz.html','subscribe.html'].indexOf(page)>-1?'active':'')+'" data-en="More" data-de="Mehr">More</summary><div class="hmenu">'
++'<a href="now.html"'+active('now.html')+' data-en="Now" data-de="Jetzt">Now</a>'
++'<a href="notes.html"'+active('notes.html')+' data-en="Notes" data-de="Notizen">Notes</a>'
++'<a href="german.html"'+active('german.html')+' data-en="German Hub" data-de="Deutsch-Hub">German Hub</a>'
++'<a href="photography.html"'+active('photography.html')+' data-en="Photography" data-de="Fotografie">Photography</a>'
++'</div></details></div><div class="htoggles"></div>';
+var box=nav.querySelector('.htoggles');
+if(langBtn)box.appendChild(langBtn);
+if(themeBtn)box.appendChild(themeBtn);
+var lang='en';try{lang=localStorage.getItem('lang')||'en';}catch(e){}
+nav.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang)||el.textContent;});
+if(lang==='de')nav.setAttribute('aria-label','Hauptnavigation');
+var d=nav.querySelector('.hmore');
+document.addEventListener('click',function(e){if(d&&d.open&&!d.contains(e.target))d.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus();}});
+return nav;
+}
+function init(){
+var nav=canonical(document.querySelector('nav.site-header')||document.querySelector('body>nav'));
+if(!nav)return;
+var links=nav.querySelector('.hlinks');
+if(!links)return;
+if(!links.id)links.id='siteNavLinks';
+var backdrop=document.querySelector('.hbackdrop');
+if(!backdrop){backdrop=document.createElement('div');backdrop.className='hbackdrop';backdrop.setAttribute('aria-hidden','true');document.body.appendChild(backdrop);}
+function sync(){document.body.classList.toggle('menu-locked',nav.classList.contains('menu-open'));}
+new MutationObserver(sync).observe(nav,{attributes:true,attributeFilter:['class']});
+sync();
+backdrop.addEventListener('click',function(){nav.classList.remove('menu-open');var b=nav.querySelector('.hburger');if(b){b.setAttribute('aria-expanded','false');b.focus();}});
+if(nav.querySelector('.hburger'))return;
+var btn=document.createElement('button');
+btn.type='button';btn.className='hburger';
+btn.setAttribute('aria-expanded','false');
+btn.setAttribute('aria-controls',links.id);
+btn.innerHTML='<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
+function label(){var de=false;try{de=(localStorage.getItem('lang')||document.documentElement.lang||'en')==='de';}catch(e){}var open=nav.classList.contains('menu-open');btn.setAttribute('aria-label',de?(open?'Menü schließen':'Menü öffnen'):(open?'Close menu':'Open menu'));}
+function setOpen(open){nav.classList.toggle('menu-open',open);btn.setAttribute('aria-expanded',open?'true':'false');label();}
+btn.addEventListener('click',function(){setOpen(!nav.classList.contains('menu-open'));});
+document.addEventListener('click',function(e){if(nav.classList.contains('menu-open')&&!nav.contains(e.target))setOpen(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('menu-open')){setOpen(false);btn.focus();}});
+links.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>640&&nav.classList.contains('menu-open'))setOpen(false);});
+var langBtn=document.getElementById('langBtn');
+if(langBtn)langBtn.addEventListener('click',function(){setTimeout(label,0);});
+nav.appendChild(btn);
+nav.classList.add('has-burger');
+label();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
