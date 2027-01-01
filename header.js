@@ -25,10 +25,10 @@ nav.innerHTML='<a class="brand" href="index.html" aria-label="Raviranjan Kumar -
 +'<a href="index.html#skills" data-en="Skills" data-de="Kenntnisse">Skills</a>'
 +'<a href="index.html#experience" data-en="Experience" data-de="Erfahrung">Experience</a>'
 +'<a href="blog.html"'+(page==='blog.html'||(page==='post.html'||location.pathname.indexOf('/posts/')!==-1)?' class="active" aria-current="page"':'')+'>Blog</a>'
-+'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>'
++'<a href="index.html#contact" data-en="Contact" data-de="Kontakt">Contact</a>' + '<details class="hmore"><summary data-en="More" data-de="Mehr">More</summary><div class="hmenu"><a href="now.html"'+active('now.html')+' data-en="Now" data-de="Jetzt">Now</a><a href="notes.html"'+active('notes.html')+' data-en="Notes" data-de="Notizen">Notes</a><a href="german.html"'+active('german.html')+' data-en="German Hub" data-de="Deutsch-Hub">German Hub</a><a href="photography.html"'+active('photography.html')+' data-en="Photography" data-de="Fotografie">Photography</a></div></details>'
 +'</div><div class="htoggles"></div>';
 if(old){old.parentNode.replaceChild(nav,old);}else{document.body.insertBefore(nav,document.body.firstChild);}
-var box=nav.querySelector('.htoggles');
+var box=nav.querySelector('.htoggles');document.addEventListener('click',function(e){var d=nav.querySelector('.hmore');if(d&&d.open&&!d.contains(e.target))d.open=false;});document.addEventListener('keydown',function(e){var d=nav.querySelector('.hmore');if(e.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus();}});
 if(!langBtn){
   langBtn=document.createElement('button');
   langBtn.id='langBtn';
