@@ -32,7 +32,7 @@ jobs:
           from datetime import datetime, timezone, date
           BASE = 'https://theraviranjankr.github.io'
           from zoneinfo import ZoneInfo
-        today = datetime.now(ZoneInfo('Europe/Berlin')).date().isoformat()
+            today = datetime.now(ZoneInfo('Europe/Berlin')).date().isoformat()
           def slugify(s):
               s = s.lower()
               for a, b in [('ä','ae'),('ö','oe'),('ü','ue'),('ß','ss')]:
@@ -41,8 +41,8 @@ jobs:
               return s or 'post'
           def parse_date(s):
               s = s.strip()
-            for de, en in [('Januar','January'),('Februar','February'),('März','March'),('Mai','May'),('Juni','June'),('Juli','July'),('Oktober','October'),('Dezember','December')]:
-                s = s.replace(de, en)
+                for de, en in [('Januar','January'),('Februar','February'),('März','March'),('Mai','May'),('Juni','June'),('Juli','July'),('Oktober','October'),('Dezember','December')]:
+                    s = s.replace(de, en)
               for fmt in ('%Y-%m-%d', '%d %B %Y', '%d.%m.%Y', '%d %b %Y'):
                   try:
                       return datetime.strptime(s, fmt).date()
@@ -99,23 +99,23 @@ jobs:
               if len(lines) < 3:
                   continue
               title, datestr = lines[0].strip(), lines[1].strip()
-              meta = {'tags': [], 'draft': False, 'sticky': False, 'private': False, 'password': '', 'author': 'Raviranjan Kumar'}
-            idx = 2
-            while idx < len(lines):
-                m = re.match(r'^(Tags|Draft|Sticky|Author|Private|Password):\s*(.*)$', lines[idx].strip(), re.I)
-                if not m:
+                meta = {'tags': [], 'draft': False, 'sticky': False, 'private': False, 'password': '', 'author': 'Raviranjan Kumar'}
+              idx = 2
+              while idx < len(lines):
+                  m = re.match(r'^(Tags|Draft|Sticky|Author|Private|Password):\s*(.*)$', lines[idx].strip(), re.I)
+                  if not m:
                     break
-                key, val = m.group(1).lower(), m.group(2).strip()
-                if key == 'tags':
-                    meta['tags'] = [x.strip().strip('"<>') for x in val.split(',') if x.strip()]
-                elif key == 'author':
-                    meta['author'] = val or meta['author']
-                elif key == 'password':
-                    meta['password'] = val
+                  key, val = m.group(1).lower(), m.group(2).strip()
+                  if key == 'tags':
+                      meta['tags'] = [x.strip().strip('"<>') for x in val.split(',') if x.strip()]
+                  elif key == 'author':
+                      meta['author'] = val or meta['author']
+                  elif key == 'password':
+                      meta['password'] = val
                 else:
-                    meta[key] = val.lower() in ('yes', 'true', 'ja', '1')
-                idx += 1
-            paras = clean_paras(lines[idx:])
+                      meta[key] = val.lower() in ('yes', 'true', 'ja', '1')
+                  idx += 1
+              paras = clean_paras(lines[idx:])
               slug = slugify(title)
               if slug in seen:
                   seen[slug] += 1
@@ -123,13 +123,13 @@ jobs:
               else:
                   seen[slug] = 1
               posts.append({'title': title, 'date': parse_date(datestr), 'paras': paras, 'slug': slug, **meta})
-          # Draft/private/password posts are never listed or generated.
-        # Future (scheduled) posts get a static page (generic meta) so the
-        # client-side date check can reveal them on the date without a
-        # rebuild, but they stay out of sitemap/feed until the daily run.
-        static_posts = [p for p in posts if not p['draft'] and not p['private'] and not p['password']]
-        posts = [p for p in static_posts if p['date'].isoformat() <= today]
-        print('posts:', [(p['slug'], str(p['date'])) for p in posts])
+            # Draft/private/password posts are never listed or generated.
+          # Future (scheduled) posts get a static page (generic meta) so the
+          # client-side date check can reveal them on the date without a
+          # rebuild, but they stay out of sitemap/feed until the daily run.
+          static_posts = [p for p in posts if not p['draft'] and not p['private'] and not p['password']]
+          posts = [p for p in static_posts if p['date'].isoformat() <= today]
+          print('posts:', [(p['slug'], str(p['date'])) for p in posts])
           # ---- sitemap.xml ----
           entries = [(BASE + '/', today, 'weekly', '1.0'),
                      (BASE + '/index.html', today, 'weekly', '0.9'),
@@ -159,7 +159,7 @@ jobs:
               if len(excerpt) > 300:
                   excerpt = excerpt[:297].rsplit(' ', 1)[0] + '…'
               pub = datetime(p['date'].year, p['date'].month, p['date'].day, 12, 0, tzinfo=timezone.utc).strftime('%a, %d %b %Y %H:%M:%S GMT')
-              cats = ''.join('      <category>' + html.escape(x) + '</category>\n' for x in p['tags'])
+                cats = ''.join('      <category>' + html.escape(x) + '</category>\n' for x in p['tags'])
             items.append('    <item>\n'
                   + '      <title>' + html.escape(p['title']) + '</title>\n'
                   + '      <link>' + html.escape(link) + '</link>\n'
