@@ -158,9 +158,9 @@ jobs:
               excerpt = p['paras'][0] if p['paras'] else ''
               if len(excerpt) > 300:
                   excerpt = excerpt[:297].rsplit(' ', 1)[0] + '…'
-              pub = datetime(p['date'].year, p['date'].month, p['date'].day, 12, 0, tzinfo=timezone.utc).strftime('%a, %d %b %Y %H:%M:%S GMT')
+                pub = datetime(p['date'].year, p['date'].month, p['date'].day, 12, 0, tzinfo=timezone.utc).strftime('%a, %d %b %Y %H:%M:%S GMT')
                 cats = ''.join('      <category>' + html.escape(x) + '</category>\n' for x in p['tags'])
-            items.append('    <item>\n'
+                items.append('    <item>\n'
                   + '      <title>' + html.escape(p['title']) + '</title>\n'
                   + '      <link>' + html.escape(link) + '</link>\n'
                   + '      <guid isPermaLink="true">' + html.escape(link) + '</guid>\n'
