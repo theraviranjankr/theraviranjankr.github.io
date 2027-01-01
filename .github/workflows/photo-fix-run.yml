@@ -11,7 +11,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Install libheif
-        run: sudo apt-get update && sudo apt-get install -y libheif-examples
+        run: sudo apt-get update && sudo apt-get install -y libheif-examples libheif-plugin-libde265 libheif-plugin-aomdec libheif-plugin-x265
       - name: Restore rename convert
         shell: bash
         run: |
