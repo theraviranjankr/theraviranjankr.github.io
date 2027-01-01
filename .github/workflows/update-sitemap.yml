@@ -71,10 +71,10 @@ jobs:
                   t = l.strip()
                   if t.startswith('```'):
                       fence = not fence
-                  continue
+                      continue
                   if fence:
                       out.append(l)
-                  continue
+                      continue
                   if t == '$$':
                       continue
                   if t.startswith('$$') and t.endswith('$$') and len(t) > 4:
