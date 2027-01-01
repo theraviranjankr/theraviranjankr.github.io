@@ -5,7 +5,7 @@
 # 4. Fully automatic: blog list, article page and sitemap.xml update themselves after you commit.
 #    Google/Bing find the new post via the sitemap and blog links (indexing still takes days).
 #
-# IMAGES, LINKS & VIDEOS — copy-paste into your post text (remove the leading #):
+# IMAGES, LINKS, VIDEOS & X POSTS — copy-paste into your post text (remove the leading #):
 # Image from the web (own line, blank line before/after; caption shows under it, click opens full size):
 # ![Caption text](https://example.com/photo.jpg)
 # Your own uploaded image: first open the images folder in this repo, Add file > Upload files,
@@ -16,6 +16,9 @@
 # YouTube video (own line, blank line before/after; loads only after a visitor clicks it):
 # [video](https://www.youtube.com/watch?v=XXXX)
 # [video](https://youtu.be/XXXX)
+# X/Twitter post (own line, blank line before/after; nothing loads from X
+# until a visitor clicks the button; twitter.com links work too):
+# [tweet](https://x.com/user/status/ID)
 # Do NOT paste raw HTML like <img ...> — it is shown as plain text for safety.
 #
 #
@@ -47,6 +50,16 @@
 # Write here...
 #
 # ===
+Temporary X embed test
+1 January 2027
+
+This temporary post tests click-to-load X embeds and will be removed.
+
+[tweet](https://x.com/jack/status/20)
+
+[tweet](https://twitter.com/jack/status/20)
+
+===
 Is an electric rocket possible? My most popular reply, revisited
 29 December 2026
 

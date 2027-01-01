@@ -76,6 +76,17 @@ html{scroll-behavior:smooth}
 /* Visible keyboard focus on article controls */
 .post-toc a:focus-visible,.code-copy:focus-visible,.font-size-btn:focus-visible,.back-to-top:focus-visible,.prev-next-card:focus-visible,.code-block pre:focus-visible{outline:2px solid var(--acc,#54d9a5);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.back-to-top{transition:none}}
+/* Click-to-load X/Twitter embeds: nothing loads from X before the click. */
+.tweet-card{margin:1.4em 0;padding:18px;border:1px solid var(--line,#2b332e);border-radius:14px;background:var(--card,#171c19)}
+.tweet-card-title{margin:0 0 6px;font-weight:800;color:var(--fg,#e9eee9)}
+.tweet-card-text{margin:0 0 14px;color:var(--mut,#a7b3ab)}
+.tweet-load{font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;border:1px solid var(--line,#2b332e);background:transparent;color:var(--acc,#54d9a5);cursor:pointer}
+.tweet-load:hover:not(:disabled){border-color:var(--acc,#54d9a5)}
+.tweet-load:disabled{opacity:.6;cursor:wait}
+.tweet-load:focus-visible{outline:2px solid var(--acc,#54d9a5);outline-offset:2px}
+.tweet-fallback{margin:12px 0 0;font-size:.92em}
+.tweet-error{margin:12px 0 0;color:#e08a8a}
+.tweet-card .twitter-tweet{margin:0 auto!important}
 /* Print: clean article, no interactive chrome */
 @media print{
 .reading-progress,.back-to-top,.article-tools,.code-copy,.share,.prev-next,.related-posts,#comments,.giscus{display:none!important}

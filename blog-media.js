@@ -122,7 +122,7 @@ var label=(language||'text').toLowerCase();
 return '<div class="code-block"><div class="code-head"><span class="code-lang">'+esc(label)+'</span>'
 +'<button type="button" class="code-copy" aria-label="'+esc(t('Copy code','Code kopieren'))+'">'+esc(t('Copy','Kopieren'))+'</button></div>'
 +'<pre tabindex="0"><code class="language-'+esc(label)+'">'+highlight(code.replace(/\n+$/,''),label)+'</code></pre></div>';}
-function mediaLine(line){
+function mediaLine(line){var tw=line.match(/^\[tweet\]\(https:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/([A-Za-z0-9_]{1,15})\/status\/(\d{1,25})(?:[?#][^)\s]*)?\)$/i);if(tw){var tweetUrl='https://x.com/'+tw[1]+'/status/'+tw[2];return '<div class="tweet-card" data-tweet-url="'+esc(tweetUrl)+'"><p class="tweet-card-title" data-en="Post on X" data-de="Beitrag auf X">'+esc(t('Post on X','Beitrag auf X'))+'</p><p class="tweet-card-text"><span>@'+esc(tw[1])+'</span> · <span data-en="Nothing is loaded from X until you click." data-de="Es wird nichts von X geladen, bis du klickst.">'+esc(t('Nothing is loaded from X until you click.','Es wird nichts von X geladen, bis du klickst.'))+'</span></p><button type="button" class="tweet-load" data-en="Load post from X" data-de="Beitrag von X laden">'+esc(t('Load post from X','Beitrag von X laden'))+'</button><p class="tweet-fallback"><a href="'+esc(tweetUrl)+'" target="_blank" rel="noopener noreferrer" data-en="View on X" data-de="Auf X ansehen">'+esc(t('View on X','Auf X ansehen'))+'</a></p></div>';}
 var img=line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
 if(img)return '<figure class="post-figure">'+imageHtml(img[1],img[2])+(img[1]?'<figcaption>'+esc(img[1])+'</figcaption>':'')+'</figure>';
 var vid=line.match(/^\[video\]\(([^)\s]+)\)$/i);
@@ -201,7 +201,7 @@ return String(body==null?'':body)
 .replace(/\$\$([\s\S]*?)\$\$/g,' $1 ')
 .replace(/^##\s+/gm,'')
 .replace(/!\[([^\]]*)\]\([^)]*\)/g,'$1')
-.replace(/\[video\]\([^)]*\)/gi,' ')
+.replace(/\[(?:video|tweet)\]\([^)]*\)/gi,' ')
 .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
 .replace(/`([^`]+)`/g,'$1')
 .replace(/\\\$/g,'$')
@@ -342,7 +342,7 @@ var next=Math.max(0,Math.min(FONT_STEPS.length-1,fontStep()+(+fontBtn.getAttribu
 try{localStorage.setItem('article-font-step',String(next));}catch(e){}
 applyFontStep();
 return;}
-var facade=ev.target.closest?ev.target.closest('.video-facade'):null;
+var tweetBtn=ev.target.closest?ev.target.closest('.tweet-load'):null;if(tweetBtn){var card=tweetBtn.closest('.tweet-card');if(!card)return;var tweetUrl=card.getAttribute('data-tweet-url');if(!/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d{1,25}$/.test(tweetUrl||''))return;var fallback=card.querySelector('.tweet-fallback');var settled=false;tweetBtn.disabled=true;tweetBtn.textContent=t('Loading…','Lädt…');var quote=document.createElement('blockquote');quote.className='twitter-tweet';quote.setAttribute('data-dnt','true');quote.setAttribute('data-theme',document.body.classList.contains('light')?'light':'dark');var tweetLink=document.createElement('a');tweetLink.href=tweetUrl;tweetLink.textContent=tweetUrl;quote.appendChild(tweetLink);card.insertBefore(quote,fallback);var failTweet=function(){if(settled)return;settled=true;quote.remove();tweetBtn.disabled=false;tweetBtn.textContent=t('Load post from X','Beitrag von X laden');var msg=card.querySelector('.tweet-error');if(!msg){msg=document.createElement('p');msg.className='tweet-error';msg.setAttribute('role','alert');card.insertBefore(msg,fallback);}msg.textContent=t('The X embed could not be loaded. Use the link below.','Die X-Einbettung konnte nicht geladen werden. Nutze den Link unten.');};var createTweet=function(){if(settled)return;if(!window.twttr||!twttr.widgets||!twttr.widgets.load){failTweet();return;}try{var loaded=twttr.widgets.load(card);setTimeout(function(){if(!settled&&!card.querySelector('iframe'))failTweet();},15000);if(loaded&&loaded.then)loaded.then(function(els){if(settled)return;if(els&&els.length){settled=true;tweetBtn.remove();var title=card.querySelector('.tweet-card-title');if(title)title.remove();var text=card.querySelector('.tweet-card-text');if(text)text.remove();var err=card.querySelector('.tweet-error');if(err)err.remove();}else failTweet();}).catch(failTweet);}catch(e){failTweet();}};if(window.twttr&&twttr.widgets)createTweet();else{var existing=document.querySelector('script[src="https://platform.twitter.com/widgets.js"]');if(existing){existing.addEventListener('load',createTweet);existing.addEventListener('error',failTweet);}else{var script=document.createElement('script');script.src='https://platform.twitter.com/widgets.js';script.async=true;script.charset='utf-8';script.onload=createTweet;script.onerror=failTweet;document.head.appendChild(script);}setTimeout(function(){if(!window.twttr||!twttr.widgets)failTweet();},15000);}return;}var facade=ev.target.closest?ev.target.closest('.video-facade'):null;
 if(facade){
 var id=facade.getAttribute('data-youtube-id');
 if(!id||!/^[A-Za-z0-9_-]{6,20}$/.test(id))return;

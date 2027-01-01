@@ -73,7 +73,7 @@ jobs:
                       t = t[2:-2].strip()
                   t = re.sub(r'^##\s+', '', t)
                   t = re.sub(r'!\[([^\]]*)\]\([^)]*\)', r'\1', t)
-                  t = re.sub(r'\[video\]\([^)]*\)', '', t, flags=re.I)
+                  t = re.sub(r'\[(?:video|tweet)\]\([^)]*\)', '', t, flags=re.I)
                   t = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', t)
                   t = re.sub(r'`([^`]+)`', r'\1', t)
                   t = t.replace('\\$', '\u0001')
