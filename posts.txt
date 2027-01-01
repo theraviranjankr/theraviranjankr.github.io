@@ -105,6 +105,74 @@ Hypothese. Der Istwert sollte innerhalb der Messunsicherheit nahe am Sollwert li
 ## Qualitative und quantitative Analyse
 
 Die analytische Chemie beantwortet zwei Fragen: Welche Stoffe sind vorhanden, und wie viel davon? Die qualitative Analyse weist Stoffe nach, zum Beispiel über Nachweisreaktionen mit Farbänderung oder Niederschlag – etwa der tiefblaue Kupfer-Ammin-Komplex. Die quantitative Analyse bestimmt Mengen, zum Beispiel durch Gravimetrie, Titration oder physikalische Messgrößen.
+Nominalstil und Verbalstil: Deutsch klarer und formeller schreiben
+1 January 2027
+Tags: German
+
+Wer auf Deutsch einen formellen Text schreibt, steht oft vor einer stillen Entscheidung: Sage ich es mit einem Verb, das die Handlung lebendig zeigt, oder mit einem Nomen, das sie verdichtet und sachlicher klingen lässt? Der Verbalstil macht Texte klar und persönlich, der Nominalstil wirkt formell und kompakt. Gute Schreiberinnen und Schreiber beherrschen beides und wählen bewusst, statt jeden Satz automatisch in ein schweres Nomen zu verwandeln.
+
+![Verbalstil und Nominalstil zeigen denselben Inhalt mit unterschiedlicher Wirkung](images/nominalstil-verbalstil.svg "Diagramm mit zwei Spalten: links ein verbaler Beispielsatz, rechts seine nominale Form")
+
+## Warum beide Stile wichtig sind
+
+Im Alltag, in E-Mails an Freundinnen und Freunde und in vielen Erklärtexten ist der Verbalstil meist die bessere Wahl. Er zeigt, wer etwas tut, und die Reihenfolge der Ereignisse bleibt leicht nachvollziehbar: *Wir prüfen die Daten, weil Fehler möglich sind.* In Berichten, Anträgen, wissenschaftlichen Texten und amtlichen Schreiben ist dagegen der Nominalstil üblich: *Die Prüfung der Daten erfolgt wegen möglicher Fehler.* Die handelnde Person tritt zurück, der Vorgang selbst steht im Mittelpunkt.
+
+Entscheidend ist nicht, welcher Stil „besser“ ist, sondern welcher zu Textart, Publikum und Aussage passt. Ein zu nominaler Text klingt schnell bürokratisch und schwerfällig. Ein rein verbaler Text kann in einem formellen Zusammenhang dagegen zu umgangssprachlich oder zu persönlich wirken. Die Kunst besteht darin, zuerst klar zu denken und dann nur so viel zu verdichten, wie der Text wirklich braucht.
+
+## Der Unterschied auf einen Blick
+
+| Merkmal | Verbalstil | Nominalstil |
+|---|---|---|
+| Kern des Satzes | ein aussagekräftiges Verb | ein Nomen, oft mit Hilfsverb wie *erfolgen* oder *stattfinden* |
+| Wirkung | klar, lebendig, persönlich | formell, sachlich, kompakt |
+| Handelnde Person | meist sichtbar | oft weggelassen oder nur angedeutet |
+| Typische Textarten | Erzählung, E-Mail, Anleitung, Erklärung | Bericht, Antrag, Wissenschaft, Verwaltung |
+| Beispiel | *Die Stadt baut eine neue Bibliothek, weil viele Menschen sie brauchen.* | *Der Bau einer neuen Bibliothek erfolgt aufgrund des großen Bedarfs.* |
+| Risiko | zu informell oder zu lang | schwer verständlich, viele Genitive und Präpositionen |
+
+Achte auf das Verb im nominalen Satz: *erfolgen*, *stattfinden*, *vornehmen* und *durchführen* tragen kaum eigene Bedeutung. Die eigentliche Information steckt im Nomen davor. Genau deshalb kann ein Satz formell klingen, aber trotzdem wenig sagen.
+
+## So verwandelst du Verben in Nomen
+
+Die häufigste Nominalisierung endet auf **-ung**. Aus *prüfen* wird *die Prüfung*, aus *entscheiden* wird *die Entscheidung*. Auch der Infinitiv kann zum Nomen werden, dann steht fast immer *das* davor: *das Lernen*, *das Schreiben*. Bei Fremdwörtern begegnest du oft Endungen wie **-tion**, **-ität** oder **-enz**.
+
+| Verb | Nomen | Beispiel im Nominalstil |
+|---|---|---|
+| prüfen | die Prüfung | *Die Prüfung der Unterlagen dauert zwei Wochen.* |
+| entscheiden | die Entscheidung | *Die Entscheidung über den Antrag steht noch aus.* |
+| entwickeln | die Entwicklung | *Die Entwicklung neuer Methoden ist ein Ziel des Projekts.* |
+| informieren | die Information | *Die Information der Teilnehmenden erfolgt per E-Mail.* |
+| lernen | das Lernen | *Das Lernen mit Beispielen ist besonders wirksam.* |
+| sich verbessern | die Verbesserung | *Eine Verbesserung der Ergebnisse ist erkennbar.* |
+
+Das Objekt des Verbs wird dabei häufig zum Genitiv oder zu einer Präpositionalgruppe. Aus *Wir untersuchen die Ursachen* wird *die Untersuchung der Ursachen*. Aus *Sie entscheidet über den Antrag* wird *die Entscheidung über den Antrag*. Die Präposition des Verbs bleibt also oft erhalten, deshalb lohnt es sich, Verb und Präposition immer zusammen zu lernen.
+
+## Nebensätze werden zu Präpositionalgruppen
+
+Nominalstil bedeutet nicht nur, Verben in Nomen zu verwandeln. Auch ganze Nebensätze lassen sich verdichten. Aus einer Begründung mit *weil* wird eine Gruppe mit *wegen*, aus einer Zeitangabe mit *nachdem* wird *nach* plus Nomen. Der Satz wird kürzer, aber die Grammatik wird anspruchsvoller, weil viele dieser Präpositionen den Genitiv verlangen.
+
+| Verbal mit Nebensatz | Nominal mit Präposition | Präposition und Kasus |
+|---|---|---|
+| *Weil es stark regnete, fiel das Fest aus.* | *Wegen starken Regens fiel das Fest aus.* | wegen + Genitiv |
+| *Obwohl sie müde war, arbeitete sie weiter.* | *Trotz ihrer Müdigkeit arbeitete sie weiter.* | trotz + Genitiv |
+| *Nachdem wir angekommen waren, begann die Sitzung.* | *Nach unserer Ankunft begann die Sitzung.* | nach + Dativ |
+| *Bevor du den Text abgibst, lies ihn noch einmal.* | *Vor der Abgabe des Textes lies ihn noch einmal.* | vor + Dativ |
+| *Wenn die Temperatur steigt, dehnt sich das Gas aus.* | *Bei steigender Temperatur dehnt sich das Gas aus.* | bei + Dativ |
+| *Damit alle den Plan verstehen, erklären wir ihn.* | *Zur Erklärung des Plans geben wir ein Beispiel.* | zu + Dativ, hier *zur* |
+
+## Redemittel für formelles Schreiben
+
+Einige Wendungen sind im formellen Deutsch besonders nützlich, weil sie eine Funktion klar benennen: begründen, verweisen, zusammenfassen oder einen Vorgang ankündigen. Lerne sie als ganze Bausteine und nicht Wort für Wort.
+
+| Funktion | Redemittel | Beispielsatz |
+|---|---|---|
+| einen Vorgang ankündigen | *die Durchführung von …*, *erfolgen* | *Die Durchführung der Befragung erfolgt im Mai.* |
+| begründen | *aufgrund von …*, *infolge von …* | *Aufgrund der hohen Nachfrage bieten wir einen zweiten Kurs an.* |
+| ein Ziel nennen | *mit dem Ziel …*, *zur Verbesserung von …* | *Zur Verbesserung der Lesbarkeit wurden die Absätze gekürzt.* |
+| auf etwas verweisen | *im Hinblick auf …*, *in Bezug auf …* | *Im Hinblick auf die Kosten ist die zweite Lösung günstiger.* |
+| ein Ergebnis darstellen | *die Auswertung zeigt …*, *es lässt sich feststellen, dass …* | *Die Auswertung der Antworten zeigt eine klare Tendenz.* |
+| zusammenfassen | *zusammenfassend lässt sich sagen …* | *Zusammenfassend lässt sich sagen, dass beide Stile ihre Berechtigung haben.* |
+
 
 Bei einer Titration wird eine Maßlösung bekannter Konzentration bis zum Äquivalenzpunkt zugegeben. Aus dem Stoffmengenverhältnis der Reaktionsgleichung und der Beziehung n = c · V folgt die gesuchte Stoffmenge. Der Umschlagpunkt wird über einen Indikator oder eine Messgröße sichtbar. In diesem Versuch ist Cu²⁺ an seiner blauen Farbe qualitativ erkennbar; quantitativ wird mit Natriumthiosulfat (c = 0,1 mol/L) titriert, und der Äquivalenzpunkt zeigt sich am Verschwinden der blauen Iod-Stärke-Färbung.
 
@@ -124,6 +192,74 @@ Viele Oxidationsmittel lassen sich nicht direkt titrieren. Bei der Substitutions
 
 $$
 2Cu^{2+} + 4I^- \rightarrow 2CuI\downarrow + I_2
+## Häufige Fehler und wie du sie vermeidest
+
+Die meisten Fehler entstehen nicht, weil Lernende zu wenig Nominalstil benutzen, sondern weil sie zu viel davon benutzen. Ein formeller Satz ist nicht automatisch ein guter Satz. Prüfe jeden nominalen Ausdruck: Verstehe ich sofort, wer was tut und warum?
+
+| Fehler | Besser | Warum |
+|---|---|---|
+| *Die Durchführung der Durchführung der Prüfung erfolgt morgen.* | *Die Prüfung findet morgen statt.* | doppelte Nominalisierung ohne zusätzliche Information |
+| *Wegen dem Wetter blieb der Kurs zu Hause.* | *Wegen des Wetters blieb der Kurs zu Hause.* | *wegen* verlangt in formeller Sprache den Genitiv |
+| *Die Entscheidung des Problems war schwer.* | *Die Entscheidung über das Problem war schwer.* | die Präposition *über* gehört zum Nomen *Entscheidung* |
+| *Die Verbesserung der Qualität der Ergebnisse der Arbeit ist wichtig.* | *Die Arbeit soll bessere Ergebnisse liefern.* | zu viele Genitive hintereinander machen den Satz unübersichtlich |
+| *Es erfolgt eine Anmeldung der Teilnehmenden durch die Teilnehmenden.* | *Die Teilnehmenden melden sich an.* | die handelnde Person ist hier wichtig und sollte sichtbar bleiben |
+| *Aufgrund von der Tatsache, dass es regnet …* | *Weil es regnet …* oder *Aufgrund des Regens …* | entweder klar verbal oder kurz nominal, aber nicht beides schwerfällig gemischt |
+
+Ein guter Test ist das laute Lesen. Wenn du bei einem Satz zweimal ansetzen musst, ist er wahrscheinlich zu dicht. Teile ihn dann in zwei Sätze oder ersetze ein Nomen durch ein starkes Verb. Klarheit ist kein Zeichen von einfachem Deutsch, sondern von sicherem Deutsch.
+
+## Wann du lieber verbal schreiben solltest
+
+Verbal schreibst du immer dann, wenn eine Person handeln, eine Reihenfolge klar werden oder eine Anweisung sofort verständlich sein soll. Vergleiche die beiden Versionen:
+
+Nominal und schwerfällig: *Vor der Durchführung der Anmeldung ist die Ausfüllung des Formulars durch die Teilnehmenden erforderlich.*
+
+Verbal und klar: *Bitte füllen Sie das Formular aus, bevor Sie sich anmelden.*
+
+Die zweite Version ist kürzer, freundlicher und trotzdem höflich. Formell bedeutet also nicht, jede Handlung hinter einem Nomen zu verstecken. In einer wissenschaftlichen Arbeit darf dagegen stehen: *Die Auswertung der Daten erfolgte nach der Erhebung.* Hier ist nicht wichtig, welche einzelne Person die Daten ausgewertet hat, sondern der Ablauf der Untersuchung.
+
+## Übung: Formuliere um
+
+Schreibe die Sätze im Nominalstil. Achte auf Artikel, Genitiv und die passende Präposition. Die Lösungen stehen weiter unten, versuche es aber zuerst selbst.
+
+1. Wir analysieren die Ergebnisse, weil sie wichtig sind.
+2. Nachdem die Gäste angekommen waren, begann das Programm.
+3. Obwohl das Wetter schlecht war, fand die Wanderung statt.
+4. Die Lehrerin erklärt die Regel, damit alle sie verstehen.
+5. Wenn die Preise steigen, kaufen die Menschen weniger.
+6. Formuliere nun umgekehrt verbal: *Die Durchführung der Reparatur erfolgt durch eine Fachfirma.*
+
+## Lösungen
+
+1. *Die Analyse der Ergebnisse erfolgt aufgrund ihrer Bedeutung.*
+2. *Nach der Ankunft der Gäste begann das Programm.*
+3. *Trotz des schlechten Wetters fand die Wanderung statt.*
+4. *Die Erklärung der Regel durch die Lehrerin dient dem Verständnis aller.* Auch möglich: *Zur Erklärung der Regel gibt die Lehrerin ein Beispiel.*
+5. *Bei steigenden Preisen kaufen die Menschen weniger.*
+6. *Eine Fachfirma führt die Reparatur durch.* Oder noch klarer: *Eine Fachfirma repariert das Gerät.*
+
+Andere Lösungen können ebenfalls richtig sein. Wichtig ist, dass Artikel und Kasus stimmen und dass der Satz nicht schwerer wird als die verbale Ausgangsform.
+
+## Zusammenfassung
+
+• Der Verbalstil zeigt Handlungen und Personen und wirkt klar und lebendig.
+• Der Nominalstil verdichtet Handlungen zu Nomen und wirkt formell und sachlich.
+• Nominalisierungen enden oft auf *-ung* oder entstehen aus dem Infinitiv mit *das*.
+• Nebensätze mit *weil*, *obwohl* und *nachdem* lassen sich mit *wegen*, *trotz* und *nach* verdichten.
+• Zu viele Genitive und leere Verben wie *erfolgen* machen einen Text schwer verständlich.
+• Die beste Strategie lautet: erst klar mit Verben formulieren, dann gezielt und maßvoll verdichten.
+
+## Weiter üben
+
+Auf dieser Website findest du weitere Materialien im [German Learning Hub](https://theraviranjankr.github.io/german.html) und kompakte Übersichten auf der Seite [Notes & Cheatsheets](https://theraviranjankr.github.io/notes.html). Für regelmäßiges Üben lohnen sich außerdem die kostenlosen Angebote der [Deutschen Welle](https://learngerman.dw.com/de), die Übungen des [Goethe-Instituts](https://www.goethe.de/de/spr/ueb.html) und das [Sprachwissen des Duden](https://www.duden.de/sprachwissen), wo du Wortformen, Artikel und Bedeutungen nachschlagen kannst.
+
+Nimm dir zum Abschluss einen eigenen Absatz vor, den du früher geschrieben hast. Markiere alle Verben in einer Farbe und alle Nomen auf *-ung* in einer anderen. Dann entscheide Satz für Satz: Wo hilft die Verdichtung, und wo würde ein Verb den Gedanken klarer machen? Genau diese Entscheidung ist der eigentliche Schritt vom korrekten zum stilistisch sicheren Deutsch.
+
+===
+
+Iodometrie: Kupfer mit Thiosulfat bestimmen
+1 January 2027
+Tags: Chemistry
+
 $$
 
 Kupfer wird von der Oxidationsstufe +II nach +I reduziert, Iodid von −I nach 0 oxidiert. Das weiße, schwer lösliche Kupfer(I)-iodid fällt aus; seine geringe Löslichkeit verschiebt das Gleichgewicht nach rechts, obwohl die Standardpotenziale E°(Cu²⁺/Cu⁺) = +0,16 V und E°(I₂/I⁻) = +0,54 V das zunächst nicht erwarten lassen. Der Iodidüberschuss wirkt zugleich als Reduktionsmittel und hält das Iod als lösliches Triiodid in Lösung (I₂ + I⁻ ⇌ I₃⁻). Schwefelsäure verhindert die Bildung basischer Kupfersalze beziehungsweise von Cu(OH)₂.
