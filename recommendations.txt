@@ -1,0 +1,39 @@
+# My Recommendations - editable data for recommendations.html
+# How to edit: add, remove or change one line per recommendation, then commit.
+# Format: Title | Creator / year | Official link | English note | German note | Tag
+# Section headers look like [Movies|Filme]. Lines starting with # are ignored.
+# Starter picks: replace these with personal favourites over time.
+
+[Movies|Filme]
+Interstellar | Christopher Nolan, 2014 | https://www.warnerbros.com/movies/interstellar | Relativity, gravity and a father-daughter story across space and time. | Relativität, Gravitation und eine Vater-Tochter-Geschichte durch Raum und Zeit. | Physics
+Arrival | Denis Villeneuve, 2016 | https://www.paramount.com/movies/arrival | A linguist tries to communicate with visitors - language changes how we think about time. | Eine Linguistin versucht, mit Besuchern zu kommunizieren - Sprache verändert unser Zeitgefühl. | Language
+The Martian | Ridley Scott, 2015 | https://www.20thcenturystudios.com/movies/the-martian | Botany, engineering and calm problem-solving on Mars. | Botanik, Ingenieurskunst und ruhiges Problemlösen auf dem Mars. | Space
+
+[Books|Bücher]
+Surely You're Joking, Mr. Feynman! | Richard P. Feynman | https://wwnorton.com/books/9780393355628 | Curiosity, humour and a physicist who loved figuring things out. | Neugier, Humor und ein Physiker, der liebend gern Dinge herausfand. | Physics
+A Brief History of Time | Stephen Hawking | https://www.hawking.org.uk/ | Big questions about the universe, explained for non-specialists. | Große Fragen über das Universum, erklärt für Nicht-Spezialisten. | Cosmology
+Fluent Forever | Gabriel Wyner | https://fluent-forever.com/ | A practical system for learning languages with spaced repetition. | Ein praktisches System zum Sprachenlernen mit verteiltem Wiederholen. | German
+The Design of Everyday Things | Don Norman | https://jnd.org/ | Why good design feels obvious - and bad design confuses everyone. | Warum gutes Design sich selbst erklärt - und schlechtes alle verwirrt. | Design
+
+[Websites|Webseiten]
+DW Learn German | Deutsche Welle | https://www.dw.com/en/learn-german/s-2469 | Free German courses and exercises for every level. | Kostenlose Deutschkurse und Übungen für jedes Niveau. | German
+TryHackMe | TryHackMe | https://tryhackme.com/ | Hands-on cybersecurity rooms, from beginner to advanced. | Praktische Cybersecurity-Räume, von Anfänger bis Fortgeschritten. | Cybersecurity
+MIT OpenCourseWare | MIT | https://ocw.mit.edu/ | Free course materials from MIT, including physics and computer science. | Kostenlose Kursmaterialien vom MIT, darunter Physik und Informatik. | Learning
+Brilliant | Brilliant | https://brilliant.org/ | Interactive problem-solving in maths, science and computer science. | Interaktives Problemlösen in Mathematik, Naturwissenschaft und Informatik. | Learning
+
+[Apps|Apps]
+Anki | Anki | https://apps.ankiweb.net/ | Flashcards with spaced repetition - ideal for German vocabulary. | Karteikarten mit verteiltem Wiederholen - ideal für deutschen Wortschatz. | German
+Obsidian | Obsidian | https://obsidian.md/ | Local-first notes that link ideas together. | Lokale Notizen, die Ideen miteinander verknüpfen. | Notes
+Forest | Forest App | https://www.forestapp.cc/ | Stay focused by growing a virtual tree while you study. | Konzentriert bleiben und beim Lernen einen virtuellen Baum wachsen lassen. | Focus
+
+[Places|Orte]
+Deutsches Museum, Munich | Munich, Germany | https://www.deutsches-museum.de/en/ | One of the world's great science and technology museums. | Eines der großen Wissenschafts- und Technikmuseen der Welt. | Museum
+CERN | Geneva, Switzerland | https://visit.cern/ | Visit the home of the Large Hadron Collider. | Besuch zu Hause beim Large Hadron Collider. | Physics
+Museum Island, Berlin | Berlin, Germany | https://www.smb.museum/en/ | Five world-class museums on one island in the Spree. | Fünf Museen von Weltrang auf einer Insel in der Spree. | Travel
+Neuschwanstein Castle | Bavaria, Germany | https://www.neuschwanstein.de/englisch/tourist/ | The fairytale castle in the Bavarian Alps. | Das Märchenschloss in den bayerischen Alpen. | Travel
+
+[Channels|Kanäle]
+3Blue1Brown | YouTube | https://www.youtube.com/@3blue1brown | Visual mathematics that makes hard ideas click. | Visuelle Mathematik, bei der schwierige Ideen plötzlich klicken. | Maths
+Easy German | YouTube | https://www.youtube.com/@EasyGerman | Real German from the streets, with subtitles. | Echtes Deutsch von der Straße, mit Untertiteln. | German
+Veritasium | YouTube | https://www.youtube.com/@veritasium | Science experiments and the stories behind them. | Wissenschaftsexperimente und die Geschichten dahinter. | Science
+Computerphile | YouTube | https://www.youtube.com/@Computerphile | Computer science explained by the people who built it. | Informatik, erklärt von den Menschen, die sie gebaut haben. | CS
