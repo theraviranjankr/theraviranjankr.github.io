@@ -185,3 +185,18 @@ label();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/* Theme sync: some pages set html[data-theme] only (photography), others toggle body.light. Keep both in step with the stored theme so Light/Dark works identically everywhere. */
+(function(){
+function syncTheme(){
+var t=null;try{t=localStorage.getItem('theme');}catch(e){}
+if(!t)t=document.documentElement.getAttribute('data-theme');
+if(t){document.body.classList.toggle('light',t==='light');document.documentElement.setAttribute('data-theme',t);}
+}
+function init(){
+syncTheme();
+var btn=document.getElementById('themeBtn');
+if(btn)btn.addEventListener('click',function(){setTimeout(syncTheme,0);});
+new MutationObserver(function(){var t=document.documentElement.getAttribute('data-theme');if(t)document.body.classList.toggle('light',t==='light');}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
