@@ -339,7 +339,7 @@
   function fixMarkdown(){var root=document.querySelector('main')||document.body;var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||p.closest('code,pre,script,style,textarea'))return NodeFilter.FILTER_REJECT;return n.nodeValue.indexOf('*')>-1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(function(n){var html=n.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');if(html!==n.nodeValue){var s=document.createElement('span');s.innerHTML=html;n.parentNode.replaceChild(s,n);}});} function init() { fixMarkdown();
     var onBlog = !!document.getElementById('posts');
     var onPost = !!currentSlug();
-    if (!onBlog && !onPost) return;
+    fixMarkdown(); if (!onBlog && !onPost) return;
     loadPosts().then(function (posts) {
       if (onBlog) initSearch(posts);
       if (onPost) initRelated(posts);
