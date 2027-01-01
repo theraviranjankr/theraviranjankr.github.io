@@ -1,0 +1,42 @@
+name: Mirror Letterboxd RSS
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Letterboxd RSS server-side
+        run: |
+          python3 - <<'PY'
+          import urllib.request, re, html, json, os, datetime
+          req=urllib.request.Request('https://letterboxd.com/theraviranjankr/rss/',headers={'User-Agent':'Mozilla/5.0'})
+          xml=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+          items=[]
+          for m in re.finditer(r'<item>(.*?)</item>',xml,re.S):
+              seg=m.group(1)
+              def tag(name):
+                  t=re.search(r'<'+name+r'>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</'+name+r'>',seg,re.S)
+                  return html.unescape(t.group(1)).strip() if t else ''
+              desc=tag('description')
+              img=re.search(r'<img src="([^"]+)"',desc)
+              rating=tag('letterboxd:memberRating')
+              title=tag('title')
+              if title:
+                  items.append({'title':title,'link':tag('link'),'date':tag('pubDate')[:16],'poster':img.group(1) if img else '','rating':rating})
+          os.makedirs('data',exist_ok=True)
+          out={'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'profile':'https://letterboxd.com/theraviranjankr/','items':items[:12]}
+          open('data/letterboxd.json','w',encoding='utf-8').write(json.dumps(out,ensure_ascii=False,indent=1))
+          print('items',len(items))
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/letterboxd.json
+          git diff --cached --quiet || git commit -m 'Update Letterboxd mirror'
+          git push
