@@ -99,7 +99,7 @@ jobs:
               if len(lines) < 3:
                   continue
               title, datestr = lines[0].strip(), lines[1].strip()
-                meta = {'tags': [], 'draft': False, 'sticky': False, 'private': False, 'password': '', 'author': 'Raviranjan Kumar'}
+              meta = {'tags': [], 'draft': False, 'sticky': False, 'private': False, 'password': '', 'author': 'Raviranjan Kumar'}
                 idx = 2
                 while idx < len(lines):
                         m = re.match(r'^(Tags|Draft|Sticky|Author|Private|Password):\s*(.*)$', lines[idx].strip(), re.I)
@@ -115,14 +115,14 @@ jobs:
                         else:
                             meta[key] = val.lower() in ('yes', 'true', 'ja', '1')
                             idx += 1
-                    paras = clean_paras(lines[idx:])
-                    slug = slugify(title)
-                    if slug in seen:
-                        seen[slug] += 1
-                        slug = slug + '-' + str(seen[slug])
-                else:
-                    seen[slug] = 1
-            posts.append({'title': title, 'date': parse_date(datestr), 'paras': paras, 'slug': slug, **meta})
+                        paras = clean_paras(lines[idx:])
+                        slug = slugify(title)
+                        if slug in seen:
+                            seen[slug] += 1
+                            slug = slug + '-' + str(seen[slug])
+                    else:
+                        seen[slug] = 1
+                posts.append({'title': title, 'date': parse_date(datestr), 'paras': paras, 'slug': slug, **meta})
             # Draft/private/password posts are never listed or generated.
           # Future (scheduled) posts get a static page (generic meta) so the
           # client-side date check can reveal them on the date without a
