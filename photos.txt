@@ -11,3 +11,5 @@
 #    in the order listed here. Lines starting with # are ignored.
 #
 # No photos are listed yet, so the page shows "Photos coming soon".
+
+IMG_0296.jpeg | Cologne Cathedral beside the Rhine, -6°C | Cologne, 25 December 2025
