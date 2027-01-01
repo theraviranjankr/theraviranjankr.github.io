@@ -57,11 +57,11 @@ jobs:
                   if t.startswith('```'):
                       fence = not fence
                       out.append(l)
-                      continue
+                  continue
                   if not t:
-                      continue
+                  continue
                   if not fence and t.startswith('#') and not t.startswith('##'):
-                      continue
+                  continue
                   out.append(l)
               return out
           def clean_paras(paras):
@@ -71,12 +71,12 @@ jobs:
                   t = l.strip()
                   if t.startswith('```'):
                       fence = not fence
-                      continue
+                  continue
                   if fence:
                       out.append(l)
-                      continue
+                  continue
                   if t == '$$':
-                      continue
+                  continue
                   if t.startswith('$$') and t.endswith('$$') and len(t) > 4:
                       t = t[2:-2].strip()
                   t = re.sub(r'^##\s+', '', t)
@@ -102,27 +102,27 @@ jobs:
               meta = {'tags': [], 'draft': False, 'sticky': False, 'private': False, 'password': '', 'author': 'Raviranjan Kumar'}
               idx = 2
               while idx < len(lines):
-                    m = re.match(r'^(Tags|Draft|Sticky|Author|Private|Password):\s*(.*)$', lines[idx].strip(), re.I)
-                    if not m:
+                  m = re.match(r'^(Tags|Draft|Sticky|Author|Private|Password):\s*(.*)$', lines[idx].strip(), re.I)
+                  if not m:
                         break
-                    key, val = m.group(1).lower(), m.group(2).strip()
-                    if key == 'tags':
+                  key, val = m.group(1).lower(), m.group(2).strip()
+                  if key == 'tags':
                         meta['tags'] = [x.strip().strip('"<>') for x in val.split(',') if x.strip()]
-                    elif key == 'author':
+                  elif key == 'author':
                         meta['author'] = val or meta['author']
-                    elif key == 'password':
+                  elif key == 'password':
                         meta['password'] = val
-                    else:
+                  else:
                         meta[key] = val.lower() in ('yes', 'true', 'ja', '1')
-                        idx += 1
-                    paras = clean_paras(lines[idx:])
-                    slug = slugify(title)
-                    if slug in seen:
+                  idx += 1
+              paras = clean_paras(lines[idx:])
+              slug = slugify(title)
+              if slug in seen:
                         seen[slug] += 1
                         slug = slug + '-' + str(seen[slug])
-                    else:
+              else:
                         seen[slug] = 1
-                    posts.append({'title': title, 'date': parse_date(datestr), 'paras': paras, 'slug': slug, **meta})
+              posts.append({'title': title, 'date': parse_date(datestr), 'paras': paras, 'slug': slug, **meta})
             # Draft/private/password posts are never listed or generated.
           # Future (scheduled) posts get a static page (generic meta) so the
           # client-side date check can reveal them on the date without a
