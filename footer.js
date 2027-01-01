@@ -36,7 +36,7 @@ var html='<footer>'
 +'<a href="cv.pdf" data-en="CV (PDF)" data-de="Lebenslauf (PDF)">CV (PDF)</a>'
 +'</nav>'
 +'<div class="visitor-counter" aria-live="polite" title="Unique visitors are counted once per browser; online now is an estimate from the last 5 minutes"><span data-en="Visitors" data-de="Besucher">Visitors</span> <strong id="visitorTotal">–</strong><span class="vc-sep" aria-hidden="true">·</span><span data-en="Views" data-de="Aufrufe">Views</span> <strong id="visitorViews">–</strong><span class="vc-sep" aria-hidden="true">·</span><span class="live-dot" aria-hidden="true"></span><span data-en="Online now" data-de="Jetzt online">Online now</span> <strong id="visitorLive">–</strong></div>'
-+'<div>\u00a9 '+(new Date().getFullYear())+' RAVIRANJAN KUMAR. <span data-en="All rights reserved." data-de="Alle Rechte vorbehalten.">All rights reserved.</span> \u00b7 <a href="#" style="color:var(--mut)" data-en="Back to top \u2191" data-de="Nach oben \u2191">Back to top \u2191</a></div>'
++'<div>\u00a9 '+(new Date().getFullYear())+' RAVIRANJAN KUMAR.&nbsp;<span data-en="All rights reserved." data-de="Alle Rechte vorbehalten.">All rights reserved.</span> \u00b7 <a href="#" style="color:var(--mut)" data-en="Back to top \u2191" data-de="Nach oben \u2191">Back to top \u2191</a></div>'
 +'</footer>';
 function labels(){
 var lang=localStorage.getItem('lang')||'en';

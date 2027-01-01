@@ -272,7 +272,7 @@ nav .sp{flex:1}
 <div class="card"><h3>Planspiel Börse — team competition</h3><div class="mut">2025</div><div>Stock-market simulation; our team finished 3rd.</div></div>
 <h2 id="achievements">Achievements</h2>
 <div class="card"><h3>3rd place — Planspiel Börse</h3><div>Finished 3rd in the stock-market simulation competition.</div></div>
-<div class="card"><h3>German C1 (DSH-2)</h3><div>Passed the DSH-2 German language examination for university study.</div></div>
+<div class="card"><h3>German C1</h3><div>Passed the DSH-2 German language examination for university study.</div></div>
 <h2 id="learning">Currently learning</h2>
 <div><span class="chip">Linux</span><span class="chip">Networking</span><span class="chip">Python</span><a class="chip" href="https://tryhackme.com/p/theraviranjankr">TryHackMe</a></div>
 <h2 id="education">Education</h2>
@@ -320,8 +320,8 @@ const DE={
 "German C1 (DSH-2)":"Deutsch C1 (DSH-2)",
 "Passed the DSH-2 German language examination for university study.":"DSH-2-Prüfung für das Studium an einer deutschen Universität bestanden.",
 "Currently learning":"Aktuell lerne ich",
-"Education":"Bildungsweg","Now":"Jetzt","Bachelor's studies, Bavaria, Germany":"Bachelorstudium, Bayern, Deutschland",
-"German C1 language examination":"Deutschprüfung auf C1-Niveau","School":"Schule","Mathematics and Physics focus":"Schwerpunkt Mathematik und Physik",
+"Education":"Bildungsweg","Now":"Jetzt","— Bachelor's studies, Bavaria, Germany":"— Bachelorstudium in Bayern, Deutschland",
+"— German C1 language examination":"— Deutschprüfung auf C1-Niveau","School":"Schule","— Mathematics and Physics focus":"— Schwerpunkt Mathematik und Physik",
 "Posts are in English.":"Journaleinträge sind auf Englisch (EN).",
 "Email":"E-Mail","Message me":"Nachricht schreiben","Back to top":"Nach oben","Loading…":"Lädt…","Read more":"Weiterlesen","NEW":"NEU",
 "Write a post":"Beitrag schreiben","Edit my page":"Seite bearbeiten","Save":"Speichern","Cancel":"Abbrechen","Explore":"Entdecken","Notes":"Notizen","German Hub":"Deutsch-Hub","What I am focused on at the moment.":"Woran ich gerade arbeite.","Cheatsheets and quick references I keep coming back to.":"Cheatsheets und Kurzreferenzen, auf die ich immer wieder zurückgreife.","Resources and practice for learning German.":"Ressourcen und Übung zum Deutschlernen.","Open →":"Öffnen →"
@@ -332,7 +332,7 @@ function walk(n){if(n.nodeType===3){const t=n.textContent.trim();if(t){if(!orig.
 function apply(){document.documentElement.lang=lang;document.documentElement.dataset.theme=theme;document.body.classList.toggle('light',theme==='light');(document.getElementById("langBtn")||{}).textContent=lang==="de"?"EN":"DE";(document.getElementById("themeBtn")||{}).textContent=lang==="de"?(theme==="dark"?"Hell":"Dunkel"):(theme==="dark"?"Light":"Dark");walk(document.body);dispatchEvent(new Event("langchange"))}
 (document.getElementById("langBtn")||{}).onclick=()=>{lang=lang==="de"?"en":"de";localStorage.setItem("lang",lang);apply()};
 (document.getElementById("themeBtn")||{}).onclick=()=>{theme=theme==="dark"?"light":"dark";localStorage.setItem("theme",theme);apply()};
-const WORDS={en:["study","teach","code","secure","share"],de:["lernen","lehren","programmieren","absichern","teilen"]};
+const WORDS={en:["study","teach","code","secure","share"],de:["lernen","lehren","programmieren","abzusichern","teilen"]};
 let wi=0,ci=0,del=false;
 (function type(){const el=document.getElementById("term");if(!el)return;const pre=lang==="de"?"$ Ich liebe es zu ":"$ I love to ";const w=WORDS[lang][wi%WORDS[lang].length];el.textContent=pre+w.slice(0,ci);let wait=del?40:90;if(!del&&ci===w.length){wait=1400;del=true}else if(del&&ci===0){del=false;wi++}ci+=del?-1:1;setTimeout(type,wait)})();
 const ICONS={"Email":'M2 5h20v14H2z M3 6l9 7 9-7',"GitHub":'M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z',"Discord":'M18.6 5.3A16 16 0 0 0 14.6 4l-.2.4a13 13 0 0 1 3.6 1.8 12.6 12.6 0 0 0-11.9 0A13 13 0 0 1 9.7 4.4L9.5 4a16 16 0 0 0-4 1.3C2.9 9.1 2.2 12.8 2.5 16.5a16.2 16.2 0 0 0 4.9 2.5l.8-1.3a10.4 10.4 0 0 1-1.7-.8l.4-.3a11.6 11.6 0 0 0 10.3 0l.4.3c-.5.3-1.1.6-1.7.8l.8 1.3a16.2 16.2 0 0 0 4.9-2.5c.4-4.3-.7-8-3-11.2zM8.7 14.4c-1 0-1.7-.9-1.7-1.9s.8-1.9 1.7-1.9 1.8.9 1.7 1.9c0 1-.8 1.9-1.7 1.9zm6.6 0c-1 0-1.7-.9-1.7-1.9s.8-1.9 1.7-1.9 1.8.9 1.7 1.9c0 1-.7 1.9-1.7 1.9z'};
@@ -433,11 +433,11 @@ const posts=[
 {t:"Look at this. You heat up a spoon to the same temp as water's boiling point and pour water on it. Boom, instantly turns into steam. But then you let it get seriously hot and put some tiny droplets of water on it again and…! Something crazy happens.",d:"12 Feb 2023",v:"1,709",l:11,r:1,c:1,u:"https://x.com/theraviranjankr/status/1624831263084257285"}];
 const sec=document.createElement("section");sec.className="tile t-popularx";sec.id="popularx";
 sec.innerHTML='<h2><span data-en="Popular on X" data-de="Beliebt auf X">Popular on X</span></h2><div class="xgrid">'
-+posts.map((p,i)=>'<article class="card"><div><span class="xrank">#'+(i+1)+'</span> <span class="mut">'+p.d+'</span></div><p>'+p.t+'</p><p class="xmeta">'+p.v+' <span data-en="views" data-de="Aufrufe">views</span> · '+p.l+' <span data-en="likes" data-de="Gefällt mir">likes</span> · '+p.r+' <span data-en="reposts" data-de="Reposts">reposts</span> · '+p.c+' <span data-en="replies" data-de="Antworten">replies</span></p><a href="'+p.u+'" target="_blank" rel="noopener" aria-label="View on X ('+p.d+')"><span data-en="View on X" data-de="Auf X ansehen">View on X</span></a></article>').join("")
++posts.map((p,i)=>'<article class="card"><div><span class="xrank">#'+(i+1)+'</span> <span class="mut">'+p.d+'</span></div><p>'+p.t+'</p><p class="xmeta">'+p.v+'&nbsp;<span data-en="views" data-de="Aufrufe">views</span> · '+p.l+'&nbsp;<span data-en="likes" data-de="Gefällt mir">likes</span> · '+p.r+'&nbsp;<span data-en="reposts" data-de="Reposts">reposts</span> · '+p.c+'&nbsp;<span data-en="replies" data-de="Antworten">replies</span></p><a href="'+p.u+'" target="_blank" rel="noopener" aria-label="View on X ('+p.d+')"><span data-en="View on X" data-de="Auf X ansehen">View on X</span></a></article>').join("")
 +'<article class="card"><div><span class="badge" data-en="My most popular reply" data-de="Meine beliebteste Antwort">My most popular reply</span> <span class="mut">20 Oct 2023</span></div>'
 +'<p class="xquote"><span data-en="Replying to" data-de="Antwort an">Replying to</span> <a href="https://x.com/HumansNoContext/status/1715303165443121311" target="_blank" rel="noopener">@HumansNoContext</a>: “Name a colour without the letter \'e\' in it, Go!”</p>'
 +'<p>Gold, Pink, Indigo, Aqua, Plum, Brown, Gray, Black, Cyan, Lilac, Maroon, Coral, Salmon, Navy, Tan, Charcoal, Ruby, Topaz, Onyx</p>'
-+'<p class="xmeta">154,023 <span data-en="views" data-de="Aufrufe">views</span> · 4,245 <span data-en="likes" data-de="Gefällt mir">likes</span> · 77 <span data-en="reposts" data-de="Reposts">reposts</span> · 153 <span data-en="replies" data-de="Antworten">replies</span></p>'
++'<p class="xmeta">154,023&nbsp;<span data-en="views" data-de="Aufrufe">views</span> · 4,245&nbsp;<span data-en="likes" data-de="Gefällt mir">likes</span> · 77&nbsp;<span data-en="reposts" data-de="Reposts">reposts</span> · 153&nbsp;<span data-en="replies" data-de="Antworten">replies</span></p>'
 +'<a href="https://x.com/theraviranjankr/status/1715305760522125474" target="_blank" rel="noopener"><span data-en="View on X" data-de="Auf X ansehen">View on X</span></a></article></div>';
 const proj=document.querySelector("#home>.t-projects");
 if(proj)proj.after(sec);else document.getElementById("home").append(sec);
@@ -456,7 +456,7 @@ fetch("posts.txt").then(r=>r.text()).then(t=>{
  const posts=BlogMedia.sortPosts(BlogMedia.parsePosts(t).filter(BlogMedia.isPublished)).slice(0,2);
  const tile=document.querySelector("#home>.t-blog");if(!tile)return;
  tile.innerHTML='<h2 id="blog"><span data-en="Latest from the journal" data-de="Neuestes aus dem Journal">Latest from the journal</span></h2>'
- +posts.map(p=>'<article class="card">'+BlogMedia.stickyHtml(p)+'<h3><a href="posts/'+p.slug+'.html">'+esc(p.title)+'</a></h3><div class="mut">'+esc(p.author)+' · '+esc(p.date)+'</div>'+'<p>'+esc(BlogMedia.strip(p.body.split(/\n\s*\n/)[0]).slice(0,220))+'…</p><a href="blog.html#post-'+slug(p.title)+'"><span data-en="Read entry" data-de="Eintrag lesen">Read entry</span></a></article>').join("")
+ +posts.map(p=>'<article class="card">'+BlogMedia.stickyHtml(p)+'<h3><a href="posts/'+p.slug+'.html">'+esc(p.title)+'</a></h3><div class="mut">'+esc(p.author)+' · <span data-en="'+esc(p.date)+'" data-de="'+esc(p.date).replace('January','Januar').replace('February','Februar').replace('March','März').replace('May','Mai').replace('June','Juni').replace('July','Juli').replace('October','Oktober').replace('December','Dezember')+'">'+esc(p.date)+'</span>'+'</div>'+'<p>'+esc(BlogMedia.strip(p.body.split(/\n\s*\n/)[0]).slice(0,220))+'…</p><a href="blog.html#post-'+slug(p.title)+'"><span data-en="Read entry" data-de="Eintrag lesen">Read entry</span></a></article>').join("")
  +'<p><a class="btn primary" href="blog.html"><span data-en="All journal entries" data-de="Alle Journaleinträge">All journal entries</span></a></p>';
  labels();
 }).catch(()=>{});
@@ -482,7 +482,7 @@ var old=sec.querySelector('a[href*="1715305760522125474"]');
 if(old){var card=old.closest('article');card.innerHTML='<div><span class="badge" data-en="My most popular reply" data-de="Meine beliebteste Antwort">My most popular reply</span> <span class="mut">7 Jan 2023</span></div>'
 +'<p class="xquote"><span data-en="Replying to" data-de="Antwort an">Replying to</span> @engineers_feed: “Is an electric rocket possible?”</p>'
 +'<p>Not possible! A rocket engine that uses ONLY electricity is not possible because electricity does not have mass. A rocket engine throws it’s exhaust backward to push the rocket forward. Since the exhaust is made of stuff (like oxygen,H) that have mass,…</p>'
-+'<p class="xmeta">49,485 <span data-en="views" data-de="Aufrufe">views</span> · 612 <span data-en="likes" data-de="Gefällt mir">likes</span> · 29 <span data-en="reposts" data-de="Reposts">reposts</span> · 39 <span data-en="replies" data-de="Antworten">replies</span></p>'
++'<p class="xmeta">49,485&nbsp;<span data-en="views" data-de="Aufrufe">views</span> · 612&nbsp;<span data-en="likes" data-de="Gefällt mir">likes</span> · 29&nbsp;<span data-en="reposts" data-de="Reposts">reposts</span> · 39&nbsp;<span data-en="replies" data-de="Antworten">replies</span></p>'
 +'<a href="https://x.com/theraviranjankr/status/1611845903249276929" target="_blank" rel="noopener"><span data-en="View on X" data-de="Auf X ansehen">View on X</span></a>'}
 var i=1;sec.querySelectorAll('.xrank').forEach(function(r){r.textContent='#'+(i++)})}
 var contact=document.querySelector('.t-contact');
