@@ -13,13 +13,16 @@ jobs:
       - name: Fetch public channel previews
         run: |
           python3 - <<'PY'
-          import urllib.request, re, html, json, datetime
+          import urllib.request, http.cookiejar, re, html, json, datetime
+          opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
           out={'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'channels':{}}
           for ch in ['theraviranjankr1','aufnahmeprufung']:
               page=''
-              for url in ['https://t.me/s/'+ch,'https://telegram.me/s/'+ch,'https://t.me/s/'+ch+'?embed=1']:
+              try: opener.open('https://t.me/'+ch,timeout=30).read()
+              except Exception: pass
+              for url in ['https://t.me/s/'+ch+'?before=999999','https://t.me/s/'+ch,'https://telegram.me/s/'+ch]:
                   req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36','Accept-Language':'en-US'})
-                  page=urllib.request.urlopen(req,timeout=30).read().decode('utf-8','ignore')
+                  page=opener.open(req,timeout=30).read().decode('utf-8','ignore')
                   print(ch,url,len(page),page.count('data-post'))
                   if 'data-post' in page: break
               posts=[]
