@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Recommendations - Raviranjan Kumar</title>
+<meta name="description" content="Movies, books, websites, apps, places and channels worth your time - starter picks by Raviranjan Kumar, editable in recommendations.txt.">
+<link rel="canonical" href="https://theraviranjankr.github.io/recommendations.html">
+<meta name="theme-color" content="#1a0b14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My Recommendations - Raviranjan Kumar">
+<meta property="og:description" content="Movies, books, websites, apps, places and channels worth your time.">
+<meta property="og:url" content="https://theraviranjankr.github.io/recommendations.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="light-mode.css">
+<style>
+:root,html[data-theme="dark"]{--bg:#1a0b14;--card:#2a1120;--fg:#ffe4ef;--tx:#ffe4ef;--mut:#e8a9c3;--line:#5b2340;--acc:#ff6fa5;--on:#2a0a18}
+body.light{--bg:#fff5f8;--card:#ffffff;--fg:#4a1028;--tx:#4a1028;--mut:#8a4a63;--line:#f3c2d6;--acc:#be185d;--on:#ffffff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 15% -5%,rgba(255,111,165,.28),transparent 60%),radial-gradient(800px 450px at 90% 0%,rgba(190,24,93,.22),transparent 55%),var(--bg);color:var(--tx);line-height:1.7}
+body.light{background:radial-gradient(900px 500px at 15% -5%,rgba(255,182,213,.55),transparent 60%),radial-gradient(800px 450px at 90% 0%,rgba(249,168,212,.4),transparent 55%),var(--bg)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:1040px;margin:0 auto;padding:110px 22px 60px;position:relative;z-index:1}
+h1{font-size:2.4rem;line-height:1.15;margin:0 0 8px}h2{font-size:1.5rem;margin:44px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--acc)}h3{margin:0 0 4px;font-size:1.08rem;line-height:1.35}
+p{color:var(--mut);margin:0 0 14px}.lead{font-size:1.08rem;max-width:720px}
+.starter{border:1.5px dashed var(--acc);border-radius:16px;padding:16px 20px;margin:22px 0;background:var(--card)}
+.starter p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px;transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.by{color:var(--mut);font-size:.9rem}.note{flex:1}
+.tag{align-self:flex-start;background:var(--acc);color:var(--on);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700}
+.open{font-weight:700}
+.letterboxd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.lb-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.btn{border:1px solid var(--acc);background:var(--acc);color:var(--on);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+#lbResults ul{margin:8px 0;padding-left:20px;color:var(--mut)}
+.privacy{font-size:.88rem}
+footer{text-align:center;color:var(--mut);padding:28px 22px 40px;border-top:1px solid var(--line);position:relative;z-index:1}
+@media(max-width:640px){main{padding:96px 16px 48px}h1{font-size:2rem}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+<script>try{var _t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',_t);if(_t==='light')document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('light')})}catch(e){}</script>
+</head>
+<body>
+<main>
+<h1 data-en="My Recommendations" data-de="Meine Empfehlungen">My Recommendations</h1>
+<p class="lead" data-en="Movies, books, websites, apps, places and channels worth your time - around physics, computer science, German and travel." data-de="Filme, Bücher, Webseiten, Apps, Orte und Kanäle, die deine Zeit wert sind - rund um Physik, Informatik, Deutsch und Reisen.">Movies, books, websites, apps, places and channels worth your time - around physics, computer science, German and travel.</p>
+<div class="starter"><p><strong data-en="Starter picks:" data-de="Startauswahl:">Starter picks:</strong> <span data-en="these are well-known quality picks to start this page, not yet personal endorsements. They are easy to edit - one line per pick in" data-de="Das sind bekannte Qualitäts-Tipps zum Start dieser Seite, noch keine persönlichen Empfehlungen. Sie sind leicht zu bearbeiten - eine Zeile pro Tipp in">these are well-known quality picks to start this page, not yet personal endorsements. They are easy to edit - one line per pick in</span> <a href="recommendations.txt">recommendations.txt</a>.</p></div>
+<div id="sections"><p data-en="Loading recommendations..." data-de="Empfehlungen werden geladen...">Loading recommendations...</p></div>
+<section class="letterboxd" aria-labelledby="lbTitle">
+<h2 id="lbTitle" style="margin-top:0" data-en="Movies on Letterboxd" data-de="Filme auf Letterboxd">Movies on Letterboxd</h2>
+<p data-en="My Letterboxd profile is theraviranjankr (RAVIRANJAN KUMAR, Bayern) with watched films, favourites and lists including a Recommendation list." data-de="Mein Letterboxd-Profil ist theraviranjankr (RAVIRANJAN KUMAR, Bayern) mit gesehenen Filmen, Favoriten und Listen, darunter eine Recommendation-Liste.">My Letterboxd profile is theraviranjankr (RAVIRANJAN KUMAR, Bayern) with watched films, favourites and lists including a Recommendation list.</p>
+<div class="lb-actions">
+<a class="btn" href="https://letterboxd.com/theraviranjankr/" target="_blank" rel="noopener" data-en="Open Letterboxd profile" data-de="Letterboxd-Profil öffnen">Open Letterboxd profile</a>
+<a class="btn ghost" href="https://letterboxd.com/theraviranjankr/lists/" target="_blank" rel="noopener" data-en="Open lists" data-de="Listen öffnen">Open lists</a>
+<button class="btn ghost" id="lbLoad" type="button" data-en="Load recent Letterboxd activity" data-de="Aktuelle Letterboxd-Aktivität laden">Load recent Letterboxd activity</button>
+</div>
+<p class="privacy" data-en="Privacy: nothing is loaded from Letterboxd until you click the load button. Then your browser fetches the public RSS feed directly from letterboxd.com." data-de="Datenschutz: Von Letterboxd wird nichts geladen, bis du auf den Lade-Button klickst. Dann lädt dein Browser den öffentlichen RSS-Feed direkt von letterboxd.com.">Privacy: nothing is loaded from Letterboxd until you click the load button. Then your browser fetches the public RSS feed directly from letterboxd.com.</p>
+<div id="lbResults" aria-live="polite"></div>
+</section>
+</main>
+<script>
+function curLang(){try{return localStorage.getItem('lang')||'en'}catch(e){return'en'}}
+function applyLang(lang){try{localStorage.setItem('lang',lang)}catch(e){}document.documentElement.lang=lang;document.title=lang==='de'?'Meine Empfehlungen - Raviranjan Kumar':'My Recommendations - Raviranjan Kumar';document.querySelectorAll('[data-en]').forEach(function(el){var v=el.getAttribute('data-'+lang);if(v!==null)el.textContent=v});var b=document.getElementById('langBtn');if(b)b.textContent=lang==='de'?'EN':'DE';if(window.__rkHeaderLabels)window.__rkHeaderLabels();if(window.__rkFooterLabels)window.__rkFooterLabels();}
+function toggleLang(){applyLang(curLang()==='de'?'en':'de')}
+function applyTheme(theme){try{localStorage.setItem('theme',theme)}catch(e){}document.documentElement.setAttribute('data-theme',theme);document.body.classList.toggle('light',theme==='light');var b=document.getElementById('themeBtn');if(b)b.textContent=theme==='light'?(curLang()==='de'?'Dunkel':'Dark'):(curLang()==='de'?'Hell':'Light');if(window.__rkHeaderLabels)window.__rkHeaderLabels();}
+function toggleTheme(){var t='dark';try{t=localStorage.getItem('theme')||'dark'}catch(e){}applyTheme(t==='light'?'dark':'light')}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function render(text){
+ var sections=[],cur=null;
+ text.split(/\r?\n/).forEach(function(line){line=line.trim();if(!line||line.charAt(0)==='#')return;
+  if(line.charAt(0)==='['&&line.charAt(line.length-1)===']'){var names=line.slice(1,-1).split('|');cur={en:names[0].trim(),de:(names[1]||names[0]).trim(),items:[]};sections.push(cur);return;}
+  if(!cur)return;var p=line.split('|').map(function(x){return x.trim()});if(p.length<3)return;
+  cur.items.push({title:p[0],by:p[1],url:p[2],en:p[3]||'',de:p[4]||p[3]||'',tag:p[5]||''});});
+ var html='';
+ sections.forEach(function(sec){html+='<section><h2 data-en="'+esc(sec.en)+'" data-de="'+esc(sec.de)+'">'+esc(sec.en)+'</h2><div class="grid">';
+  sec.items.forEach(function(it){html+='<article class="card">'+(it.tag?'<span class="tag">'+esc(it.tag)+'</span>':'')+'<h3>'+esc(it.title)+'</h3><div class="by">'+esc(it.by)+'</div><p class="note" data-en="'+esc(it.en)+'" data-de="'+esc(it.de)+'">'+esc(it.en)+'</p><a class="open" href="'+esc(it.url)+'" target="_blank" rel="noopener" data-en="Open official link" data-de="Offiziellen Link öffnen">Open official link</a></article>';});
+  html+='</div></section>';});
+ document.getElementById('sections').innerHTML=html||'<p>No recommendations yet.</p>';
+ applyLang(curLang());
+}
+fetch('recommendations.txt').then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(render).catch(function(){document.getElementById('sections').innerHTML='<p data-en="Could not load recommendations.txt." data-de="recommendations.txt konnte nicht geladen werden.">Could not load recommendations.txt.</p>';applyLang(curLang());});
+document.getElementById('lbLoad').addEventListener('click',function(){
+ var box=document.getElementById('lbResults');var de=curLang()==='de';
+ box.innerHTML='<p>'+(de?'Lädt von letterboxd.com...':'Loading from letterboxd.com...')+'</p>';
+ fetch('https://letterboxd.com/theraviranjankr/rss/').then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(xml){
+  var doc=new DOMParser().parseFromString(xml,'text/xml');var items=doc.querySelectorAll('item');var html='<ul>';var n=0;
+  items.forEach(function(item){if(n>=8)return;var t=item.querySelector('title'),l=item.querySelector('link');if(!t||!l)return;n++;html+='<li><a href="'+esc(l.textContent)+'" target="_blank" rel="noopener">'+esc(t.textContent)+'</a></li>';});
+  box.innerHTML=n?html+'</ul>':'<p>'+(de?'Keine Einträge im Feed.':'No entries in the feed.')+'</p>';
+ }).catch(function(){box.innerHTML='<p>'+(de?'Der RSS-Feed konnte im Browser nicht geladen werden (CORS). Öffne stattdessen das Profil oder die Listen oben.':'The RSS feed could not be loaded in the browser (CORS). Open the profile or lists above instead.')+'</p>';});
+});
+applyLang(curLang());
+try{applyTheme(localStorage.getItem('theme')||'dark')}catch(e){applyTheme('dark')}
+</script>
+<script src="header.js" defer></script>
+<script src="footer.js" defer></script>
+<script src="pwa.js" defer></script>
+</body>
+</html>
