@@ -83,55 +83,6 @@
 # Write here...
 #
 # ===
-Temporary Advanced Blog Test
-1 January 2027
-Tags: TemporaryTag, Python
-Sticky: yes
-Author: Temporary Author
-
-Temporary advanced blog test body with searchable word ZebraTemp123.
-
-[pdf](cv.pdf)
-
-[pdf](https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf)
-
-===
-
-Temporary Draft Test
-1 January 2027
-Tags: TemporaryDraftTag
-Draft: yes
-
-Temporary draft body DraftTemp123 should stay hidden.
-
-===
-
-Temporary Scheduled Test
-3 January 2027
-Tags: TemporaryFutureTag
-
-Temporary scheduled body FutureTemp123 should stay hidden until its date.
-
-===
-
-Temporary Private Test
-1 January 2027
-Tags: TemporaryPrivateTag
-Private: yes
-
-Temporary private body PrivateTemp123 direct link only.
-
-===
-
-Temporary Password Test
-1 January 2027
-Tags: TemporaryPasswordTag
-Password: temporary-password
-
-Temporary password body PasswordTemp123 behind the browser gate.
-
-===
-
 Is an electric rocket possible? My most popular reply, revisited
 29 December 2026
 
