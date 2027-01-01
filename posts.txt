@@ -43,6 +43,38 @@
 #   ```
 #   Use ```javascript, ```java, ```bash, ```html, ```css etc. as needed.
 #   Inline code inside a sentence: use `print()` like this.
+# PDF embed, alone on a line (click-to-load viewer + open/download links;
+# nothing is loaded, especially from an external site, until the click.
+# External PDFs must use https://; a local file path also works):
+# [pdf](cv.pdf)
+# [pdf](https://example.com/paper.pdf)
+#
+# Optional metadata lines go directly under the date, in any order,
+# before the blank line and the post text:
+# Tags: Python, Cybersecurity, German   (blog filter chips + search;
+#                                         shown on cards and the post)
+# Sticky: yes       (pinned to the top of the blog and homepage, with a
+#                    "Pinned" badge)
+# Author: Jane Doe  (displayed author; default is Raviranjan Kumar)
+# Draft: yes        (hidden everywhere, including the direct link)
+# Private: yes      (not listed anywhere; only the direct link
+#                    post.html?post=<slug> opens it)
+# Password: secret  (not listed anywhere; the direct link first shows a
+#                    password gate in the browser)
+#
+# Scheduled posts: just use a future date, e.g. "2 January 2027". The post
+# stays hidden until that date in the Europe/Berlin timezone, then appears
+# automatically in the blog/homepage/post page (client-side date check, no
+# rebuild needed). Sitemap and feed are static files: a daily workflow run
+# after midnight Berlin adds the post there on its date.
+#
+# WARNING: Private and Password are NOT real security. This site is static
+# (GitHub Pages) and posts.txt is public, so anyone can read the full text
+# and the password in posts.txt. They only keep posts out of listings and
+# add a simple browser gate. Never put truly secret content here.
+# The same applies to Draft and scheduled posts: hidden by the site, but
+# readable in the public posts.txt.
+#
 # TEMPLATE:
 # My new post title
 # 1 January 2027

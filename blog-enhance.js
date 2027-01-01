@@ -33,10 +33,10 @@
   }
   function metaLine(post) {
     var read = isDE() ? 'Min. Lesezeit' : 'min read';
-    return esc(post.date) + ' · ' + readingMinutes(post.body) + ' ' + read;
+    return esc(post.author || 'Raviranjan Kumar') + ' · ' + esc(post.date) + ' · ' + readingMinutes(post.body) + ' ' + read;
   }
 
-  function parsePosts(text) {
+  function parsePosts(text) { if (window.BlogMedia && BlogMedia.parsePosts) return BlogMedia.parsePosts(text).filter(BlogMedia.isPublished);
     return text.split(/^===$/m).map(function (block) {
       var lines = block.replace(/^\s+/, '').split('\n');
       var title = '', date = '', bodyStart = 0;
@@ -102,7 +102,7 @@
     document.head.appendChild(style);
   }
 
-  function parsePosts(text) { return text.split(/^===$/m).map(function (block) { var lines = block.split('\n'); var i = 0; while (i < lines.length && (lines[i].trim() === '' || lines[i].trim().charAt(0) === '#')) i++; if (i >= lines.length) return null; var title = lines[i].trim(); var date = (lines[i + 1] || '').trim(); var body = lines.slice(i + 2).join('\n').trim(); if (!title || !body) return null; return { title: title, date: date, body: body, slug: slugify(title) }; }).filter(Boolean); } function loadPosts() {
+  function parsePosts(text) { if (window.BlogMedia && BlogMedia.parsePosts) return BlogMedia.parsePosts(text).filter(BlogMedia.isPublished); return text.split(/^===$/m).map(function (block) { var lines = block.split('\n'); var i = 0; while (i < lines.length && (lines[i].trim() === '' || lines[i].trim().charAt(0) === '#')) i++; if (i >= lines.length) return null; var title = lines[i].trim(); var date = (lines[i + 1] || '').trim(); var body = lines.slice(i + 2).join('\n').trim(); if (!title || !body) return null; return { title: title, date: date, body: body, slug: slugify(title) }; }).filter(Boolean); } function loadPosts() {
     return fetch('/posts.txt').then(function (r) {
       if (!r.ok) throw new Error('posts.txt ' + r.status);
       return r.text();
@@ -145,7 +145,7 @@
     function texts() {
       if (isDE()) return {
         label: 'Beiträge durchsuchen',
-        placeholder: 'Titel oder Text durchsuchen …',
+        placeholder: 'Titel, Text, Tags oder Autor durchsuchen …',
         clear: 'Löschen',
         allYears: 'Alle Jahre',
         filterYear: 'Nach Jahr filtern',
@@ -154,7 +154,7 @@
       };
       return {
         label: 'Search posts',
-        placeholder: 'Search by title or text …',
+        placeholder: 'Search title, text, tags or author …',
         clear: 'Clear',
         allYears: 'All years',
         filterYear: 'Filter by year',
@@ -232,24 +232,27 @@
       container.hidden = true;
       results.hidden = false;
       var terms = norm(q).split(/\s+/).filter(Boolean);
+      var activeTag = ''; try { activeTag = new URLSearchParams(location.search).get('tag') || ''; } catch (e) {}
       var hits = posts.filter(function (post) {
-        var hay = norm(post.title + ' ' + post.date + ' ' + stripMd(post.body));
-        return (!year || postYear(post) === year) && terms.every(function (term) { return hay.indexOf(term) !== -1; });
+        var hay = norm(post.title + ' ' + post.date + ' ' + (post.author || '') + ' ' + (post.tags || []).join(' ') + ' ' + stripMd(post.body));
+        return (!year || postYear(post) === year) && (!activeTag || (post.tags || []).some(function (x) { return x.toLowerCase() =(function (term) { return hay.indexOf(term) !== -1; });
       });
       if (!hits.length) {
         results.innerHTML = '';
         status.textContent = t.none(q && year ? q + ' (' + year + ')' : (q || year));
         return;
       }
+      if (window.BlogMedia) hits = BlogMedia.sortPosts(hits);
       status.textContent = t.count(hits.length);
       results.innerHTML = hits.map(function (post) {
-        return '<article class="search-result"><h3><a href="/posts/' + post.slug + '.html">' +
-          esc(post.title) + '</a></h3><p class="meta">' + metaLine(post) + '</p><p>' +
+        return '<article class="search-result">' + (window.BlogMedia ? BlogMedia.stickyHtml(post) : '') + '<h3><a href="/posts/' + post.slug + '.html">' +
+          esc(post.title) + '</a></h3><p class="meta">' + metaLine(post) + '</p>' + (window.BlogMedia ? BlogMedia.tagHtml(post) : '') + '<p>' +
           esc(excerpt(post, terms)) + '</p></article>';
       }).join('');
     }
 
     input.addEventListener('input', render);
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.tag-chip')) setTimeout(render, 0); });
     input.addEventListener('search', render);
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && input.value) {

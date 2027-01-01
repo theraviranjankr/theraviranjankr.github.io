@@ -218,7 +218,7 @@ nav .sp{flex:1}
 }
 </script>
 <link rel="alternate" type="application/rss+xml" title="Raviranjan Kumar – Blog" href="https://theraviranjankr.github.io/feed.xml">
-</head>
+<link rel="stylesheet" href="blog-media.css?v=20270101e"><script src="blog-media.js?v=20270101e"></script></head>
 <body>
 <nav><a class="logo" href="#" aria-label="Home">RK</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#blog">Blog</a><a href="#contactH">Contact</a><span class="sp"></span><button id="langBtn" type="button">DE</button><button id="themeBtn" type="button">Light</button></nav>
 <main id="home">
@@ -332,8 +332,8 @@ tiles();
 function esc(s){return s.replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function isNew(d){const t=Date.parse(d);return t&&Date.now()-t<14*864e5}
 document.querySelectorAll("#projList .card").forEach(c=>{if(isNew(c.dataset.date))c.querySelector("h3")?.insertAdjacentHTML("afterbegin",'<span class="badge">NEW</span>')});
-fetch("posts.txt").then(r=>r.text()).then(t=>{const posts=t.split(/^===$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const[title,date,...body]=s.split("\n");return{title,date,body:body.join("\n").trim()}});
-(document.getElementById("posts")||{}).innerHTML=posts.map(p=>{const paras=p.body.split(/\n\s*\n/);const first=paras[0]||"",rest=paras.slice(1).join("\n\n");return `<article class="card"><h3>${isNew(p.date)?'<span class="badge">NEW</span>':""}${esc(p.title)}</h3><div class="mut">${esc(p.date)}</div><p class="pre">${esc(first)}</p>${rest?`<details><summary>Read more</summary><p class="pre">${esc(rest)}</p></details>`:""}</article>`}).join("")||"No posts yet.";apply()}).catch(()=>{(document.getElementById("posts")||{}).textContent="Could not load posts."});
+fetch("posts.txt").then(r=>r.text()).then(t=>{const posts=BlogMedia.sortPosts(BlogMedia.parsePosts(t).filter(BlogMedia.isPublished));
+(document.getElementById("posts")||{}).innerHTML=posts.map(p=>{const paras=p.body.split(/\n\s*\n/);const first=paras[0]||"",rest=paras.slice(1).join("\n\n");return `<article class="card">${BlogMedia.stickyHtml(p)}<h3>${isNew(p.date)?'<span class="badge">NEW</span>':""}${esc(p.title)}</h3><div class="mut">${esc(p.author)} · ${esc(p.date)}</div>${BlogMedia.tagHtml(p)}<p class="pre">${esc(BlogMedia.strip(first))}</p>${rest?`<details><summary>Read more</summary><p class="pre">${esc(rest)}</p></details>`:""}</article>`}).join("")||"No posts yet.";apply()}).catch(()=>{(document.getElementById("posts")||{}).textContent="Could not load posts."});
 function route(){const h=location.hash.slice(1);if(!h)scrollTo(0,0);else document.getElementById(h)?.scrollIntoView()}
 addEventListener("hashchange",route);route();apply();
 </script>
@@ -442,10 +442,10 @@ const esc=s=>s.replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&q
 function labels(){const de=document.documentElement.lang==="de";document.querySelectorAll(".t-blog [data-en]").forEach(el=>{el.textContent=de?el.dataset.de:el.dataset.en})}
 addEventListener("langchange",labels);
 fetch("posts.txt").then(r=>r.text()).then(t=>{
- const posts=t.split(/^===$/m).map(s=>s.trim()).filter(Boolean).map(s=>{const[title,date,...body]=s.split("\n");return{title,date,body:body.join("\n").trim()}}).slice(0,2);
+ const posts=BlogMedia.sortPosts(BlogMedia.parsePosts(t).filter(BlogMedia.isPublished)).slice(0,2);
  const tile=document.querySelector("#home>.t-blog");if(!tile)return;
  tile.innerHTML='<h2 id="blog"><span data-en="Latest from the blog" data-de="Neuestes aus dem Blog">Latest from the blog</span></h2>'
- +posts.map(p=>'<article class="card"><h3><a href="blog.html#post-'+slug(p.title)+'">'+esc(p.title)+'</a></h3><div class="mut">'+esc(p.date)+'</div><p>'+esc(p.body.split(/\n\s*\n/)[0].slice(0,220))+'…</p><a href="blog.html#post-'+slug(p.title)+'"><span data-en="Read post" data-de="Beitrag lesen">Read post</span></a></article>').join("")
+ +posts.map(p=>'<article class="card">'+BlogMedia.stickyHtml(p)+'<h3><a href="posts/'+p.slug+'.html">'+esc(p.title)+'</a></h3><div class="mut">'+esc(p.author)+' · '+esc(p.date)+'</div>'+BlogMedia.tagHtml(p)+'<p>'+esc(BlogMedia.strip(p.body.split(/\n\s*\n/)[0]).slice(0,220))+'…</p><a href="blog.html#post-'+slug(p.title)+'"><span data-en="Read post" data-de="Beitrag lesen">Read post</span></a></article>').join("")
  +'<p><a class="btn primary" href="blog.html"><span data-en="All blog posts" data-de="Alle Blogbeiträge">All blog posts</span></a></p>';
  labels();
 }).catch(()=>{});

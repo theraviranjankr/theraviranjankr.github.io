@@ -10,6 +10,11 @@ on:
       - 'notes.html'
       - 'german.html'
   workflow_dispatch:
+  schedule:
+    # 23:05 UTC = after midnight in Europe/Berlin (00:05 CET / 01:05 CEST):
+    # refreshes sitemap/feed so scheduled posts are listed on their date.
+    # Blog/post visibility itself is client-side and needs no rebuild.
+    - cron: '5 23 * * *'
 permissions:
   contents: write
 concurrency:
@@ -26,7 +31,8 @@ jobs:
           import re, json, os, html
           from datetime import datetime, timezone, date
           BASE = 'https://theraviranjankr.github.io'
-          today = date.today().isoformat()
+          from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo('Europe/Berlin')).date().isoformat()
           def slugify(s):
               s = s.lower()
               for a, b in [('ä','ae'),('ö','oe'),('ü','ue'),('ß','ss')]:
@@ -35,12 +41,14 @@ jobs:
               return s or 'post'
           def parse_date(s):
               s = s.strip()
+            for de, en in [('Januar','January'),('Februar','February'),('März','March'),('Mai','May'),('Juni','June'),('Juli','July'),('Oktober','October'),('Dezember','December')]:
+                s = s.replace(de, en)
               for fmt in ('%Y-%m-%d', '%d %B %Y', '%d.%m.%Y', '%d %b %Y'):
                   try:
                       return datetime.strptime(s, fmt).date()
                   except ValueError:
                       pass
-              return date.today()
+              return datetime.now(ZoneInfo('Europe/Berlin')).date()
           def clean_lines(lines):
               # Keep ## headings and # lines inside code fences; drop comments.
               out, fence = [], False
@@ -73,7 +81,7 @@ jobs:
                       t = t[2:-2].strip()
                   t = re.sub(r'^##\s+', '', t)
                   t = re.sub(r'!\[([^\]]*)\]\([^)]*\)', r'\1', t)
-                  t = re.sub(r'\[(?:video|tweet)\]\([^)]*\)', '', t, flags=re.I)
+                  t = re.sub(r'\[(?:video|tweet|pdf)\]\([^)]*\)', '', t, flags=re.I)
                   t = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', t)
                   t = re.sub(r'`([^`]+)`', r'\1', t)
                   t = t.replace('\\$', '\u0001')
@@ -91,15 +99,37 @@ jobs:
               if len(lines) < 3:
                   continue
               title, datestr = lines[0].strip(), lines[1].strip()
-              paras = clean_paras(lines[2:])
+              meta = {'tags': [], 'draft': False, 'sticky': False, 'private': False, 'password': '', 'author': 'Raviranjan Kumar'}
+            idx = 2
+            while idx < len(lines):
+                m = re.match(r'^(Tags|Draft|Sticky|Author|Private|Password):\s*(.*)$', lines[idx].strip(), re.I)
+                if not m:
+                    break
+                key, val = m.group(1).lower(), m.group(2).strip()
+                if key == 'tags':
+                    meta['tags'] = [x.strip().strip('"<>') for x in val.split(',') if x.strip()]
+                elif key == 'author':
+                    meta['author'] = val or meta['author']
+                elif key == 'password':
+                    meta['password'] = val
+                else:
+                    meta[key] = val.lower() in ('yes', 'true', 'ja', '1')
+                idx += 1
+            paras = clean_paras(lines[idx:])
               slug = slugify(title)
               if slug in seen:
                   seen[slug] += 1
                   slug = slug + '-' + str(seen[slug])
               else:
                   seen[slug] = 1
-              posts.append({'title': title, 'date': parse_date(datestr), 'paras': paras, 'slug': slug})
-          print('posts:', [(p['slug'], str(p['date'])) for p in posts])
+              posts.append({'title': title, 'date': parse_date(datestr), 'paras': paras, 'slug': slug, **meta})
+          # Draft/private/password posts are never listed or generated.
+        # Future (scheduled) posts get a static page (generic meta) so the
+        # client-side date check can reveal them on the date without a
+        # rebuild, but they stay out of sitemap/feed until the daily run.
+        static_posts = [p for p in posts if not p['draft'] and not p['private'] and not p['password']]
+        posts = [p for p in static_posts if p['date'].isoformat() <= today]
+        print('posts:', [(p['slug'], str(p['date'])) for p in posts])
           # ---- sitemap.xml ----
           entries = [(BASE + '/', today, 'weekly', '1.0'),
                      (BASE + '/index.html', today, 'weekly', '0.9'),
@@ -129,17 +159,19 @@ jobs:
               if len(excerpt) > 300:
                   excerpt = excerpt[:297].rsplit(' ', 1)[0] + '…'
               pub = datetime(p['date'].year, p['date'].month, p['date'].day, 12, 0, tzinfo=timezone.utc).strftime('%a, %d %b %Y %H:%M:%S GMT')
-              items.append('    <item>\n'
+              cats = ''.join('      <category>' + html.escape(x) + '</category>\n' for x in p['tags'])
+            items.append('    <item>\n'
                   + '      <title>' + html.escape(p['title']) + '</title>\n'
                   + '      <link>' + html.escape(link) + '</link>\n'
                   + '      <guid isPermaLink="true">' + html.escape(link) + '</guid>\n'
                   + '      <pubDate>' + pub + '</pubDate>\n'
-                  + '      <description>' + cdata(excerpt) + '</description>\n'
+                  + cats + '      <dc:creator>' + html.escape(p['author']) + '</dc:creator>\n'
+                + '      <description>' + cdata(excerpt) + '</description>\n'
                   + '      <content:encoded>' + cdata(body) + '</content:encoded>\n'
                   + '    </item>')
           feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
               + '<?xml-stylesheet type="text/xsl" href="feed.xsl"?>\n'
-              + '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n'
+              + '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">\n'
               + '  <channel>\n'
               + '    <title>Raviranjan Kumar — Blog</title>\n'
               + '    <link>' + BASE + '/blog.html</link>\n'
@@ -151,17 +183,17 @@ jobs:
               + '  </channel>\n</rss>\n')
           open('feed.xml', 'w', encoding='utf-8').write(feed)
           # ---- static post pages (copies of post.html with a fixed slug) ----
-          template = open('post.html', encoding='utf-8').read()
+          posts = static_posts; template = open('post.html', encoding='utf-8').read()
           os.makedirs('posts', exist_ok=True)
           keep = set()
           for p in posts:
               page = template
               page = page.replace('<head>', '<head>\n<base href="../">', 1)
               page = page.replace('<!--POST_SLUG-->', '<script>window.__POST_SLUG__=' + json.dumps(p['slug']) + ';</script>', 1)
-              page = re.sub(r'<title>.*?</title>', '<title>' + html.escape(p['title']) + ' — Raviranjan Kumar</title>', page, count=1, flags=re.S)
+              page = re.sub(r'<title>.*?</title>', '<title>' + html.escape(p['title'] if p['date'].isoformat() <= today else 'Blog') + ' — Raviranjan Kumar</title>', page, count=1, flags=re.S)
               link = BASE + '/posts/' + p['slug'] + '.html'
               page = re.sub(r'<link rel="canonical"[^>]*>', '<link rel="canonical" href="' + link + '">', page, count=1)
-              excerpt = (p['paras'][0][:160] if p['paras'] else '')
+              excerpt = (p['paras'][0][:160] if p['paras'] else '') if p['date'].isoformat() <= today else 'A post on the blog of Raviranjan Kumar.'
               page = re.sub(r'<meta name="description"[^>]*>', '<meta name="description" content="' + html.escape(excerpt, quote=True) + '">', page, count=1)
               fname = 'posts/' + p['slug'] + '.html'
               keep.add(fname)

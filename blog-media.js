@@ -122,7 +122,59 @@ var label=(language||'text').toLowerCase();
 return '<div class="code-block"><div class="code-head"><span class="code-lang">'+esc(label)+'</span>'
 +'<button type="button" class="code-copy" aria-label="'+esc(t('Copy code','Code kopieren'))+'">'+esc(t('Copy','Kopieren'))+'</button></div>'
 +'<pre tabindex="0"><code class="language-'+esc(label)+'">'+highlight(code.replace(/\n+$/,''),label)+'</code></pre></div>';}
-function mediaLine(line){var tw=line.match(/^\[tweet\]\(https:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/([A-Za-z0-9_]{1,15})\/status\/(\d{1,25})(?:[?#][^)\s]*)?\)$/i);if(tw){var tweetUrl='https://x.com/'+tw[1]+'/status/'+tw[2];return '<div class="tweet-card" data-tweet-url="'+esc(tweetUrl)+'"><p class="tweet-card-title" data-en="Post on X" data-de="Beitrag auf X">'+esc(t('Post on X','Beitrag auf X'))+'</p><p class="tweet-card-text"><span>@'+esc(tw[1])+'</span> · <span data-en="Nothing is loaded from X until you click." data-de="Es wird nichts von X geladen, bis du klickst.">'+esc(t('Nothing is loaded from X until you click.','Es wird nichts von X geladen, bis du klickst.'))+'</span></p><button type="button" class="tweet-load" data-en="Load post from X" data-de="Beitrag von X laden">'+esc(t('Load post from X','Beitrag von X laden'))+'</button><p class="tweet-fallback"><a href="'+esc(tweetUrl)+'" target="_blank" rel="noopener noreferrer" data-en="View on X" data-de="Auf X ansehen">'+esc(t('View on X','Auf X ansehen'))+'</a></p></div>';}
+function pdfCard(raw){
+var u=safeUrl(raw,true);if(!u||/^http:\/\//i.test(u))return null;
+var ext=/^https:\/\//i.test(u);
+var name=u.split(/[?#]/)[0].split('/').pop()||'document.pdf';
+try{name=decodeURIComponent(name)}catch(e){}
+var host='';if(ext){try{host=new URL(u).hostname}catch(e){}}
+var noteEn=ext?'Nothing is loaded from '+(host||'the external site')+' until you click.':'Nothing is loaded until you click.';
+var noteDe=ext?'Es wird nichts von '+(host||'der externen Website')+' geladen, bis du klickst.':'Es wird nichts geladen, bis du klickst.';
+var eu=esc(u);
+return '<div class="pdf-card" data-pdf-url="'+eu+'"><span class="pdf-card-title" data-en="PDF document" data-de="PDF-Dokument">'+t('PDF document','PDF-Dokument')+'</span><span class="pdf-card-name">'+esc(name)+'</span><span class="pdf-card-note" data-en="'+esc(noteEn)+'" data-de="'+esc(noteDe)+'">'+t(noteEn,noteDe)+'</span><button type="button" class="pdf-load" data-en="Load PDF viewer" data-de="PDF-Viewer laden">'+t('Load PDF viewer','PDF-Viewer laden')+'</button><span class="pdf-actions"><a class="pdf-open" href="'+eu+'" target="_blank" rel="noopener noreferrer" data-en="Open PDF" data-de="PDF öffnen">'+t('Open PDF','PDF öffnen')+'</a><a class="pdf-download" href="'+eu+'" download data-en="Download PDF" data-de="PDF herunterladen">'+t('Download PDF','PDF herunterladen')+'</a></span></div>';
+}
+function parseDateISO(s){
+s=String(s||'').trim();var m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+function iso(y,mo,d){return y+'-'+('0'+mo).slice(-2)+'-'+('0'+d).slice(-2)}
+if(m)return iso(m[1],m[2],m[3]);
+m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);if(m)return iso(m[3],m[2],m[1]);
+m=s.match(/^(\d{1,2})\.?\s+([A-Za-zÄÖÜäöüß]+)\s+(\d{4})$/);
+if(m){var months={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12,januar:1,februar:2,'märz':3,maerz:3,mai:5,juni:6,juli:7,oktober:10,dezember:12};var mo=months[m[2].toLowerCase()];if(mo)return iso(m[3],mo,m[1])}
+return '';
+}
+function berlinToday(){
+try{var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());var o={};parts.forEach(function(x){o[x.type]=x.value});if(o.year&&o.month&&o.day)return o.year+'-'+o.month+'-'+o.day}catch(e){}
+var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+}
+function isPublished(p){return !!p&&!p.draft&&!p.privatePost&&!p.password&&(!p.dateISO||p.dateISO<=berlinToday())}
+function sortPosts(list){return (list||[]).slice().sort(function(a,b){return (b.sticky?1:0)-(a.sticky?1:0)})}
+function stickyHtml(p){return p&&p.sticky?'<span class="sticky-badge" data-en="📌 Pinned" data-de="📌 Angeheftet">'+t('📌 Pinned','📌 Angeheftet')+'</span>':''}
+function parsePosts(txt){
+var fenced=false;
+var clean=String(txt||'').split(/\r?\n/).filter(function(l){var s=l.trim();if(s.slice(0,3)==='###'){fenced=!fenced;return true}return fenced?true:s.charAt(0)!=='#'||s.charAt(1)==='#'}).join('\n');
+return clean.split(/^\s*===\s*$/m).map(function(block){
+var lines=block.split('\n');
+while(lines.length&&!lines[0].trim())lines.shift();
+while(lines.length&&!lines[lines.length-1].trim())lines.pop();
+if(lines.length<2)return null;
+var title=lines[0].trim().replace(/^Title:\s*/i,'');
+var dateRaw=lines[1].trim().replace(/^Date:\s*/i,'');
+var hasDate=!!parseDateISO(dateRaw)||/^Date:/i.test(lines[1].trim());
+var date=hasDate?dateRaw:'';
+var i=hasDate?2:1,tags=[],draft=false,sticky=false,privatePost=false,password='',author='Raviranjan Kumar';
+while(i<lines.length){var m=lines[i].trim().match(/^(Tags|Draft|Sticky|Author|Private|Password):\s*(.*)$/i);if(!m)break;var key=m[1].toLowerCase(),val=m[2].trim(),yes=/^(yes|true|ja|1)$/i.test(val);if(key==='tags'){tags=val.split(',').map(function(x){return x.trim().replace(/["<>]/g,'')}).filter(Boolean)}else if(key==='draft'){draft=yes}else if(key==='sticky'){sticky=yes}else if(key==='private'){privatePost=yes}else if(key==='author'){author=val||author}else if(key==='password'){password=val}i++}
+var seen={},uniq=[];tags.forEach(function(x){var k=x.toLowerCase();if(!seen[k]){seen[k]=1;uniq.push(x)}});
+var body=lines.slice(i).join('\n').trim();
+if(!title||!body)return null;
+var p={title:title,date:date,slug:slugify(title),tags:uniq,draft:draft,sticky:sticky,privatePost:privatePost,password:password,author:author,dateISO:parseDateISO(date),body:body,paras:body.split(/\n\s*\n/).map(function(x){return x.trim()}).filter(Boolean)};
+p.published=isPublished(p);return p;
+}).filter(Boolean);
+}
+function tagHtml(p){
+if(!p||!p.tags||!p.tags.length)return '';
+return '<span class="post-tags">'+p.tags.map(function(x){return '<a class="post-tag" href="blog.html?tag='+encodeURIComponent(x)+'">'+esc(x)+'</a>'}).join('')+'</span>';
+}
+function mediaLine(line){var pd=line.match(/^\[pdf\]\(([^)\s]+)\)$/i);if(pd)return pdfCard(pd[1]);var tw=line.match(/^\[tweet\]\(https:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/([A-Za-z0-9_]{1,15})\/status\/(\d{1,25})(?:[?#][^)\s]*)?\)$/i);if(tw){var tweetUrl='https://x.com/'+tw[1]+'/status/'+tw[2];return '<div class="tweet-card" data-tweet-url="'+esc(tweetUrl)+'"><p class="tweet-card-title" data-en="Post on X" data-de="Beitrag auf X">'+esc(t('Post on X','Beitrag auf X'))+'</p><p class="tweet-card-text"><span>@'+esc(tw[1])+'</span> · <span data-en="Nothing is loaded from X until you click." data-de="Es wird nichts von X geladen, bis du klickst.">'+esc(t('Nothing is loaded from X until you click.','Es wird nichts von X geladen, bis du klickst.'))+'</span></p><button type="button" class="tweet-load" data-en="Load post from X" data-de="Beitrag von X laden">'+esc(t('Load post from X','Beitrag von X laden'))+'</button><p class="tweet-fallback"><a href="'+esc(tweetUrl)+'" target="_blank" rel="noopener noreferrer" data-en="View on X" data-de="Auf X ansehen">'+esc(t('View on X','Auf X ansehen'))+'</a></p></div>';}
 var img=line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
 if(img)return '<figure class="post-figure">'+imageHtml(img[1],img[2])+(img[1]?'<figcaption>'+esc(img[1])+'</figcaption>':'')+'</figure>';
 var vid=line.match(/^\[video\]\(([^)\s]+)\)$/i);
@@ -201,7 +253,7 @@ return String(body==null?'':body)
 .replace(/\$\$([\s\S]*?)\$\$/g,' $1 ')
 .replace(/^##\s+/gm,'')
 .replace(/!\[([^\]]*)\]\([^)]*\)/g,'$1')
-.replace(/\[(?:video|tweet)\]\([^)]*\)/gi,' ')
+.replace(/\[(?:video|tweet|pdf)\]\([^)]*\)/gi,' ')
 .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
 .replace(/`([^`]+)`/g,'$1')
 .replace(/\\\$/g,'$')
@@ -342,7 +394,9 @@ var next=Math.max(0,Math.min(FONT_STEPS.length-1,fontStep()+(+fontBtn.getAttribu
 try{localStorage.setItem('article-font-step',String(next));}catch(e){}
 applyFontStep();
 return;}
-var tweetBtn=ev.target.closest?ev.target.closest('.tweet-load'):null;if(tweetBtn){var card=tweetBtn.closest('.tweet-card');if(!card)return;var tweetUrl=card.getAttribute('data-tweet-url');if(!/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d{1,25}$/.test(tweetUrl||''))return;var fallback=card.querySelector('.tweet-fallback');var settled=false;tweetBtn.disabled=true;tweetBtn.textContent=t('Loading…','Lädt…');var frame=document.createElement('iframe');frame.className='tweet-frame';frame.title=t('Post on X','Beitrag auf X');frame.loading='lazy';frame.setAttribute('allowfullscreen','');frame.src='https://platform.twitter.com/embed/Tweet.html?id='+encodeURIComponent(tweetUrl.split('/status/')[1])+'&dnt=true&theme='+(document.body.classList.contains('light')?'light':'dark');var failTweet=function(){if(settled)return;settled=true;frame.remove();tweetBtn.disabled=false;tweetBtn.textContent=t('Load post from X','Beitrag von X laden');var msg=card.querySelector('.tweet-error');if(!msg){msg=document.createElement('p');msg.className='tweet-error';msg.setAttribute('role','alert');card.insertBefore(msg,fallback);}msg.textContent=t('The X embed could not be loaded. Use the link below.','Die X-Einbettung konnte nicht geladen werden. Nutze den Link unten.');};frame.onload=function(){if(settled)return;settled=true;tweetBtn.remove();var title=card.querySelector('.tweet-card-title');if(title)title.remove();var text=card.querySelector('.tweet-card-text');if(text)text.remove();var err=card.querySelector('.tweet-error');if(err)err.remove();};frame.onerror=failTweet;card.insertBefore(frame,fallback);setTimeout(function(){if(!settled)failTweet();},15000);return;}var facade=ev.target.closest?ev.target.closest('.video-facade'):null;
+var tweetBtn=ev.target.closest?ev.target.closest('.tweet-load'):null;if(tweetBtn){var card=tweetBtn.closest('.tweet-card');if(!card)return;var tweetUrl=card.getAttribute('data-tweet-url');if(!/^https:\/\/x\.com\/[A-Za-z0-9_]{1,15}\/status\/\d{1,25}$/.test(tweetUrl||''))return;var fallback=card.querySelector('.tweet-fallback');var settled=false;tweetBtn.disabled=true;tweetBtn.textContent=t('Loading…','Lädt…');var frame=document.createElement('iframe');frame.className='tweet-frame';frame.title=t('Post on X','Beitrag auf X');frame.loading='lazy';frame.setAttribute('allowfullscreen','');frame.src='https://platform.twitter.com/embed/Tweet.html?id='+encodeURIComponent(tweetUrl.split('/status/')[1])+'&dnt=true&theme='+(document.body.classList.contains('light')?'light':'dark');var failTweet=function(){if(settled)return;settled=true;frame.remove();tweetBtn.disabled=false;tweetBtn.textContent=t('Load post from X','Beitrag von X laden');var msg=card.querySelector('.tweet-error');if(!msg){msg=document.createElement('p');msg.className='tweet-error';msg.setAttribute('role','alert');card.insertBefore(msg,fallback);}msg.textContent=t('The X embed could not be loaded. Use the link below.','Die X-Einbettung konnte nicht geladen werden. Nutze den Link unten.');};frame.onload=function(){if(settled)return;settled=true;tweetBtn.remove();var title=card.querySelector('.tweet-card-title');if(title)title.remove();var text=card.querySelector('.tweet-card-text');if(text)text.remove();var err=card.querySelector('.tweet-error');if(err)err.remove();};frame.onerror=failTweet;card.insertBefore(frame,fallback);setTimeout(function(){if(!settled)failTweet();},15000);return;}var pdfBtn=ev.target.closest?ev.target.closest('.pdf-load'):null;
+if(pdfBtn){var pdfCardEl=pdfBtn.closest('.pdf-card');if(!pdfCardEl||pdfBtn.disabled)return;var pdfUrl=pdfCardEl.getAttribute('data-pdf-url');if(!pdfUrl)return;pdfBtn.disabled=true;pdfBtn.textContent=t('Loading PDF…','PDF wird geladen…');var pdfFrame=document.createElement('iframe');pdfFrame.className='pdf-frame';pdfFrame.title=t('PDF document','PDF-Dokument');pdfFrame.src=pdfUrl;var pdfSettled=false;var failPdf=function(){if(pdfSettled)return;pdfSettled=true;pdfFrame.remove();pdfBtn.disabled=false;pdfBtn.textContent=t('Load PDF viewer','PDF-Viewer laden');if(!pdfCardEl.querySelector('.pdf-error')){var pdfMsg=document.createElement('p');pdfMsg.className='pdf-error';pdfMsg.setAttribute('role','alert');pdfMsg.textContent=t('The PDF viewer could not be loaded. Use the open or download link below.','Der PDF-Viewer konnte nicht geladen werden. Nutze den Öffnen- oder Download-Link unten.');pdfCardEl.insertBefore(pdfMsg,pdfBtn)}};pdfFrame.onload=function(){if(pdfSettled)return;pdfSettled=true;var pdfErr=pdfCardEl.querySelector('.pdf-error');if(pdfErr)pdfErr.remove();pdfBtn.remove()};pdfFrame.onerror=failPdf;pdfCardEl.insertBefore(pdfFrame,pdfBtn);setTimeout(failPdf,15000);return}
+var facade=ev.target.closest?ev.target.closest('.video-facade'):null;
 if(facade){
 var id=facade.getAttribute('data-youtube-id');
 if(!id||!/^[A-Za-z0-9_-]{6,20}$/.test(id))return;
@@ -355,7 +409,7 @@ iframe.setAttribute('allowfullscreen','');
 facade.replaceWith(iframe);}});
 new MutationObserver(function(){updateLabels();})
 .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-window.BlogMedia={esc:esc,safeUrl:safeUrl,youtubeId:youtubeId,renderBody:renderBody,strip:strip,plainText:strip,firstImage:firstImage};
+window.BlogMedia={esc:esc,safeUrl:safeUrl,youtubeId:youtubeId,renderBody:renderBody,strip:strip,plainText:strip,firstImage:firstImage,parsePosts:parsePosts,isPublished:isPublished,parseDateISO:parseDateISO,berlinToday:berlinToday,tagHtml:tagHtml,slugify:slugify,sortPosts:sortPosts,stickyHtml:stickyHtml};
 })();
 
 /* Static posts use <base href=../>, so hash links must be handled here. */
