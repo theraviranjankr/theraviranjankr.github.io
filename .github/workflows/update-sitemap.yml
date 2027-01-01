@@ -98,7 +98,7 @@ jobs:
               lines = clean_lines(chunk.splitlines())
               if len(lines) < 3:
                   continue
-                title, datestr = lines[0].strip(), lines[1].strip()
+              title, datestr = lines[0].strip(), lines[1].strip()
                 meta = {'tags': [], 'draft': False, 'sticky': False, 'private': False, 'password': '', 'author': 'Raviranjan Kumar'}
                 idx = 2
                 while idx < len(lines):
