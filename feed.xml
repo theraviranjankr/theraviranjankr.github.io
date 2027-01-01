@@ -7,7 +7,7 @@
     <description>Notes on computer science, physics, cybersecurity and building things.</description>
     <language>en</language>
     <atom:link href="https://theraviranjankr.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 13:59:58 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 14:09:22 GMT</lastBuildDate>
     <item>
       <title>Temporary Advanced Blog Test</title>
       <link>https://theraviranjankr.github.io/posts/temporary-advanced-blog-test.html</link>
@@ -16,16 +16,6 @@
       <category>TemporaryTag</category>
       <category>Python</category>
       <dc:creator>Temporary Author</dc:creator>
-      <description><![CDATA[]]></description>
-      <content:encoded><![CDATA[]]></content:encoded>
-    </item>
-    <item>
-      <title>Temporary Scheduled Test</title>
-      <link>https://theraviranjankr.github.io/posts/temporary-scheduled-test.html</link>
-      <guid isPermaLink="true">https://theraviranjankr.github.io/posts/temporary-scheduled-test.html</guid>
-      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
-      <category>TemporaryFutureTag</category>
-      <dc:creator>Raviranjan Kumar</dc:creator>
       <description><![CDATA[]]></description>
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
