@@ -201,7 +201,7 @@ Beim Aufbau sitzt die Bürette auf der Vorratsflasche; mit dem Gummiball wird de
 | Bestimmung | Messkolben | Stammlösung | Bürette | Verbrauch | Kaliumiodid | Wasser |
 |---|---|---|---|---|---|---|
 | 1 | 100 mL | 10 mL | 0,00 mL auf 9,95 mL | 9,95 mL | 2,00 g | etwas mehr als 20 mL |
-• Bestimmung 2: Messkolben 100 mL; pipettierte Stammlösung 10 mL; Bürette von 0,00 mL auf 10,05 mL, Verbrauch also 10,05 mL; Kaliumiodid 2,02 g; Wasser fast genau 20 mL.
+| 2 | 100 mL | 10 mL | 0,00 mL auf 10,05 mL | 10,05 mL | 2,02 g | fast genau 20 mL |
 
 Die angesäuerte Kupferlösung war schwach blau. Nach der Zugabe des Kaliumiodids wurde sie orange bis dunkelbraun – die Farbe des Iods beziehungsweise Triiodids –, und ein beiger Niederschlag von Kupfer(I)-iodid fiel aus. Während der Titration hellte sich die Farbe von Braun nach Gelb auf. Nach der Stärkezugabe wurde die Lösung blauschwarz; am Endpunkt verschwand das Blau, und es blieb eine beige-graue, trübe Suspension zurück. Die kleinen Unterschiede bei Wassermenge und Kaliumiodid-Einwaage zwischen den beiden Ansätzen sind für das Ergebnis ohne Bedeutung, wie die Diskussion zeigt.
 
