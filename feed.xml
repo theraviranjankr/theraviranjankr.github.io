@@ -7,15 +7,95 @@
     <description>Notes on computer science, physics, cybersecurity and building things.</description>
     <language>en</language>
     <atom:link href="https://theraviranjankr.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 14:16:16 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 14:20:27 GMT</lastBuildDate>
     <item>
       <title>Is an electric rocket possible? My most popular reply, revisited</title>
       <link>https://theraviranjankr.github.io/posts/is-an-electric-rocket-possible-my-most-popular-reply-revisited.html</link>
       <guid isPermaLink="true">https://theraviranjankr.github.io/posts/is-an-electric-rocket-possible-my-most-popular-reply-revisited.html</guid>
       <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
       <dc:creator>Raviranjan Kumar</dc:creator>
-      <description><![CDATA[]]></description>
-      <content:encoded><![CDATA[]]></content:encoded>
+      <description><![CDATA[In January 2023, I saw a question on X: "Is an electric rocket possible?"]]></description>
+      <content:encoded><![CDATA[In January 2023, I saw a question on X: "Is an electric rocket possible?"
+
+I replied within a minute, the way you do on the internet. My reply was something like: Not possible. A rocket engine that uses only electricity is not possible because electricity does not have mass. A rocket throws its exhaust backward to push itself forward, and that exhaust is made of stuff that has mass.
+
+That small reply was seen by almost 50,000 people. It is still one of my most popular reply on X. At that time I was happy with it. It sounded clean. It sounded final.
+
+Then something funny happened. About an hour after my reply, Elon Musk answered the same original question. His complete answer was five words: "Lol no, Newton's Third Law." That reply was seen by almost 19 million people. Mine was seen by 49,000. Same physics, slightly different reach.
+
+The replies under my comment were a mixture, and honestly, they were more interesting than my original answer. Some people were kind. One person thanked me for the explanation and pointed out that the SpaceX boss had only answered "LOL". Another called it the best explanation. But many people pushed back, and they were right to. One person wrote that a battery and an LED emitting photons will generate a reaction — not much, but something. Another explained that you can ionise air or onboard propellant and thrust it with an electric field, and that the real problem is battery energy density. Someone asked why we cannot use electricity to boil water and make a steam jet. One person corrected me that electrons do have mass. And one person simply wrote "Stupid", which is also a kind of peer review, I suppose.
+
+At that time I defended my answer in the replies. Now I think those critics were teaching me the better version of the physics, for free, in public. This post is my late reply to them.
+
+Now, three years later, I read my old reply again and I feel a little uncomfortable. Not because it is fully wrong. It is not. But because it is incomplete in a way that hides the most beautiful part of the story.
+
+Electric rockets are real. They are flying right now. And understanding why my short answer was both right and wrong taught me more physics than the answer itself.
+
+First, what does a rocket actually do?
+
+Forget fire for a moment. Fire is not the point. A rocket is a machine for throwing mass backward.
+
+That is really it. You throw something in one direction, you move in the opposite direction. Newton said this more than 300 years ago: every action has an equal and opposite reaction. If you stand on ice and throw a heavy stone forward, you slide backward. A rocket does the same thing continuously. It throws gas backward at high speed, so the rocket accelerates forward.
+
+Physicists write this with momentum. Momentum is mass multiplied by velocity. If the exhaust carries momentum backward, the rocket must gain the same amount of momentum forward. No mass thrown, no momentum exchanged, no push.
+
+This is where my 2023 reply came from. Electricity is not a substance. You cannot put electricity in a tank and spray it out of a nozzle like water from a pipe. A battery stores energy, but energy alone is not reaction mass. A full battery sitting inside a spacecraft in deep space will not move the spacecraft anywhere, just like a full petrol tank cannot move a car without an engine and wheels pushing against the road.
+
+So far, my reply was correct.
+
+But here is the question I did not ask at that time: what if electricity is not the thing being thrown, but the thing doing the throwing?
+
+That is exactly what an ion thruster does.
+
+An ion thruster carries a small amount of gas, usually xenon. Xenon is heavy, stable, and easy to ionise, which means its atoms can be given an electric charge by removing electrons. Once the atoms are charged, they are no longer just gas. They are ions, and electric fields can grab them and accelerate them extremely fast.
+
+In a gridded ion engine, the ions pass through metal grids with a large voltage difference. They leave the spacecraft at 30, 50, sometimes up to 90 kilometres per second. For comparison, the exhaust of a good chemical rocket leaves at around 4 to 4.5 kilometres per second. So the ion thruster throws its propellant roughly ten times faster.
+
+Why does exhaust speed matter so much? Because of the rocket equation, one of the most unforgiving equations in engineering. It says the change in velocity of a spacecraft depends on exhaust velocity multiplied by the logarithm of the mass ratio. That logarithm is cruel. To go a little faster with a chemical rocket, you need a lot more fuel, and then you need more fuel to carry that fuel. This is why most of a launch rocket is basically a flying fuel tank with a small payload sitting on top.
+
+If your exhaust is ten times faster, the same change in velocity needs dramatically less propellant. NASA's Dawn spacecraft carried about 425 kilograms of xenon and used its ion engines to orbit Vesta, leave Vesta, travel to Ceres, and orbit Ceres as well. It changed its velocity by more than 10 kilometres per second using that xenon. A chemical spacecraft doing the same mission would have needed an impractical amount of propellant. Dawn was the first spacecraft to orbit two different worlds beyond Earth, and ion propulsion is the reason that mission was possible at all.
+
+This video explains ion engines better than I can in text, so watch it before reading further:
+
+Now the obvious question: if ion thrusters are so efficient, why do rockets still launch with fire and smoke? Why is there no electric Falcon 9?
+
+Because efficiency and thrust are different things, and this is where most internet discussions go wrong.
+
+An ion thruster's push is incredibly small. Engineers often compare it to the weight of a sheet of paper resting on your hand. We are talking about millinewtons. A chemical rocket engine produces millions of newtons. To lift off from Earth, thrust must be greater than the weight of the whole rocket. An ion thruster on a launch pad would do nothing. It would sit there, glowing blue, going nowhere, while gravity wins easily.
+
+There is a simple equation that explains this trade-off. Thrust is roughly two times efficiency times power, divided by exhaust velocity. Read it slowly, because it contains the whole problem. If you want very fast exhaust, which is good for efficiency, then for the same electrical power you get less thrust. You cannot have both maximum efficiency and maximum thrust from limited power. Physics does not allow it.
+
+Chemical rockets cheat this problem in a clever way. Their fuel is both the energy source and the reaction mass. Burning tonnes of propellant releases enormous power for a few minutes. An electric spacecraft, on the other hand, gets its power from solar panels, maybe a few kilowatts, about as much as a household appliance. With that little power, you can either throw a lot of mass slowly or a tiny amount of mass very fast. Ion thrusters choose the second option.
+
+In space, that choice makes sense. Once you are already in orbit, there is no air resistance and no need to fight gravity every second. A tiny push applied patiently for months or years adds up. Dawn accelerated slowly, sometimes for years at a time, and reached speeds no chemical probe of its size could have reached. Electric propulsion is not weak in space. It is patient.
+
+And ion thrusters are not rare experimental toys anymore. Hall-effect thrusters, a cousin of the gridded ion engine, are used on many satellites for station-keeping and orbit raising. Starlink satellites use electric thrusters with krypton, and newer ones use argon. When thousands of satellites quietly adjust their orbits every day, electric propulsion is doing the work.
+
+Now let me correct another part of my old reply, because I said electricity has no mass, and I left it there as if that ends the discussion.
+
+Light has no mass either. But light carries momentum. This still surprises me every time I think about it. A photon has energy and momentum, related by a simple rule: momentum equals energy divided by the speed of light. When light reflects off a surface, it gives that surface a tiny push. This is radiation pressure.
+
+How tiny? One watt of perfectly reflected light gives about 6.7 nanonewtons of force. That is almost nothing. But if your sail is huge, very light, and the sunlight is free, "almost nothing" applied for years can move a spacecraft. Japan's IKAROS mission demonstrated a solar sail in interplanetary space in 2010. The Planetary Society's LightSail 2 later raised its orbit using sunlight alone. No propellant was thrown. Photons did the pushing.
+
+So even the statement "you must throw mass" needs a small correction. You must exchange momentum. Usually that means throwing mass. Sometimes it can mean reflecting light.
+
+What about the famous claims of propellantless drives, like the EM Drive that was all over the news some years ago? A closed box that supposedly produces thrust from microwaves bouncing inside it, without throwing anything out. That would break conservation of momentum, which is one of the deepest laws in physics. Careful experiments later showed the measured "thrust" was experimental error, mostly thermal and magnetic effects. I mention this because it shows the difference between real electric propulsion and magic. Ion thrusters and solar sails look strange, but they obey the same old Newton. The EM Drive wanted an exception, and nature did not give one.
+
+Where is electric propulsion going next? The limit is power. Give a spacecraft much more electrical power, and electric thrusters become much more capable. That is why people talk about nuclear electric propulsion for Mars missions: a small nuclear reactor generating hundreds of kilowatts, feeding powerful Hall thrusters or other electric engines for years. NASA's NEXT ion thruster already ran in testing for more than 48,000 hours, over five years, proving these engines can work for very long missions. The physics is ready. The engineering, the power source, and the money are the hard parts.
+
+So let me finally answer the original question properly.
+
+Is an electric rocket possible?
+
+If you mean a rocket that runs on electricity alone, with nothing thrown out and nothing reflected, then no. That would break conservation of momentum, and no battery, however advanced, changes that.
+
+If you mean a rocket that uses electricity to accelerate propellant, then yes, absolutely. It exists, it has visited asteroids, it keeps satellites in orbit, and it will probably carry cargo and maybe humans toward Mars one day. It just will not launch from the ground. Chemical rockets will take us to space. Electric rockets will take us through space.
+
+My 2023 reply was not wrong. It was a first sentence pretending to be the whole story. I think that happens a lot on the internet, and honestly, it happens a lot in my own learning too. A clean answer feels satisfying, so we stop asking questions. But physics rarely rewards stopping early. The better answer was hiding one question deeper: not "does electricity have mass", but "what is electricity allowed to throw?"
+
+That is the answer I wish I had written three years ago. It would not have fit in a tweet. Maybe that is exactly why it needed a blog post.
+
+You can read my original reply here: my reply on X]]></content:encoded>
     </item>
     <item>
       <title>Building a Telegram bot for German learners</title>
@@ -23,8 +103,12 @@
       <guid isPermaLink="true">https://theraviranjankr.github.io/posts/building-a-telegram-bot-for-german-learners.html</guid>
       <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
       <dc:creator>Raviranjan Kumar</dc:creator>
-      <description><![CDATA[]]></description>
-      <content:encoded><![CDATA[]]></content:encoded>
+      <description><![CDATA[My German Notes community on Telegram has grown to more than 15,600 channel subscribers and 2,000 group members. Answering every new member by hand was impossible, so I built a small Python bot that says hello for me.]]></description>
+      <content:encoded><![CDATA[My German Notes community on Telegram has grown to more than 15,600 channel subscribers and 2,000 group members. Answering every new member by hand was impossible, so I built a small Python bot that says hello for me.
+
+It has grown since then. The bot now tags members with their German level, runs a weekly grammar quiz with a ranking, and posts a Wort des Tages every morning. The hardest part was not the code — it was making it run quietly, 24/7, without disturbing the group.
+
+It runs on a small cloud server and the code is public on my GitHub. Building something people actually use every day taught me more than any tutorial.]]></content:encoded>
     </item>
     <item>
       <title>From physics problems to security</title>
@@ -32,8 +116,12 @@
       <guid isPermaLink="true">https://theraviranjankr.github.io/posts/from-physics-problems-to-security.html</guid>
       <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
       <dc:creator>Raviranjan Kumar</dc:creator>
-      <description><![CDATA[]]></description>
-      <content:encoded><![CDATA[]]></content:encoded>
+      <description><![CDATA[From October 2021 to October 2025, I solved students' advanced physics problems as a Subject Matter Expert at Chegg India.]]></description>
+      <content:encoded><![CDATA[From October 2021 to October 2025, I solved students' advanced physics problems as a Subject Matter Expert at Chegg India.
+
+Now I'm curious about cybersecurity. I'm learning Linux, networking and web security, and practising on TryHackMe.
+
+I'll write here about what I learn.]]></content:encoded>
     </item>
   </channel>
 </rss>
