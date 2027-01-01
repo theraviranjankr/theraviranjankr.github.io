@@ -337,7 +337,7 @@ function esc(s){return s.replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 function isNew(d){const t=Date.parse(d);return t&&Date.now()-t<14*864e5}
 document.querySelectorAll("#projList .card").forEach(c=>{if(isNew(c.dataset.date))c.querySelector("h3")?.insertAdjacentHTML("afterbegin",'<span class="badge">NEW</span>')});
 fetch("posts.txt").then(r=>r.text()).then(t=>{const posts=BlogMedia.sortPosts(BlogMedia.parsePosts(t).filter(BlogMedia.isPublished));
-(document.getElementById("posts")||{}).innerHTML=posts.map(p=>{const paras=p.body.split(/\n\s*\n/);const first=paras[0]||"",rest=paras.slice(1).join("\n\n");return `<article class="card">${BlogMedia.stickyHtml(p)}<h3>${isNew(p.date)?'<span class="badge">NEW</span>':""}${esc(p.title)}</h3><div class="mut">${esc(p.author)} · ${esc(p.date)}</div>${BlogMedia.tagHtml(p)}<p class="pre">${esc(BlogMedia.strip(first))}</p>${rest?`<details><summary>Read more</summary><p class="pre">${esc(rest)}</p></details>`:""}</article>`}).join("")||"No journal entries yet.";apply()}).catch(()=>{(document.getElementById("posts")||{}).textContent="Could not load posts."});
+(document.getElementById("posts")||{}).innerHTML=posts.map(p=>{const paras=p.body.split(/\n\s*\n/);const first=paras[0]||"",rest=paras.slice(1).join("\n\n");return `<article class="card">${BlogMedia.stickyHtml(p)}<h3>${isNew(p.date)?'<span class="badge">NEW</span>':""}${esc(p.title)}</h3><div class="mut">${esc(p.author)} · ${esc(p.date)}</div><p class="pre">${esc(BlogMedia.strip(first))}</p>${rest?`<details><summary>Read more</summary><p class="pre">${esc(rest)}</p></details>`:""}</article>`}).join("")||"No journal entries yet.";apply()}).catch(()=>{(document.getElementById("posts")||{}).textContent="Could not load posts."});
 function route(){const h=location.hash.slice(1);if(!h)scrollTo(0,0);else document.getElementById(h)?.scrollIntoView()}
 addEventListener("hashchange",route);route();apply();
 </script>
@@ -450,7 +450,7 @@ fetch("posts.txt").then(r=>r.text()).then(t=>{
  const posts=BlogMedia.sortPosts(BlogMedia.parsePosts(t).filter(BlogMedia.isPublished)).slice(0,2);
  const tile=document.querySelector("#home>.t-blog");if(!tile)return;
  tile.innerHTML='<h2 id="blog"><span data-en="Latest from the journal" data-de="Neuestes aus dem Journal">Latest from the journal</span></h2>'
- +posts.map(p=>'<article class="card">'+BlogMedia.stickyHtml(p)+'<h3><a href="posts/'+p.slug+'.html">'+esc(p.title)+'</a></h3><div class="mut">'+esc(p.author)+' · '+esc(p.date)+'</div>'+BlogMedia.tagHtml(p)+'<p>'+esc(BlogMedia.strip(p.body.split(/\n\s*\n/)[0]).slice(0,220))+'…</p><a href="blog.html#post-'+slug(p.title)+'"><span data-en="Read entry" data-de="Eintrag lesen">Read entry</span></a></article>').join("")
+ +posts.map(p=>'<article class="card">'+BlogMedia.stickyHtml(p)+'<h3><a href="posts/'+p.slug+'.html">'+esc(p.title)+'</a></h3><div class="mut">'+esc(p.author)+' · '+esc(p.date)+'</div>'+'<p>'+esc(BlogMedia.strip(p.body.split(/\n\s*\n/)[0]).slice(0,220))+'…</p><a href="blog.html#post-'+slug(p.title)+'"><span data-en="Read entry" data-de="Eintrag lesen">Read entry</span></a></article>').join("")
  +'<p><a class="btn primary" href="blog.html"><span data-en="All journal entries" data-de="Alle Journaleinträge">All journal entries</span></a></p>';
  labels();
 }).catch(()=>{});

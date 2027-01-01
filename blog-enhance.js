@@ -246,7 +246,7 @@
       status.textContent = t.count(hits.length);
       results.innerHTML = hits.map(function (post) {
         return '<article class="search-result">' + (window.BlogMedia ? BlogMedia.stickyHtml(post) : '') + '<h3><a href="/posts/' + post.slug + '.html">' +
-          esc(post.title) + '</a></h3><p class="meta">' + metaLine(post) + '</p>' + (window.BlogMedia ? BlogMedia.tagHtml(post) : '') + '<p>' +
+          esc(post.title) + '</a></h3><p class="meta">' + metaLine(post) + '</p>' + '<p>' +
           esc(excerpt(post, terms)) + '</p></article>';
       }).join('');
     }
