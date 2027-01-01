@@ -32,7 +32,7 @@ jobs:
           from datetime import datetime, timezone, date
           BASE = 'https://theraviranjankr.github.io'
           from zoneinfo import ZoneInfo
-            today = datetime.now(ZoneInfo('Europe/Berlin')).date().isoformat()
+          today = datetime.now(ZoneInfo('Europe/Berlin')).date().isoformat()
           def slugify(s):
               s = s.lower()
               for a, b in [('ä','ae'),('ö','oe'),('ü','ue'),('ß','ss')]:
@@ -41,7 +41,7 @@ jobs:
               return s or 'post'
           def parse_date(s):
               s = s.strip()
-                for de, en in [('Januar','January'),('Februar','February'),('März','March'),('Mai','May'),('Juni','June'),('Juli','July'),('Oktober','October'),('Dezember','December')]:
+            for de, en in [('Januar','January'),('Februar','February'),('März','March'),('Mai','May'),('Juni','June'),('Juli','July'),('Oktober','October'),('Dezember','December')]:
                     s = s.replace(de, en)
               for fmt in ('%Y-%m-%d', '%d %B %Y', '%d.%m.%Y', '%d %b %Y'):
                   try:
@@ -98,30 +98,30 @@ jobs:
               lines = clean_lines(chunk.splitlines())
               if len(lines) < 3:
                   continue
-              title, datestr = lines[0].strip(), lines[1].strip()
-                meta = {'tags': [], 'draft': False, 'sticky': False, 'private': False, 'password': '', 'author': 'Raviranjan Kumar'}
-              idx = 2
-              while idx < len(lines):
-                  m = re.match(r'^(Tags|Draft|Sticky|Author|Private|Password):\s*(.*)$', lines[idx].strip(), re.I)
-                  if not m:
-                    break
-                  key, val = m.group(1).lower(), m.group(2).strip()
-                  if key == 'tags':
-                      meta['tags'] = [x.strip().strip('"<>') for x in val.split(',') if x.strip()]
-                  elif key == 'author':
-                      meta['author'] = val or meta['author']
-                  elif key == 'password':
-                      meta['password'] = val
+                  title, datestr = lines[0].strip(), lines[1].strip()
+                    meta = {'tags': [], 'draft': False, 'sticky': False, 'private': False, 'password': '', 'author': 'Raviranjan Kumar'}
+                  idx = 2
+                  while idx < len(lines):
+                        m = re.match(r'^(Tags|Draft|Sticky|Author|Private|Password):\s*(.*)$', lines[idx].strip(), re.I)
+                        if not m:
+                            break
+                        key, val = m.group(1).lower(), m.group(2).strip()
+                        if key == 'tags':
+                            meta['tags'] = [x.strip().strip('"<>') for x in val.split(',') if x.strip()]
+                        elif key == 'author':
+                            meta['author'] = val or meta['author']
+                        elif key == 'password':
+                            meta['password'] = val
+                        else:
+                            meta[key] = val.lower() in ('yes', 'true', 'ja', '1')
+                    idx += 1
+                paras = clean_paras(lines[idx:])
+                slug = slugify(title)
+                if slug in seen:
+                    seen[slug] += 1
+                    slug = slug + '-' + str(seen[slug])
                 else:
-                      meta[key] = val.lower() in ('yes', 'true', 'ja', '1')
-                  idx += 1
-              paras = clean_paras(lines[idx:])
-              slug = slugify(title)
-              if slug in seen:
-                  seen[slug] += 1
-                  slug = slug + '-' + str(seen[slug])
-              else:
-                  seen[slug] = 1
+                    seen[slug] = 1
               posts.append({'title': title, 'date': parse_date(datestr), 'paras': paras, 'slug': slug, **meta})
             # Draft/private/password posts are never listed or generated.
           # Future (scheduled) posts get a static page (generic meta) so the
