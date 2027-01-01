@@ -7,7 +7,7 @@
     <description>Notes on computer science, physics, cybersecurity and building things.</description>
     <language>en</language>
     <atom:link href="https://theraviranjankr.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 20:45:25 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 21:23:09 GMT</lastBuildDate>
     <item>
       <title>Nominalstil und Verbalstil: Deutsch klarer und formeller schreiben</title>
       <link>https://theraviranjankr.github.io/posts/nominalstil-und-verbalstil-deutsch-klarer-und-formeller-schreiben.html</link>
@@ -372,7 +372,55 @@ You can read my original reply here: my reply on X]]></content:encoded>
 
 It has grown since then. The bot now tags members with their German level, runs a weekly grammar quiz with a ranking, and posts a Wort des Tages every morning. The hardest part was not the code — it was making it run quietly, 24/7, without disturbing the group.
 
-It runs on a small cloud server and the code is public on my GitHub. Building something people actually use every day taught me more than any tutorial.]]></content:encoded>
+It runs on a small cloud server and the code is public on my GitHub. Building something people actually use every day taught me more than any tutorial.
+
+The bot greets new members, tags their German level, posts a daily word and runs a weekly grammar quiz for a channel of more than 15,600 subscribers and a group of over 2,000 members.
+
+Why a bot, and why Telegram
+
+German learners rarely fail because of a lack of material. The internet is full of courses, apps and grammar tables. They fail because of a lack of rhythm: a busy week, a missed lesson, and suddenly the language has quietly left their daily life. My community already lived on Telegram, so the learning had to happen where the people already were, not in yet another app they would forget to open.
+
+The original problem was embarrassingly simple: new members kept arriving, and welcoming each one by hand, asking their level and pointing them to the right material did not scale. A small Python bot could say hello instantly, at any hour, in the same friendly way every time. That greeting was version one. Everything since then grew out of watching what members actually did next.
+
+What the bot does today
+
+Notice what is not on that list: no giant course, no complicated dashboard. Each feature answers a moment I had watched happen in the group — a newcomer nobody greeted, a beginner lost in a B2 discussion, a quiet Tuesday with nothing to learn, a grammar point everyone half-knew. Building for a real community means the feature list writes itself, if you pay attention.
+
+A day with the bot
+
+To make it concrete, here is the shape of a normal day. In the morning, the Wort des Tages lands in the channel — for example *die Geduld* (patience), with a sentence that shows it in the wild: *Beim Deutschlernen braucht man Geduld.* During the day, a new member joins the group, gets greeted, chooses a level tag, and asks their first question with the tag attached, so the right people answer. Once a week, the grammar quiz turns one stubborn topic — say, dative prepositions — into ten quick questions and a ranking that members genuinely try to climb.
+
+None of these moments is large. That is the point. Language learning is a long accumulation of small, unremarkable contacts with the language, and a bot is very good at delivering small contacts on schedule, without getting tired, busy or forgetful.
+
+Channel and group: two different jobs
+
+Keeping those jobs separate mattered. A channel that tries to be a discussion becomes noise; a group that only receives announcements becomes a lecture nobody asked for. The bot serves both, but differently in each.
+
+The hard part was reliability, not code
+
+The code itself is small Python, built on the official Telegram Bot API, and it runs on a small cloud server. The genuinely hard part, as I wrote when this post was shorter, was making it run quietly, 24/7, without disturbing the group. Real users change your priorities completely:
+
+- **Silent failure is the worst failure.** If the morning word does not arrive, nobody files a bug report — they just quietly stop expecting it. A bot that fails silently loses trust faster than a bot that fails loudly.
+
+- **Error handling is a feature.** Every unexpected input, every network hiccup, every message type I did not plan for had to end in a graceful response or a quiet log entry, never a crash loop in front of 2,000 people.
+
+- **Clear messages beat clever messages.** A greeting that confuses a nervous A1 learner has failed, however witty it is. Simple words, one action at a time.
+
+- **Boring is good.** Predictable timing, predictable format, no surprises. The community built a habit around the bot precisely because it behaves like a clock, not a performer.
+
+What the community taught me
+
+A tutorial teaches you to make a bot respond. A community teaches you everything around the response: that a greeting at the wrong moment is spam, that a quiz question with two defensible answers starts an argument you must settle kindly, that beginners need encouragement more than correction, and that the members who answer others are the real infrastructure of the group. The bot's job is to protect their time, not replace them.
+
+It also taught me to write for the reader in front of me. My German Learning Hub and my notes grew out of the same questions members kept asking, and a recent journal post on Nominalstil und Verbalstil covers the formal-writing topic that advanced members ask about most. For structured practice beyond the group, I point learners to official resources such as Deutsche Welle and the Goethe-Institut.
+
+What I want to build next
+
+These are plans, not features — the bot today does the four things in the table above, and does them reliably. Next, I would like level-aware daily words, so an A1 member and a C1 member do not receive the same morning message; a gentle review cycle that brings last week's words back before they are forgotten; and quiz topics chosen from the mistakes members actually make in the group that week. Each idea has to pass the test the community taught me: does it help a real learner tomorrow morning, and will it still work quietly in six months?
+
+This project sits exactly where I want to keep building: where language, teaching and code meet. The code is public on my GitHub, the community keeps growing, and every morning the Wort des Tages goes out — one small, reliable step in a long language.
+
+.]]></content:encoded>
     </item>
     <item>
       <title>From physics problems to security</title>
@@ -388,7 +436,55 @@ It runs on a small cloud server and the code is public on my GitHub. Building so
 
 Now I'm curious about cybersecurity. I'm learning Linux, networking and web security, and practising on TryHackMe.
 
-I'll write here about what I learn.]]></content:encoded>
+I'll write here about what I learn.
+
+The same method in two worlds: a physics problem and a security investigation both start by understanding the system before touching it.
+
+Why physics came first
+
+For four years, my working day looked like this: a student somewhere in the world was stuck on a problem, and my job was to get them unstuck. Not just to hand over an answer, but to show the path to it. A rotating rod, a charged particle in a magnetic field, a thermodynamics cycle that refused to close — every problem arrived as a small, self-contained system with rules, and my task was to find where the student's reasoning had left those rules.
+
+That work trained habits I did not notice at the time. First, slow down and read the problem twice. Second, separate what is given from what is assumed. Third, draw the system before writing equations. Fourth, check the result: do the units work, does the size of the number make sense, does the answer behave correctly at the extremes? A solution that fails those checks is not a solution, however elegant the algebra looked on the way.
+
+What solving problems taught me about explaining
+
+The second skill was communication. A correct derivation that a student cannot follow has failed at its only job. So I learned to write solutions the way I would want to read them at 2 a.m. before an exam: one idea per step, every symbol defined, no magical jumps. When a problem had a trap — a sign convention, a frame of reference, a force that looks present but is not — the explanation had to name the trap explicitly, because the next problem would contain it again in a different costume.
+
+I now think this is the most transferable thing physics gave me. Security, like physics, is full of people who can do the thing but cannot explain the thing, and in both fields the explanation is where trust is built. A finding nobody understands does not get fixed. A solution nobody understands does not teach.
+
+The bridge: from physical systems to computer systems
+
+My curiosity about computers started the same way my physics work did: with systems I wanted to take apart. What actually happens when I type a URL? Where does a password go when I log in? Why does this page trust that one? Each question opened a layer underneath it — DNS, HTTP, TLS, sessions, databases — and I noticed the questions felt familiar. They were physics questions wearing different clothes: what are the components, what flows between them, what is conserved, what can break, and how would I know?
+
+So I started learning in layers. Linux first, because it is the workshop everything else sits in. Then networking, because security without networking is guesswork. Then web security, because the web is where most people actually meet the systems I want to protect. TryHackMe turned reading into doing: small rooms, real machines, and the healthy frustration of a flag that will not reveal itself until the model in your head matches the system in front of you.
+
+The same method, side by side
+
+The table is not a metaphor I invented for this post; it is literally how I catch myself working. When a lab machine refuses to behave, my first instinct is no longer to try random commands. It is to ask the physics question: what do I actually know, what am I assuming, and which assumption would hurt most if it were wrong?
+
+A worked example: an unfamiliar login page
+
+Suppose I meet a login page I have never seen. The physics habit says: do not poke it yet, model it first. What is given? A form, two fields, a button. What must be true for it to work? The server checks credentials, creates a session, and remembers me somehow — usually a cookie. What are the unknowns? How passwords are stored, whether failed attempts are limited, whether the session cookie is protected, whether error messages reveal if an account exists.
+
+Only then do hypotheses form, each one testable: if error messages differ for a wrong password and a nonexistent user, the page leaks account information. If there is no rate limiting, guessing is cheap. If the cookie lacks protection flags, a script might steal it. This is exactly the structure of a good physics solution — givens, unknowns, governing principles, then calculation — and resources like the OWASP Foundation play the role of the textbook: they name the standard failure modes so you recognize them in the wild.
+
+Lessons I am carrying with me
+
+- **Never trust the first answer.** In physics it was a sign error; in security it is a false positive. Verify before you celebrate.
+
+- **Units are honesty.** Checking dimensions caught more of my mistakes than re-reading algebra. The security equivalent is checking scope: what exactly did I test, and what did I not touch?
+
+- **Draw before you compute.** A diagram of forces or a diagram of data flow — both expose the missing piece faster than staring at symbols.
+
+- **Explain it simply or you do not know it yet.** Teaching forced this on me for four years. Writing this journal is how I keep the habit.
+
+What I am doing next
+
+My plan is deliberately unglamorous, because physics taught me that foundations compound. I am working through Linux until the command line feels like a native language, studying how networks actually move packets, and practicing web security in labs where breaking things is the assignment. Alongside that, I build small things for real people — this website and a Telegram bot for German learners — because nothing exposes a weak mental model like a user who depends on your code at 7 a.m.
+
+I also keep notes as I go. My notes page collects the references I return to, and this journal is where the longer reflections live. If you are coming from physics, mathematics or teaching and wondering whether security is for you, my honest answer so far is: the subject changes, the method does not. Observe carefully, form a hypothesis, test it, and do not trust the first answer.
+
+That was true for a particle in a magnetic field. It is proving true for a login page too. From equations to exploits — one problem at a time.]]></content:encoded>
     </item>
   </channel>
 </rss>
