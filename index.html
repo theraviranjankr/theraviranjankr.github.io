@@ -229,7 +229,7 @@ nav .sp{flex:1}
 <p class="term" id="term" aria-hidden="true"></p>
 <p>I am Raviranjan Kumar, a mathematics and physics enthusiast doing my Bachelor's in Bavaria, Germany. I love solving hard problems and sharing what I learn.</p>
 <p><a class="btn primary" href="#projects">View Projects</a><a class="btn ghost" href="#blog">Blog</a><a class="btn ghost" href="https://github.com/theraviranjankr">GitHub</a><a class="btn ghost" href="cv.pdf">Download CV</a></p>
-</div><img class="casual" src="photo-500.webp" srcset="photo-250.webp 250w, photo-500.webp 500w" sizes="240px" width="700" height="1105" loading="lazy" decoding="async" fetchpriority="low" alt="Portrait of Raviranjan Kumar"></div>
+</div><img class="casual "id="about-photo"  src="photo-500.webp" srcset="photo-250.webp 250w, photo-500.webp 500w" sizes="240px" width="700" height="1105" loading="lazy" decoding="async" fetchpriority="low" alt="Portrait of Raviranjan Kumar"></div>
 <div class="stats">
 <div class="stat"><b>C1</b><span>German (DSH-2)</span></div>
 <div class="stat"><b>4 yrs</b><span>Physics tutor at Chegg</span></div>
@@ -400,6 +400,7 @@ const posts=document.getElementById("posts");
 if(posts){new MutationObserver(enhance).observe(posts,{childList:true});enhance()}
 })();
 </script>
+<script>(function(){fetch('site-settings.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var lines=t.split(/\r?\n/);for(var i=0;i<lines.length;i++){var s=lines[i].trim();if(s.charAt(0)==='#')continue;var m=s.match(/^about\s+photo\s*:\s*(show|hide)\s*$/i);if(m){if(m[1].toLowerCase()==='hide'){var img=document.getElementById('about-photo');if(img)img.remove();document.documentElement.classList.add('about-photo-hidden');}break;}}}).catch(function(){});})();</script>
 </body>
 </html>
 <style id="xposts">

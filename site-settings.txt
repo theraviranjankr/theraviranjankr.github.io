@@ -1,0 +1,8 @@
+# Site settings for theraviranjankr.github.io
+#
+# About photo control:
+# Change only the word after the colon on the last line, then commit.
+#   About photo: show  -> show the About-section photo (default)
+#   About photo: hide  -> remove the About-section photo; the text reflows
+# Do not delete photo.jpg; this setting only shows or hides it on the homepage.
+About photo: show
