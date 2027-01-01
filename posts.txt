@@ -376,6 +376,7 @@ You can read my original reply here: [my reply on X](https://x.com/theraviranjan
 ===
 Building a Telegram bot for German learners
 29 December 2026
+tags: Telegram, Python, Bots, German learning, Community
 
 My German Notes community on Telegram has grown to more than 15,600 channel subscribers and 2,000 group members. Answering every new member by hand was impossible, so I built a small Python bot that says hello for me.
 
@@ -385,6 +386,7 @@ It runs on a small cloud server and the code is public on my GitHub. Building so
 ===
 From physics problems to security
 29 December 2026
+tags: Physics, Cybersecurity, Web security, Career
 
 From October 2021 to October 2025, I solved students' advanced physics problems as a Subject Matter Expert at Chegg India.
 
