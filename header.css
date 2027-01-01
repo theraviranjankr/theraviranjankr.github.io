@@ -70,3 +70,9 @@ nav.site-header .hmore-menu a{display:block;width:100%;box-sizing:border-box;pad
 nav.site-header .hmore-menu a.active{color:var(--acc,#54d9a5);background:var(--card,rgba(84,217,165,.1))}
 }
 @media(max-width:640px){nav.site-header:not(.has-burger) .hlinks{display:flex}}
+/* More items are .hmenu in header.js markup: list them in the mobile panel. */
+@media(max-width:640px){
+nav.site-header .hmenu{display:flex;flex-direction:column;position:static;min-width:0;width:100%;box-sizing:border-box;padding:0;background:transparent;border:0;box-shadow:none}
+nav.site-header .hmenu a{display:block;width:100%;box-sizing:border-box;padding:14px 12px;font-size:17px;border-radius:10px}
+nav.site-header .hmenu a.active{color:var(--acc,#54d9a5);background:var(--card,rgba(84,217,165,.1))}
+}
