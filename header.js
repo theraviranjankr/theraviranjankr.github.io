@@ -81,3 +81,39 @@ label();
 document.body.insertBefore(a,document.body.firstChild);
 new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();document.addEventListener('click',function(e){document.querySelectorAll('details.hmore[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.hmore[open]').forEach(function(d){d.removeAttribute('open');});});})();
+/* Mobile hamburger: three-line button, panel under the header (styles in header.css). */
+(function(){
+function init(){
+var nav=document.querySelector('nav.site-header');
+if(!nav||nav.querySelector('.hburger'))return;
+var links=nav.querySelector('.hlinks');
+if(!links)return;
+if(!links.id)links.id='siteNavLinks';
+var btn=document.createElement('button');
+btn.type='button';btn.className='hburger';
+btn.setAttribute('aria-expanded','false');
+btn.setAttribute('aria-controls',links.id);
+btn.innerHTML='<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
+function label(){
+var de=false;try{de=(localStorage.getItem('lang')||document.documentElement.lang||'en')==='de';}catch(e){}
+var open=nav.classList.contains('menu-open');
+btn.setAttribute('aria-label',de?(open?'Menü schließen':'Menü öffnen'):(open?'Close menu':'Open menu'));
+}
+function setOpen(open){
+nav.classList.toggle('menu-open',open);
+btn.setAttribute('aria-expanded',open?'true':'false');
+label();
+}
+btn.addEventListener('click',function(){setOpen(!nav.classList.contains('menu-open'));});
+document.addEventListener('click',function(e){if(nav.classList.contains('menu-open')&&!nav.contains(e.target))setOpen(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('menu-open')){setOpen(false);btn.focus();}});
+links.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+window.addEventListener('resize',function(){if(window.innerWidth>640&&nav.classList.contains('menu-open'))setOpen(false);});
+var langBtn=document.getElementById('langBtn');
+if(langBtn)langBtn.addEventListener('click',function(){setTimeout(label,0);});
+nav.appendChild(btn);
+nav.classList.add('has-burger');
+label();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
