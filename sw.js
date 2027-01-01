@@ -6,7 +6,7 @@
    are never intercepted. Bump VERSION to invalidate old caches. */
 'use strict';
 
-var VERSION = 'rk-pwa-v12';
+var VERSION = 'rk-pwa-v13';
 var CORE_CACHE = VERSION;
 var RUNTIME_CACHE = VERSION;
 
@@ -48,7 +48,7 @@ self.addEventListener('install', function (event) {
     caches.open(CORE_CACHE).then(function (cache) {
       // Cache each file on its own so one missing file cannot block install.
       return Promise.all(CORE.map(function (url) {
-        return cache.add(url).catch(function () { /* optional */ });
+        return  fetch(url,{cache:'reload'}).then(function(r){if(r.ok) return cache.put(url,r);}).catch(function () { /* optional */ });
       }));
     }).then(function () { return self.skipWaiting(); })
   );
@@ -76,7 +76,7 @@ function putInCache(request, response) {
 }
 
 function networkFirst(event, fallbackUrl) {
-  return fetch(event.request).then(function (response) {
+  return fetch(event.request.url,{cache:'no-cache',credentials:'same-origin'}).then(function (response) {
     return putInCache(event.request, response);
   }).catch(function () {
     return caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
@@ -88,7 +88,7 @@ function networkFirst(event, fallbackUrl) {
 }
 
 function staleWhileRevalidate(event) {
-  return caches.match(event.request, {ignoreSearch:true}).then(function (cached) {
+    return caches.match(event.request).then(function (cached) {
     var network = fetch(event.request).then(function (response) {
       return putInCache(event.request, response);
     }).catch(function () { return cached; });
@@ -116,7 +116,7 @@ self.addEventListener('fetch', function (event) {
     return;
   }
   // HTML fragments/pages fetched by scripts: fresh first too.
-  if (request.destination === 'document' || /\.html$/.test(url.pathname)) {
+  if (request.destination === 'document' || request.destination==='script'||request.destination==='style'||/\.(html|css|js)$/.test(url.pathname)) {
     event.respondWith(networkFirst(event, '/offline.html'));
     return;
   }
