@@ -35,6 +35,31 @@ jobs:
                   text=html.unescape(re.sub(r'<[^>]+>','',text)).strip()
                   if text:
                       posts.append({'text':text[:800],'date':(dm.group(1)[:10] if dm else ''),'link':'https://t.me/'+m.group(1)})
+              if not posts:
+                  def fetch(i):
+                      try:
+                          r=urllib.request.Request('https://t.me/'+ch+'/'+str(i)+'?embed=1',headers={'User-Agent':'Mozilla/5.0'})
+                          return opener.open(r,timeout=30).read().decode('utf-8','ignore')
+                      except Exception:
+                          return ''
+                  def exists(i):
+                      p=fetch(i)
+                      return ('data-post="'+ch+'/'+str(i)+'"' in p) or ('Please open Telegram' in p)
+                  lo,hi=1,200000
+                  while lo<hi:
+                      mid=(lo+hi+1)//2
+                      if exists(mid) or exists(mid+1) or exists(mid+2):
+                          lo=mid
+                      else:
+                          hi=mid-1
+                  print(ch,'latest',lo)
+                  for i in range(lo,max(0,lo-5),-1):
+                      p=fetch(i)
+                      tm=re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>',p,re.S)
+                      dm=re.search(r'<time datetime="([^"]+)"',p)
+                      text=html.unescape(re.sub(r'<[^>]+>','',re.sub(r'<br/?>','\n',tm.group(1)))).strip() if tm else ''
+                      posts.append({'id':i,'text':text[:800],'date':(dm.group(1)[:10] if dm else ''),'link':'https://t.me/'+ch+'/'+str(i),'embed':'https://t.me/'+ch+'/'+str(i)+'?embed=1'})
+                  posts=posts[::-1]
               out['channels'][ch]=posts[-5:][::-1]
           open('telegram.json','w',encoding='utf-8').write(json.dumps(out,ensure_ascii=False,indent=1))
           PY
