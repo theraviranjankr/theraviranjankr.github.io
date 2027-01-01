@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - photo.jpg
+      - photo.jpg      - 'images/photography/IMG_*.jpg'
       - .github/workflows/optimize-photo.yml
 
 permissions:
@@ -18,14 +18,18 @@ jobs:
       - name: Generate resized WebP variants
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq webp
+          sudo apt-get install -y -qq webp imagemagick
           cwebp -quiet -q 78 -resize 500 0 photo.jpg -o photo-500.webp
           cwebp -quiet -q 78 -resize 250 0 photo.jpg -o photo-250.webp
           ls -l photo.jpg photo-500.webp photo-250.webp
+          optimize_gallery() { if [ -f "$1" ]; then convert "$1" -auto-orient -resize '1920x1920>' -strip -quality 82 "$2"; rm "$1"; fi; }
+          optimize_gallery images/photography/IMG_20251225_114218592_MP.jpg images/photography/cologne-cathedral-rhine.jpg
+          optimize_gallery images/photography/IMG_20250521_182440541.jpg images/photography/chemnitz-lake-park.jpg
+          ls -l images/photography/cologne-cathedral-rhine.jpg images/photography/chemnitz-lake-park.jpg 2>/dev/null || true
       - name: Commit variants if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add photo-500.webp photo-250.webp
-          git diff --cached --quiet || git commit -m "Add resized WebP photo variants [skip ci]"
+          git add -A photo-500.webp photo-250.webp images/photography
+          git diff --cached --quiet || git commit -m "Optimize photos and strip EXIF [skip ci]"
           git push

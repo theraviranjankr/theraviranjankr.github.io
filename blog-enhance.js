@@ -33,7 +33,7 @@
   }
   function metaLine(post) {
     var read = isDE() ? 'Min. Lesezeit' : 'min read';
-    return esc(post.author || 'Raviranjan Kumar') + ' · ' + esc(post.date) + ' · ' + readingMinutes(post.body) + ' ' + read;
+    return esc(post.author || 'Raviranjan Kumar') + ' · ' + esc(window.BlogMedia&&BlogMedia.formatDate?BlogMedia.formatDate(post.date,isDE()?'de':'en'):post.date) + ' · ' + readingMinutes(post.body) + ' ' + read;
   }
 
   function parsePosts(text) { if (window.BlogMedia && BlogMedia.parsePosts) return BlogMedia.parsePosts(text).filter(BlogMedia.isPublished);
@@ -311,18 +311,17 @@
     section.id = 'related-posts';
     section.setAttribute('aria-labelledby', 'related-posts-heading');
 
-    function render() {
-      section.innerHTML = '<h2 id="related-posts-heading">' +
+    function render() { if (!section.isConnected) place(); section.innerHTML = '<h2 id="related-posts-heading">' +
         (isDE() ? 'Ähnliche Beiträge' : 'Related posts') + '</h2>' +
         '<div class="related-grid">' + scored.map(function (s) {
           return '<a class="related-card" href="/posts/' + s.post.slug + '.html">' +
-            '<h3>' + esc(s.post.title) + '</h3>' +
+            '<h3>' + esc(isDE()?(s.post.titleDe||s.post.deTitle||s.post.title_de||s.post.title):(s.post.titleEn||s.post.enTitle||s.post.title_en||s.post.title)) + '</h3>' +
             '<p class="meta">' + metaLine(s.post) + '</p></a>';
         }).join('') + '</div>';
     }
     render();
 
-    var anchor = document.querySelector('#giscus, .giscus, #comments, .comments');
+    function place() {  var anchor = document.querySelector('#giscus, .giscus, #comments, .comments');
     if (!anchor) {
       var heads = document.querySelectorAll('h2, h3');
       for (var i = 0; i < heads.length; i++) {
@@ -332,8 +331,7 @@
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(section, anchor);
     else {
       var main = document.querySelector('main') || document.body;
-      main.appendChild(section);
-    }
+      main.appendChild(section); } } place();
     new MutationObserver(render).observe(document.documentElement,
       { attributes: true, attributeFilter: ['lang'] });
   }

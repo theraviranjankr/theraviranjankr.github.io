@@ -28,8 +28,8 @@ else if(host==='youtube.com'||host==='youtube-nocookie.com'){
 if(u.pathname==='/watch')id=u.searchParams.get('v');
 else{var m=u.pathname.match(/^\/(?:shorts|embed|live)\/([^/?#]+)/);if(m)id=m[1];}}
 return id&&/^[A-Za-z0-9_-]{6,20}$/.test(id)?id:null;}catch(e){return null;}}
-function imageHtml(caption,rawUrl){var src=safeUrl(rawUrl,true);if(!src)return esc(caption||'');
-return '<a class="post-img-link" href="'+esc(src)+'" target="_blank" rel="noopener noreferrer"><img class="post-img" src="'+esc(src)+'" alt="'+esc(caption||'')+'" loading="lazy" decoding="async"></a>';}
+function imageHtml(caption,rawUrl,alt){var src=safeUrl(rawUrl,true);if(!src)return esc(caption||'');
+return '<a class="post-img-link" href="'+esc(src)+'" target="_blank" rel="noopener noreferrer"><img class="post-img" src="'+esc(src)+'" alt="'+esc(alt||caption||'')+'" loading="lazy" decoding="async"></a>';}
 function linkHtml(label,rawUrl){var href=safeUrl(rawUrl,true);if(!href)return esc(label);
 var ext=/^https?:\/\//i.test(href);
 return '<a href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(label)+'</a>';}
@@ -175,8 +175,8 @@ if(!p||!p.tags||!p.tags.length)return '';
 return '<span class="post-tags">'+p.tags.map(function(x){return '<a class="post-tag" href="blog.html?tag='+encodeURIComponent(x)+'">'+esc(x)+'</a>'}).join('')+'</span>';
 }
 function mediaLine(line){var pd=line.match(/^\[pdf\]\(([^)\s]+)\)$/i);if(pd)return pdfCard(pd[1]);var tw=line.match(/^\[tweet\]\(https:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/([A-Za-z0-9_]{1,15})\/status\/(\d{1,25})(?:[?#][^)\s]*)?\)$/i);if(tw){var tweetUrl='https://x.com/'+tw[1]+'/status/'+tw[2];return '<div class="tweet-card" data-tweet-url="'+esc(tweetUrl)+'"><p class="tweet-card-title" data-en="Post on X" data-de="Beitrag auf X">'+esc(t('Post on X','Beitrag auf X'))+'</p><p class="tweet-card-text"><span>@'+esc(tw[1])+'</span> · <span data-en="Nothing is loaded from X until you click." data-de="Es wird nichts von X geladen, bis du klickst.">'+esc(t('Nothing is loaded from X until you click.','Es wird nichts von X geladen, bis du klickst.'))+'</span></p><button type="button" class="tweet-load" data-en="Load post from X" data-de="Beitrag von X laden">'+esc(t('Load post from X','Beitrag von X laden'))+'</button><p class="tweet-fallback"><a href="'+esc(tweetUrl)+'" target="_blank" rel="noopener noreferrer" data-en="View on X" data-de="Auf X ansehen">'+esc(t('View on X','Auf X ansehen'))+'</a></p></div>';}
-var img=line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
-if(img)return '<figure class="post-figure">'+imageHtml(img[1],img[2])+(img[1]?'<figcaption>'+esc(img[1])+'</figcaption>':'')+'</figure>';
+var img=line.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/);
+if(img)return '<figure class="post-figure">'+imageHtml(img[1],img[2],img[3])+(img[1]?'<figcaption>'+esc(img[1])+'</figcaption>':'')+'</figure>';
 var vid=line.match(/^\[video\]\(([^)\s]+)\)$/i);
 if(vid){
 var id=youtubeId(vid[1]);
@@ -409,7 +409,38 @@ iframe.setAttribute('allowfullscreen','');
 facade.replaceWith(iframe);}});
 new MutationObserver(function(){updateLabels();})
 .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-window.BlogMedia={esc:esc,safeUrl:safeUrl,youtubeId:youtubeId,renderBody:renderBody,strip:strip,plainText:strip,firstImage:firstImage,parsePosts:parsePosts,isPublished:isPublished,parseDateISO:parseDateISO,berlinToday:berlinToday,tagHtml:tagHtml,slugify:slugify,sortPosts:sortPosts,stickyHtml:stickyHtml};
+/* Markdown tables in posts.txt: | Head | Head | then |---|---| then rows. */
+function tableCells(line){return line.trim().replace(/^\||\|$/g,'').split('|').map(function(c){return c.trim();});}
+function isTableSep(line){return /^\|?[\s:|-]+\|?$/.test(line.trim())&&line.indexOf('-')>-1&&line.indexOf('|')>-1;}
+var renderBodyNoTables=renderBody;
+renderBody=function(body){
+  var lines=String(body||'').split(/\r?\n/),out=[],tables=[];
+  for(var i=0;i<lines.length;){
+    if(lines[i].indexOf('|')>-1&&i+1<lines.length&&isTableSep(lines[i+1])){
+      var head=tableCells(lines[i]),rows=[];i+=2;
+      while(i<lines.length&&lines[i].trim()&&lines[i].indexOf('|')>-1){rows.push(tableCells(lines[i++]));}
+      tables.push('<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="post-table"><thead><tr>'+head.map(function(c){return '<th scope="col">'+inline(c)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+head.map(function(h,j){return '<td>'+inline(r[j]||'')+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>');
+      out.push('','@@TABLE'+(tables.length-1)+'@@','');
+    }else{out.push(lines[i++]);}
+  }
+  var html=renderBodyNoTables(out.join('\n'));
+  tables.forEach(function(h,j){html=html.replace(new RegExp('<p>@@TABLE'+j+'@@</p>|@@TABLE'+j+'@@'),h);});
+  return html;
+};
+/* Excerpts/plain text must never leak image, link or table syntax. */
+var stripRaw=strip;
+strip=function(s){return stripRaw(String(s||'').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/^\s*\|.*\|\s*$/gm,' ')).replace(/\s+/g,' ').trim();};
+/* Localized dates: DE "1. Januar 2027", EN "1 January 2027". */
+function formatDate(value,lang){
+  var months={january:0,januar:0,february:1,februar:1,march:2,'märz':2,maerz:2,april:3,may:4,mai:4,june:5,juni:5,july:6,juli:6,august:7,september:8,october:9,oktober:9,november:10,december:11,dezember:11};
+  var s=String(value||'').trim(),d=null,m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m)d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],12));
+  else if((m=s.match(/^(\d{1,2})\.?\s+([A-Za-zÄÖÜäöü]+)\s+(\d{4})$/))&&months[m[2].toLowerCase()]!=null)d=new Date(Date.UTC(+m[3],months[m[2].toLowerCase()],+m[1],12));
+  else if((m=s.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/))&&months[m[1].toLowerCase()]!=null)d=new Date(Date.UTC(+m[3],months[m[1].toLowerCase()],+m[2],12));
+  if(!d||isNaN(d))return s;
+  try{return new Intl.DateTimeFormat(lang==='de'?'de-DE':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d);}catch(e){return s;}
+}
+window.BlogMedia={formatDate:formatDate,esc:esc,safeUrl:safeUrl,youtubeId:youtubeId,renderBody:renderBody,strip:strip,plainText:strip,firstImage:firstImage,parsePosts:parsePosts,isPublished:isPublished,parseDateISO:parseDateISO,berlinToday:berlinToday,tagHtml:tagHtml,slugify:slugify,sortPosts:sortPosts,stickyHtml:stickyHtml};
 })();
 
 /* Static posts use <base href=../>, so hash links must be handled here. */

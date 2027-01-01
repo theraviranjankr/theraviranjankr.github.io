@@ -24,11 +24,11 @@ jobs:
   update-sitemap:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4        with:          fetch-depth: 0
       - name: Generate sitemap.xml, feed.xml and static post pages
         run: |
           python3 <<'PYEOF'
-          import re, json, os, html
+          import re, json, os, html, subprocess
           from datetime import datetime, timezone, date
           BASE = 'https://theraviranjankr.github.io'
           from zoneinfo import ZoneInfo
@@ -79,8 +79,8 @@ jobs:
                       continue
                   if t.startswith('$$') and t.endswith('$$') and len(t) > 4:
                       t = t[2:-2].strip()
-                  t = re.sub(r'^##\s+', '', t)
-                  t = re.sub(r'!\[([^\]]*)\]\([^)]*\)', r'\1', t)
+                  t = '' if t.startswith('|') else re.sub(r'^##\s+', '', t)
+                  t = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', t)
                   t = re.sub(r'\[(?:video|tweet|pdf)\]\([^)]*\)', '', t, flags=re.I)
                   t = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', t)
                   t = re.sub(r'`([^`]+)`', r'\1', t)
@@ -130,15 +130,27 @@ jobs:
           static_posts = [p for p in posts if not p['draft'] and not p['private'] and not p['password']]
           posts = [p for p in static_posts if p['date'].isoformat() <= today]
           print('posts:', [(p['slug'], str(p['date'])) for p in posts])
+          def git_date(*files):
+              dates = []
+              for f in files:
+                  try:
+                      d = subprocess.check_output(['git','log','-1','--format=%cs','--',f], text=True).strip()
+                      if d: dates.append(d)
+                  except Exception:
+                      pass
+              return max(dates) if dates else today
           # ---- sitemap.xml ----
-          entries = [(BASE + '/', today, 'weekly', '1.0'),
-                     (BASE + '/index.html', today, 'weekly', '0.9'),
-                     (BASE + '/projects.html', today, 'monthly', '0.8'),
-                     (BASE + '/blog.html', today, 'weekly', '0.9'),
-                     (BASE + '/photography.html', today, 'monthly', '0.7'),
-          (BASE + '/now.html', today, 'weekly', '0.7'),
-          (BASE + '/notes.html', today, 'monthly', '0.7'),
-          (BASE + '/german.html', today, 'monthly', '0.7')]
+          entries = [(BASE + '/', git_date('index.html'), 'weekly', '1.0'),
+                     
+                     (BASE + '/projects.html', git_date('projects.html'), 'monthly', '0.8'),
+                     (BASE + '/blog.html', git_date('blog.html','posts.txt'), 'weekly', '0.9'),
+                     (BASE + '/photography.html', git_date('photography.html','photos.txt'), 'monthly', '0.7'),
+          (BASE + '/now.html', git_date('now.html'), 'weekly', '0.7'),
+          (BASE + '/notes.html', git_date('notes.html'), 'monthly', '0.7'),
+          (BASE + '/german.html', git_date('german.html'), 'monthly', '0.7'),
+                   (BASE + '/subscribe.html', git_date('subscribe.html'), 'monthly', '0.5'),
+                   (BASE + '/impressum.html', git_date('impressum.html'), 'yearly', '0.3'),
+                   (BASE + '/datenschutz.html', git_date('datenschutz.html'), 'yearly', '0.3')]
           for p in posts:
               entries.append((BASE + '/posts/' + p['slug'] + '.html', p['date'].isoformat(), 'monthly', '0.7'))
           sm = ['<?xml version="1.0" encoding="UTF-8"?>',

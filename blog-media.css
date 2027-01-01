@@ -145,3 +145,12 @@ a{color:#000;text-decoration:none}
 .share button,.share a{max-width:100%}
 .blog-search-row,.year-filters{flex-wrap:wrap;min-width:0}
 }
+/* Post tables + figure captions (2027-01) */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid var(--line,#d8dee9);border-radius:10px;max-width:100%}
+.post-table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95em}
+.post-table th,.post-table td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line,#d8dee9)}
+.post-table thead th{background:var(--card,#f4f6fb);color:inherit;font-weight:700}
+.post-table tbody tr:last-child td{border-bottom:0}
+.post-figure figcaption,.post figure figcaption{display:block;visibility:visible;opacity:1;margin-top:8px;font-size:.9em;line-height:1.5;color:var(--muted,#5b6472)}
+@media(max-width:640px){.post-table{min-width:480px;font-size:.9em}.post-table th,.post-table td{padding:8px 10px}}
+

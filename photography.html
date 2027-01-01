@@ -46,7 +46,8 @@ h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 12px}
 @media(max-width:640px){main{padding:30px 16px 56px}.gallery{grid-template-columns:1fr 1fr;gap:12px}.photo-card figcaption{padding:10px 12px 12px}.lb-btn{width:42px;height:42px}.lb-prev{left:8px}.lb-next{right:8px}}
 @media(max-width:420px){.gallery{grid-template-columns:1fr}}
 @media print{.lightbox{display:none!important}}
-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:16px 20px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-wrap:wrap}.logo{font-weight:800;color:var(--fg);text-decoration:none;letter-spacing:.02em;margin-right:auto}.logo b{color:var(--acc)}nav a{color:var(--mut);text-decoration:none;font-size:.92rem}nav a:hover,nav a.active{color:var(--acc)}.pill{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.85rem}@media(max-width:640px){nav{gap:10px;padding:12px 14px}nav a{font-size:.82rem}}</style>
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:16px 20px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-wrap:wrap}.logo{font-weight:800;color:var(--fg);text-decoration:none;letter-spacing:.02em;margin-right:auto}.logo b{color:var(--acc)}nav a{color:var(--mut);text-decoration:none;font-size:.92rem}nav a:hover,nav a.active{color:var(--acc)}.pill{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.85rem}@media(max-width:640px){nav{gap:10px;padding:12px 14px}nav a{font-size:.82rem}}.photo-pagination{display:flex;gap:14px;align-items:center;justify-content:center;margin:28px 0;flex-wrap:wrap}.photo-pagination[hidden]{display:none}.photo-page-link{padding:8px 14px;border:1px solid var(--line,#ccc);border-radius:999px;text-decoration:none;color:inherit}.photo-page-link.disabled{opacity:.45;pointer-events:none}.photo-page-indicator{font-variant-numeric:tabular-nums}@media(max-width:640px){.photo-pagination{gap:8px}.photo-page-link{padding:7px 10px}}
+</style>
 </head>
 <body>
 <nav class="site-header" aria-label="Main">
@@ -104,12 +105,19 @@ function render(){
 var gallery=document.getElementById('gallery');
 var empty=document.getElementById('emptyState');
 empty.hidden=photos.length>0;
-gallery.innerHTML=photos.map(function(p,i){
+var perPage=40,pages=Math.max(1,Math.ceil(photos.length/perPage));
+var page=parseInt(new URLSearchParams(location.search).get('page')||'1',10);if(!(page>=1))page=1;if(page>pages)page=pages;
+var start=(page-1)*perPage;
+gallery.innerHTML=photos.slice(start,start+perPage).map(function(p,j){var i=start+j;
 var alt=p.caption||(lang==='de'?'Fotografie':'Photograph');
 return '<figure class="photo-card"><button type="button" class="photo-open" data-index="'+i+'" aria-label="'+esc((lang==='de'?'Foto vergrößern: ':'Enlarge photo: ')+alt)+'">'
 +'<img src="'+esc(p.src)+'" alt="'+esc(alt)+'" loading="lazy" decoding="async"></button>'
 +((p.caption||p.meta)?'<figcaption>'+(p.caption?'<span class="photo-caption">'+esc(p.caption)+'</span>':'')+(p.meta?'<span class="photo-meta">'+esc(p.meta)+'</span>':'')+'</figcaption>':'')
 +'</figure>';}).join('');
+var nav=document.getElementById('photoPagination');
+if(!nav){nav=document.createElement('nav');nav.id='photoPagination';nav.className='photo-pagination';gallery.after(nav);}
+nav.hidden=pages<=1;nav.setAttribute('aria-label',lang==='de'?'Fotoseiten':'Photo pages');
+nav.innerHTML=pages>1?'<a class="photo-page-link'+(page<=1?' disabled':'')+'" '+(page>1?'href="?page='+(page-1)+'"':'aria-disabled="true"')+'>'+(lang==='de'?'← Zurück':'← Previous')+'</a><span class="photo-page-indicator" aria-current="page">'+page+' / '+pages+'</span><a class="photo-page-link'+(page>=pages?' disabled':'')+'" '+(page<pages?'href="?page='+(page+1)+'"':'aria-disabled="true"')+'>'+(lang==='de'?'Weiter →':'Next →')+'</a>':'';
 gallery.querySelectorAll('.photo-open').forEach(function(btn){
 btn.addEventListener('click',function(){openLightbox(+btn.getAttribute('data-index'),btn);});});}
 function show(i){
