@@ -7,17 +7,13 @@
     <description>Notes on computer science, physics, cybersecurity and building things.</description>
     <language>en</language>
     <atom:link href="https://theraviranjankr.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 19:30:58 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 20:21:40 GMT</lastBuildDate>
     <item>
       <title>Iodometrie: Kupfer iodometrisch bestimmen</title>
       <link>https://theraviranjankr.github.io/posts/iodometrie-kupfer-iodometrisch-bestimmen.html</link>
       <guid isPermaLink="true">https://theraviranjankr.github.io/posts/iodometrie-kupfer-iodometrisch-bestimmen.html</guid>
       <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
-      <category>Chemie</category>
-      <category>Iodometrie</category>
-      <category>Titration</category>
-      <category>Redoxreaktion</category>
-      <category>Kupfer</category>
+      <category>Chemistry</category>
       <dc:creator>Raviranjan Kumar</dc:creator>
       <description><![CDATA[Quantitative Bestimmung einer Kupfersulfat-Lösung durch indirekte iodometrische Titration mit Natriumthiosulfat und Stärke als Indikator. In einer Doppelbestimmung ergaben sich 9,95 mL und 10,05 mL Maßlösung; der Mittelwert von 10,00 mL entspricht genau dem Sollwert.]]></description>
       <content:encoded><![CDATA[Quantitative Bestimmung einer Kupfersulfat-Lösung durch indirekte iodometrische Titration mit Natriumthiosulfat und Stärke als Indikator. In einer Doppelbestimmung ergaben sich 9,95 mL und 10,05 mL Maßlösung; der Mittelwert von 10,00 mL entspricht genau dem Sollwert.
@@ -176,9 +172,6 @@ Literatur
       <guid isPermaLink="true">https://theraviranjankr.github.io/posts/is-an-electric-rocket-possible-my-most-popular-reply-revisited.html</guid>
       <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
       <category>Physics</category>
-      <category>Space</category>
-      <category>Electric propulsion</category>
-      <category>Ion thrusters</category>
       <dc:creator>Raviranjan Kumar</dc:creator>
       <description><![CDATA[In January 2023, I saw a question on X: "Is an electric rocket possible?"]]></description>
       <content:encoded><![CDATA[In January 2023, I saw a question on X: "Is an electric rocket possible?"
@@ -268,11 +261,9 @@ You can read my original reply here: my reply on X]]></content:encoded>
       <link>https://theraviranjankr.github.io/posts/building-a-telegram-bot-for-german-learners.html</link>
       <guid isPermaLink="true">https://theraviranjankr.github.io/posts/building-a-telegram-bot-for-german-learners.html</guid>
       <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Telegram</category>
-      <category>Python</category>
-      <category>Bots</category>
-      <category>German learning</category>
-      <category>Community</category>
+      <category>Computer Science</category>
+      <category>Programming</category>
+      <category>German</category>
       <dc:creator>Raviranjan Kumar</dc:creator>
       <description><![CDATA[My German Notes community on Telegram has grown to more than 15,600 channel subscribers and 2,000 group members. Answering every new member by hand was impossible, so I built a small Python bot that says hello for me.]]></description>
       <content:encoded><![CDATA[My German Notes community on Telegram has grown to more than 15,600 channel subscribers and 2,000 group members. Answering every new member by hand was impossible, so I built a small Python bot that says hello for me.
@@ -288,8 +279,7 @@ It runs on a small cloud server and the code is public on my GitHub. Building so
       <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
       <category>Physics</category>
       <category>Cybersecurity</category>
-      <category>Web security</category>
-      <category>Career</category>
+      <category>Computer Science</category>
       <dc:creator>Raviranjan Kumar</dc:creator>
       <description><![CDATA[From October 2021 to October 2025, I solved students' advanced physics problems as a Subject Matter Expert at Chegg India.]]></description>
       <content:encoded><![CDATA[From October 2021 to October 2025, I solved students' advanced physics problems as a Subject Matter Expert at Chegg India.
