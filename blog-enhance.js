@@ -235,7 +235,7 @@
       var activeTag = ''; try { activeTag = new URLSearchParams(location.search).get('tag') || ''; } catch (e) {}
       var hits = posts.filter(function (post) {
         var hay = norm(post.title + ' ' + post.date + ' ' + (post.author || '') + ' ' + (post.tags || []).join(' ') + ' ' + stripMd(post.body));
-        return (!year || postYear(post) === year) && (!activeTag || (post.tags || []).some(function (x) { return x.toLowerCase() =(function (term) { return hay.indexOf(term) !== -1; });
+        return (!year || postYear(post) === year) && (!activeTag || (post.tags || []).some(function (x) { return x.toLowerCase() === activeTag.toLowerCase(); })) && terms.every(function (term) { return hay.indexOf(term) !== -1; });
       });
       if (!hits.length) {
         results.innerHTML = '';
