@@ -7,7 +7,7 @@
     <description>Notes on computer science, physics, cybersecurity and building things.</description>
     <language>en</language>
     <atom:link href="https://theraviranjankr.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 20:34:55 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 20:40:16 GMT</lastBuildDate>
     <item>
       <title>Iodometrie: Kupfer iodometrisch bestimmen</title>
       <link>https://theraviranjankr.github.io/posts/iodometrie-kupfer-iodometrisch-bestimmen.html</link>
@@ -30,38 +30,6 @@ Qualitative und quantitative Analyse
 
 Die analytische Chemie beantwortet zwei Fragen: Welche Stoffe sind vorhanden, und wie viel davon? Die qualitative Analyse weist Stoffe nach, zum Beispiel über Nachweisreaktionen mit Farbänderung oder Niederschlag – etwa der tiefblaue Kupfer-Ammin-Komplex. Die quantitative Analyse bestimmt Mengen, zum Beispiel durch Gravimetrie, Titration oder physikalische Messgrößen.
 
-Nominalstil und Verbalstil: Deutsch klarer und formeller schreiben
-
-1 January 2027
-
-Tags: German
-
-Wer auf Deutsch einen formellen Text schreibt, steht oft vor einer stillen Entscheidung: Sage ich es mit einem Verb, das die Handlung lebendig zeigt, oder mit einem Nomen, das sie verdichtet und sachlicher klingen lässt? Der Verbalstil macht Texte klar und persönlich, der Nominalstil wirkt formell und kompakt. Gute Schreiberinnen und Schreiber beherrschen beides und wählen bewusst, statt jeden Satz automatisch in ein schweres Nomen zu verwandeln.
-
-Warum beide Stile wichtig sind
-
-Im Alltag, in E-Mails an Freundinnen und Freunde und in vielen Erklärtexten ist der Verbalstil meist die bessere Wahl. Er zeigt, wer etwas tut, und die Reihenfolge der Ereignisse bleibt leicht nachvollziehbar: *Wir prüfen die Daten, weil Fehler möglich sind.* In Berichten, Anträgen, wissenschaftlichen Texten und amtlichen Schreiben ist dagegen der Nominalstil üblich: *Die Prüfung der Daten erfolgt wegen möglicher Fehler.* Die handelnde Person tritt zurück, der Vorgang selbst steht im Mittelpunkt.
-
-Entscheidend ist nicht, welcher Stil „besser“ ist, sondern welcher zu Textart, Publikum und Aussage passt. Ein zu nominaler Text klingt schnell bürokratisch und schwerfällig. Ein rein verbaler Text kann in einem formellen Zusammenhang dagegen zu umgangssprachlich oder zu persönlich wirken. Die Kunst besteht darin, zuerst klar zu denken und dann nur so viel zu verdichten, wie der Text wirklich braucht.
-
-Der Unterschied auf einen Blick
-
-Achte auf das Verb im nominalen Satz: *erfolgen*, *stattfinden*, *vornehmen* und *durchführen* tragen kaum eigene Bedeutung. Die eigentliche Information steckt im Nomen davor. Genau deshalb kann ein Satz formell klingen, aber trotzdem wenig sagen.
-
-So verwandelst du Verben in Nomen
-
-Die häufigste Nominalisierung endet auf **-ung**. Aus *prüfen* wird *die Prüfung*, aus *entscheiden* wird *die Entscheidung*. Auch der Infinitiv kann zum Nomen werden, dann steht fast immer *das* davor: *das Lernen*, *das Schreiben*. Bei Fremdwörtern begegnest du oft Endungen wie **-tion**, **-ität** oder **-enz**.
-
-Das Objekt des Verbs wird dabei häufig zum Genitiv oder zu einer Präpositionalgruppe. Aus *Wir untersuchen die Ursachen* wird *die Untersuchung der Ursachen*. Aus *Sie entscheidet über den Antrag* wird *die Entscheidung über den Antrag*. Die Präposition des Verbs bleibt also oft erhalten, deshalb lohnt es sich, Verb und Präposition immer zusammen zu lernen.
-
-Nebensätze werden zu Präpositionalgruppen
-
-Nominalstil bedeutet nicht nur, Verben in Nomen zu verwandeln. Auch ganze Nebensätze lassen sich verdichten. Aus einer Begründung mit *weil* wird eine Gruppe mit *wegen*, aus einer Zeitangabe mit *nachdem* wird *nach* plus Nomen. Der Satz wird kürzer, aber die Grammatik wird anspruchsvoller, weil viele dieser Präpositionen den Genitiv verlangen.
-
-Redemittel für formelles Schreiben
-
-Einige Wendungen sind im formellen Deutsch besonders nützlich, weil sie eine Funktion klar benennen: begründen, verweisen, zusammenfassen oder einen Vorgang ankündigen. Lerne sie als ganze Bausteine und nicht Wort für Wort.
-
 Bei einer Titration wird eine Maßlösung bekannter Konzentration bis zum Äquivalenzpunkt zugegeben. Aus dem Stoffmengenverhältnis der Reaktionsgleichung und der Beziehung n = c · V folgt die gesuchte Stoffmenge. Der Umschlagpunkt wird über einen Indikator oder eine Messgröße sichtbar. In diesem Versuch ist Cu²⁺ an seiner blauen Farbe qualitativ erkennbar; quantitativ wird mit Natriumthiosulfat (c = 0,1 mol/L) titriert, und der Äquivalenzpunkt zeigt sich am Verschwinden der blauen Iod-Stärke-Färbung.
 
 Redoxreaktionen
@@ -78,83 +46,7 @@ Viele Oxidationsmittel lassen sich nicht direkt titrieren. Bei der Substitutions
 
 2Cu^{2+} + 4I^- \rightarrow 2CuI\downarrow + I_2
 
-Häufige Fehler und wie du sie vermeidest
-
-Die meisten Fehler entstehen nicht, weil Lernende zu wenig Nominalstil benutzen, sondern weil sie zu viel davon benutzen. Ein formeller Satz ist nicht automatisch ein guter Satz. Prüfe jeden nominalen Ausdruck: Verstehe ich sofort, wer was tut und warum?
-
-Ein guter Test ist das laute Lesen. Wenn du bei einem Satz zweimal ansetzen musst, ist er wahrscheinlich zu dicht. Teile ihn dann in zwei Sätze oder ersetze ein Nomen durch ein starkes Verb. Klarheit ist kein Zeichen von einfachem Deutsch, sondern von sicherem Deutsch.
-
-Wann du lieber verbal schreiben solltest
-
-Verbal schreibst du immer dann, wenn eine Person handeln, eine Reihenfolge klar werden oder eine Anweisung sofort verständlich sein soll. Vergleiche die beiden Versionen:
-
-Nominal und schwerfällig: *Vor der Durchführung der Anmeldung ist die Ausfüllung des Formulars durch die Teilnehmenden erforderlich.*
-
-Verbal und klar: *Bitte füllen Sie das Formular aus, bevor Sie sich anmelden.*
-
-Die zweite Version ist kürzer, freundlicher und trotzdem höflich. Formell bedeutet also nicht, jede Handlung hinter einem Nomen zu verstecken. In einer wissenschaftlichen Arbeit darf dagegen stehen: *Die Auswertung der Daten erfolgte nach der Erhebung.* Hier ist nicht wichtig, welche einzelne Person die Daten ausgewertet hat, sondern der Ablauf der Untersuchung.
-
-Übung: Formuliere um
-
-Schreibe die Sätze im Nominalstil. Achte auf Artikel, Genitiv und die passende Präposition. Die Lösungen stehen weiter unten, versuche es aber zuerst selbst.
-
-1. Wir analysieren die Ergebnisse, weil sie wichtig sind.
-
-2. Nachdem die Gäste angekommen waren, begann das Programm.
-
-3. Obwohl das Wetter schlecht war, fand die Wanderung statt.
-
-4. Die Lehrerin erklärt die Regel, damit alle sie verstehen.
-
-5. Wenn die Preise steigen, kaufen die Menschen weniger.
-
-6. Formuliere nun umgekehrt verbal: *Die Durchführung der Reparatur erfolgt durch eine Fachfirma.*
-
-Lösungen
-
-1. *Die Analyse der Ergebnisse erfolgt aufgrund ihrer Bedeutung.*
-
-2. *Nach der Ankunft der Gäste begann das Programm.*
-
-3. *Trotz des schlechten Wetters fand die Wanderung statt.*
-
-4. *Die Erklärung der Regel durch die Lehrerin dient dem Verständnis aller.* Auch möglich: *Zur Erklärung der Regel gibt die Lehrerin ein Beispiel.*
-
-5. *Bei steigenden Preisen kaufen die Menschen weniger.*
-
-6. *Eine Fachfirma führt die Reparatur durch.* Oder noch klarer: *Eine Fachfirma repariert das Gerät.*
-
-Andere Lösungen können ebenfalls richtig sein. Wichtig ist, dass Artikel und Kasus stimmen und dass der Satz nicht schwerer wird als die verbale Ausgangsform.
-
-Zusammenfassung
-
-• Der Verbalstil zeigt Handlungen und Personen und wirkt klar und lebendig.
-
-• Der Nominalstil verdichtet Handlungen zu Nomen und wirkt formell und sachlich.
-
-• Nominalisierungen enden oft auf *-ung* oder entstehen aus dem Infinitiv mit *das*.
-
-• Nebensätze mit *weil*, *obwohl* und *nachdem* lassen sich mit *wegen*, *trotz* und *nach* verdichten.
-
-• Zu viele Genitive und leere Verben wie *erfolgen* machen einen Text schwer verständlich.
-
-• Die beste Strategie lautet: erst klar mit Verben formulieren, dann gezielt und maßvoll verdichten.
-
-Weiter üben
-
-Auf dieser Website findest du weitere Materialien im German Learning Hub und kompakte Übersichten auf der Seite Notes & Cheatsheets. Für regelmäßiges Üben lohnen sich außerdem die kostenlosen Angebote der Deutschen Welle, die Übungen des Goethe-Instituts und das Sprachwissen des Duden, wo du Wortformen, Artikel und Bedeutungen nachschlagen kannst.
-
-Nimm dir zum Abschluss einen eigenen Absatz vor, den du früher geschrieben hast. Markiere alle Verben in einer Farbe und alle Nomen auf *-ung* in einer anderen. Dann entscheide Satz für Satz: Wo hilft die Verdichtung, und wo würde ein Verb den Gedanken klarer machen? Genau diese Entscheidung ist der eigentliche Schritt vom korrekten zum stilistisch sicheren Deutsch.]]></content:encoded>
-    </item>
-    <item>
-      <title>Iodometrie: Kupfer mit Thiosulfat bestimmen</title>
-      <link>https://theraviranjankr.github.io/posts/iodometrie-kupfer-mit-thiosulfat-bestimmen.html</link>
-      <guid isPermaLink="true">https://theraviranjankr.github.io/posts/iodometrie-kupfer-mit-thiosulfat-bestimmen.html</guid>
-      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
-      <category>Chemistry</category>
-      <dc:creator>Raviranjan Kumar</dc:creator>
-      <description><![CDATA[Kupfer wird von der Oxidationsstufe +II nach +I reduziert, Iodid von −I nach 0 oxidiert. Das weiße, schwer lösliche Kupfer(I)-iodid fällt aus; seine geringe Löslichkeit verschiebt das Gleichgewicht nach rechts, obwohl die Standardpotenziale E°(Cu²⁺/Cu⁺) = +0,16 V und E°(I₂/I⁻) = +0,54 V das…]]></description>
-      <content:encoded><![CDATA[Kupfer wird von der Oxidationsstufe +II nach +I reduziert, Iodid von −I nach 0 oxidiert. Das weiße, schwer lösliche Kupfer(I)-iodid fällt aus; seine geringe Löslichkeit verschiebt das Gleichgewicht nach rechts, obwohl die Standardpotenziale E°(Cu²⁺/Cu⁺) = +0,16 V und E°(I₂/I⁻) = +0,54 V das zunächst nicht erwarten lassen. Der Iodidüberschuss wirkt zugleich als Reduktionsmittel und hält das Iod als lösliches Triiodid in Lösung (I₂ + I⁻ ⇌ I₃⁻). Schwefelsäure verhindert die Bildung basischer Kupfersalze beziehungsweise von Cu(OH)₂.
+Kupfer wird von der Oxidationsstufe +II nach +I reduziert, Iodid von −I nach 0 oxidiert. Das weiße, schwer lösliche Kupfer(I)-iodid fällt aus; seine geringe Löslichkeit verschiebt das Gleichgewicht nach rechts, obwohl die Standardpotenziale E°(Cu²⁺/Cu⁺) = +0,16 V und E°(I₂/I⁻) = +0,54 V das zunächst nicht erwarten lassen. Der Iodidüberschuss wirkt zugleich als Reduktionsmittel und hält das Iod als lösliches Triiodid in Lösung (I₂ + I⁻ ⇌ I₃⁻). Schwefelsäure verhindert die Bildung basischer Kupfersalze beziehungsweise von Cu(OH)₂.
 
 Aus der Stöchiometrie 2 Cu²⁺ ≙ 1 I₂ ≙ 2 S₂O₃²⁻ folgt n(Cu²⁺) = n(S₂O₃²⁻). Mit M(Cu) = 63,55 g/mol entspricht 1 mL Natriumthiosulfat-Lösung der Konzentration 0,1 mol/L genau 0,1 mmol Cu²⁺, also 6,35 mg Cu²⁺. Im Versuch wurden je Ansatz 2 g Kaliumiodid eingesetzt, also etwa 12 mmol I⁻ (M(KI) = 166,0 g/mol) – ein Vielfaches der benötigten Menge. Das Iod färbt die Lösung braun, das Kupfer(I)-iodid fällt weiß aus, und angesäuert wurde mit 9 mL Schwefelsäure der Konzentration 2,5 mol/L.
 
