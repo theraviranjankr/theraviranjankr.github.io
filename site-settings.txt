@@ -3,6 +3,11 @@
 # About photo control:
 # Change only the word after the colon on the last line, then commit.
 #   About photo: show  -> show the About-section photo (default)
-#   About photo: hide  -> remove the About-section photo; the text reflows
+#   About photo: hide -> remove the About-section photo; the text reflows
 # Do not delete photo.jpg; this setting only shows or hides it on the homepage.
 About photo: hide
+#
+# Maintenance banner control:
+#   Maintenance: on  -> slim dismissible banner on every page (EN/DE); site stays usable
+#   Maintenance: off -> no banner (default when missing/unreadable)
+Maintenance: on

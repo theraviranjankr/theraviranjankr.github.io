@@ -27,6 +27,8 @@ physics and cybersecurity, from India, now in Bavaria, Germany.
 - `feed.xml` — RSS feed, regenerated automatically from `posts.txt` (do not edit by hand)
 - `sitemap.xml` — regenerated automatically (do not edit by hand)
 - `manifest.webmanifest` — PWA manifest
+- `site-settings.txt` - site settings incl. `Maintenance: on/off`: slim dismissible banner (EN/DE, non-blocking); edit, commit, wait for deploy
+- `recommendations.txt` - editable recommendations data for recommendations.html; optional 7th field `affiliate` marks sponsored links with a badge
 - `sw.js` — service worker (offline cache; bump `VERSION` when precached files change)
 - `header.css` / `site.css` / `site.js` — shared header, site styles and scripts
 - `blog-media.js` / `blog-media.css` — image, link and click-to-load YouTube rendering for posts
