@@ -48,6 +48,7 @@
 # External PDFs must use https://; a local file path also works):
 # [pdf](cv.pdf)
 # [pdf](https://example.com/paper.pdf)
+# Some external sites refuse PDF embedding; readers can still use Open PDF / Download PDF.
 #
 # Optional metadata lines go directly under the date, in any order,
 # before the blank line and the post text:
