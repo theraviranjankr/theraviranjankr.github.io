@@ -12,7 +12,7 @@ function systemStyle(){if(document.getElementById('rk-system'))return;var page=(
   function maintenance(){try{if(sessionStorage.getItem('rk-maint-dismissed'))return}catch(e){}fetch('/site-settings.txt',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(t){var on=t.split(/\n/).some(function(l){return /^\s*Maintenance:\s*on\s*$/i.test(l)});if(!on||document.getElementById('rk-maint'))return;var lang=localStorage.getItem('lang')||'en';var b=document.createElement('div');b.id='rk-maint';b.setAttribute('role','status');b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:2000;display:flex;gap:8px;align-items:center;justify-content:center;padding:4px 12px;background:#92400e;color:#fff7ed;font:600 .9rem/1.4 system-ui,sans-serif;text-align:center';var s=document.createElement('span');s.setAttribute('data-en','Maintenance in progress — site may be slow or change');s.setAttribute('data-de','Wartungsarbeiten — die Seite kann langsam sein oder sich ändern');s.textContent=lang==='de'?s.getAttribute('data-de'):s.getAttribute('data-en');var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',lang==='de'?'Hinweis schließen':'Dismiss');x.style.cssText='min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:1.3rem;cursor:pointer';var nav=document.querySelector('nav.site-header');x.onclick=function(){b.remove();if(nav)nav.style.top='';document.body.style.paddingTop='';try{sessionStorage.setItem('rk-maint-dismissed','1')}catch(e){}};b.appendChild(s);b.appendChild(x);document.body.appendChild(b);var h=b.offsetHeight;if(nav)nav.style.top=h+'px';document.body.style.paddingTop=h+'px';}).catch(function(){});}
 function ensureMore(){var nav=document.querySelector('nav');if(!nav||nav.querySelector('.hmore'))return;var box=nav.querySelector('.hlinks')||nav;var d=document.createElement('details');d.className='hmore';d.style.cssText='position:relative;display:inline-block';d.innerHTML='<summary style="cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;font-weight:700">More</summary><span style="position:absolute;right:0;top:48px;background:var(--card,#111);border:1px solid var(--line,#333);border-radius:12px;padding:8px;display:grid;min-width:180px;z-index:2200"><a href="/now.html">Now</a><a href="/notes.html">Notes</a><a href="/german.html">German Hub</a><a href="/subscribe.html">Subscribe</a></span>';box.appendChild(d);if(!nav.querySelector('[data-rk-lang]')){var lb=document.createElement('button');lb.textContent=(localStorage.getItem('lang')==='de'?'EN':'DE');lb.setAttribute('data-rk-lang','1');lb.style.cssText='min-height:44px;min-width:44px;border-radius:999px;margin-left:6px;cursor:pointer';lb.onclick=function(){localStorage.setItem('lang',localStorage.getItem('lang')==='de'?'en':'de');location.reload()};box.appendChild(lb)}if(!nav.querySelector('[data-rk-theme]')){var tb=document.createElement('button');tb.textContent=document.body.classList.contains('light')?'Dark':'Light';tb.setAttribute('data-rk-theme','1');tb.style.cssText='min-height:44px;border-radius:999px;margin-left:6px;padding:0 12px;cursor:pointer';tb.onclick=function(){var l=document.body.classList.toggle('light');localStorage.setItem('theme',l?'light':'dark');tb.textContent=l?'Dark':'Light'};box.appendChild(tb)}}
 function notifications(){ensureMore();var nav=document.querySelector('nav.site-header');if(!nav||document.getElementById('rk-bell'))return;var lang=localStorage.getItem('lang')||'en';var wrap=document.createElement('span');wrap.style.cssText='position:relative;display:inline-flex;margin-left:8px';var btn=document.createElement('button');btn.id='rk-bell';btn.type='button';btn.setAttribute('aria-label',lang==='de'?'Benachrichtigungen':'Notifications');btn.setAttribute('aria-expanded','false');btn.innerHTML='🔔<span id="rk-badge" style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:999px;background:#dc2626;color:#fff;font:700 11px/18px system-ui;text-align:center;padding:0 4px;display:none"></span>';btn.style.cssText='position:relative;min-width:44px;min-height:44px;border:1px solid var(--line,#334155);border-radius:999px;background:transparent;color:inherit;cursor:pointer;font-size:1.05rem';var panel=document.createElement('div');panel.hidden=true;panel.style.cssText='position:absolute;right:0;top:52px;width:min(340px,90vw);max-height:70vh;overflow:auto;background:var(--card,#111a2b);color:var(--fg,#e6edf3);border:1px solid var(--line,#334155);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:14px;z-index:2100;text-align:left';wrap.appendChild(btn);wrap.appendChild(panel);(nav.querySelector('.htoggles')||nav.querySelector('.hlinks')||nav).appendChild(wrap);var items=[{id:'project-2027',icon:'🛠',en:'Project update: portfolio themes, recommendations and German Hub',de:'Projekt-Update: Portfolio-Themen, Empfehlungen und German Hub',href:'/projects.html',date:'2027-01-01'}];function seen(){try{return JSON.parse(localStorage.getItem('rk-notif-seen')||'[]')}catch(e){return[]}}function render(){var s=seen();var unread=items.filter(function(i){return s.indexOf(i.id)<0}).length;var badge=btn.querySelector('#rk-badge');badge.textContent=unread;badge.style.display=unread?'block':'none';panel.innerHTML='<strong>'+(lang==='de'?'Benachrichtigungen':'Notifications')+'</strong>'+items.map(function(i){return '<a href="'+i.href+'" style="display:block;padding:10px 8px;border-radius:10px;color:inherit;text-decoration:none;min-height:44px"><span aria-hidden="true">'+i.icon+'</span> '+(lang==='de'?i.de:i.en)+'<br><small style="opacity:.75">'+i.date+'</small></a>'}).join('');}btn.onclick=function(){panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden){try{localStorage.setItem('rk-notif-seen',JSON.stringify(items.map(function(i){return i.id})))}catch(e){}render();}};document.addEventListener('click',function(e){if(!wrap.contains(e.target)){panel.hidden=true;btn.setAttribute('aria-expanded','false')}});function add(item){if(item&&item.id&&!items.some(function(i){return i.id===item.id})){items.unshift(item);render();}}render();fetch('/feed.xml').then(function(r){return r.text()}).then(function(t){var m=t.match(/<item>[\s\S]*?<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>[\s\S]*?<link>([\s\S]*?)<\/link>[\s\S]*?<pubDate>([\s\S]*?)<\/pubDate>/);if(m)add({id:'journal-'+m[2],icon:'📰',en:'Latest Journal post: '+m[1],de:'Neuester Journal-Beitrag: '+m[1],href:m[2],date:new Date(m[3]).toISOString().slice(0,10)});}).catch(function(){});fetch('/photos.txt').then(function(r){return r.text()}).then(function(t){var lines=t.trim().split(/\n/).filter(function(l){return l&&l[0]!=='#'&&l[0]!=='['});var p=lines[lines.length-1].split('|').map(function(s){return s.trim()});add({id:'photo-'+p[0],icon:'📷',en:'Latest photo: '+p[1],de:'Neuestes Foto: '+p[1],href:'/photography.html',date:p[2]||''});}).catch(function(){});fetch('/recommendations.txt').then(function(r){return r.text()}).then(function(t){var lines=t.split(/\n/).filter(function(l){return l.indexOf('|')>-1&&l[0]!=='#'&&l[0]!=='['});var p=lines[0].split('|').map(function(s){return s.trim()});add({id:'rec-'+p[0],icon:'⭐',en:'Recommendation: '+p[0],de:'Empfehlung: '+p[0],href:'/recommendations.html',date:''});}).catch(function(){});fetch('/telegram.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){var a=(d.channels&&d.channels.theraviranjankr1)||[];if(a[0])add({id:'tg-'+(a[0].id||a[0].link),icon:'🇩🇪',en:'German Hub Telegram post '+(a[0].date||''),de:'German-Hub-Telegram-Beitrag '+(a[0].date||''),href:'/german.html',date:a[0].date||''});}).catch(function(){});}
-function apply() { systemStyle(); setTimeout(maintenance,350); setTimeout(notifications,1600);
+function apply() { systemStyle(); setTimeout(maintenance,0); setTimeout(notifications,0);
 var old=document.querySelector('nav');
 if(old&&old.classList.contains('site-header'))return;
 var langBtn=document.getElementById('langBtn');
@@ -222,4 +222,82 @@ s.setAttribute('aria-haspopup','true');s.addEventListener('click',function(e){e.
 });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMore);else initMore();
+})();
+/* v20270102c: Aurora waves, guaranteed header controls, rich maintenance banner. */
+(function(){
+'use strict';
+function isDe(){try{return (localStorage.getItem('lang')||document.documentElement.lang||'en').toLowerCase().indexOf('de')===0;}catch(e){return false;}}
+function mountAurora(){
+  if(!document.body||document.querySelector('.aurora'))return;
+  var old=document.getElementById('cyber-bg'); if(old)old.remove();
+  var a=document.createElement('div'); a.className='aurora'; a.setAttribute('aria-hidden','true');
+  a.innerHTML='<i></i><i></i><i></i>';
+  document.body.insertBefore(a,document.body.firstChild);
+  function pause(){document.documentElement.classList.toggle('aurora-paused',document.hidden);}
+  document.addEventListener('visibilitychange',pause); pause();
+}
+function makeLang(){
+  var b=document.createElement('button'); b.id='langBtn'; b.type='button'; b.className='htoggle';
+  b.textContent=isDe()?'EN':'DE'; b.setAttribute('aria-label',isDe()?'Switch to English':'Auf Deutsch umschalten');
+  b.addEventListener('click',function(){try{localStorage.setItem('lang',isDe()?'en':'de');}catch(e){} location.reload();});
+  return b;
+}
+function makeTheme(){
+  var b=document.createElement('button'); b.id='themeBtn'; b.type='button'; b.className='htoggle';
+  function label(){var light=document.body.classList.contains('light')||document.documentElement.getAttribute('data-theme')==='light'; b.textContent=light?'Dark':'Light'; b.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');}
+  b.addEventListener('click',function(){var light=!(document.body.classList.contains('light')||document.documentElement.getAttribute('data-theme')==='light'); document.body.classList.toggle('light',light); document.documentElement.setAttribute('data-theme',light?'light':'dark'); try{localStorage.setItem('theme',light?'light':'dark');}catch(e){} label();});
+  label(); return b;
+}
+function ensureControls(){
+  var nav=document.querySelector('nav.site-header'); if(!nav)return;
+  var box=nav.querySelector('.htoggles');
+  if(!box){box=document.createElement('div'); box.className='htoggles'; var burger=nav.querySelector('.hburger'); if(burger)nav.insertBefore(box,burger); else nav.appendChild(box);}
+  var bell=document.getElementById('rk-bell');
+  if(bell){
+    bell.classList.add('notify-btn');
+    var wrap=bell.parentElement;
+    if(wrap&&wrap!==box){wrap.classList.add('notify-wrap'); wrap.style.marginLeft='0'; if(wrap.parentElement!==box)box.insertBefore(wrap,box.firstChild);}
+  }
+  var lang=document.getElementById('langBtn')||makeLang();
+  var theme=document.getElementById('themeBtn')||makeTheme();
+  box.appendChild(lang); box.appendChild(theme);
+}
+function syncMaintH(){
+  var bar=document.getElementById('rk-maint');
+  if(bar)document.documentElement.style.setProperty('--maint-h',bar.offsetHeight+'px');
+  else document.documentElement.style.removeProperty('--maint-h');
+}
+function enhanceBanner(){
+  var bar=document.getElementById('rk-maint');
+  if(!bar||bar.dataset.rich){syncMaintH(); return;}
+  bar.dataset.rich='1';
+  var de=isDe();
+  var links='<span class="maint-links">'+(de?'In der Zwischenzeit: ':'Meanwhile, visit ')+'<a href="/blog.html">Journal</a> \u00b7 <a href="/photography.html">'+(de?'Fotografie':'Photography')+'</a> \u00b7 <a href="/german.html">German Hub</a></span>';
+  bar.innerHTML='<div class="maint-inner"><div class="maint-text">'
+    +'<span class="maint-title">'+(de?'\ud83d\udee0 Wartungsarbeiten laufen':'\ud83d\udee0 Maintenance in progress')+'</span> '
+    +'<span class="maint-sub">'+(de?'Ich aktualisiere Kopfbereich, Hintergrund und Fu\u00dfzeile. Die Seite bleibt nutzbar, kann aber langsam laden, das Layout kann sich verschieben und bis zur Cache-Aktualisierung kann ein Mix aus altem und neuem Design erscheinen.':'I am updating the header, background and footer. The site stays usable, but pages may load slowly, shift layout, or show a mix of old and new design until caches refresh.')+'</span> '
+    +links
+    +'<details><summary>'+(de?'Was zu erwarten ist':'What to expect')+'</summary><div class="maint-details"><ul>'
+    +'<li>'+(de?'Es gibt keine feste Endzeit; die Arbeiten sind fertig, wenn dieses Banner verschwindet.':'There is no fixed finish time; the work is done when this banner disappears.')+'</li>'
+    +'<li>'+(de?'Sieht etwas kaputt aus, hilft meist ein Neuladen der Seite.':'If something looks broken, reloading the page usually helps.')+'</li>'
+    +'<li>'+(de?'Schlie\u00dfen blendet das Banner nur f\u00fcr diese Sitzung aus.':'Dismissing hides this banner for this session only.')+'</li>'
+    +'</ul></div></details></div>'
+    +'<button type="button" class="maint-close" aria-label="'+(de?'Banner schlie\u00dfen':'Dismiss maintenance banner')+'">\u00d7</button></div>';
+  var close=bar.querySelector('.maint-close');
+  if(close)close.addEventListener('click',function(){try{sessionStorage.setItem('rk-maint-dismissed','1');}catch(e){} bar.remove(); syncMaintH();});
+  var details=bar.querySelector('details');
+  if(details)details.addEventListener('toggle',function(){requestAnimationFrame(syncMaintH);});
+  requestAnimationFrame(syncMaintH);
+}
+function init(){
+  mountAurora(); ensureControls(); enhanceBanner();
+  setTimeout(function(){ensureControls(); enhanceBanner();},0);
+  setTimeout(function(){ensureControls(); enhanceBanner();},350);
+  setTimeout(function(){ensureControls(); enhanceBanner();},1300);
+  if(window.MutationObserver&&document.body){
+    new MutationObserver(function(){enhanceBanner();}).observe(document.body,{childList:true});
+  }
+  window.addEventListener('resize',syncMaintH);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
 })();
