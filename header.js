@@ -333,3 +333,5 @@ var n=0; var timer=setInterval(function(){fix(); if(++n>40)clearInterval(timer);
 window.addEventListener('resize',fix);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix); else fix();
 })();
+/* Maintenance off must win over cached settings. */
+(function(){fetch('/site-settings.txt?build=20270102h',{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){if(/Maintenance:\s*off/i.test(t)){var bar=document.getElementById('rk-maint'); if(bar)bar.remove(); var nav=document.querySelector('nav.site-header'); if(nav)nav.style.top='0px'; document.documentElement.style.removeProperty('--maint-h');}}).catch(function(){});})();
