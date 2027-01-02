@@ -184,3 +184,14 @@ nav.site-header .brand,nav.site-header .hlogo{width:43px!important;height:40px!i
 nav.site-header .htoggles{gap:5px!important}
 nav.site-header .htoggles>button,nav.site-header .notify-btn,nav.site-header .hburger{flex-basis:40px!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;border-radius:11px!important}
 }
+/* Maintenance banner on: header sits below it, never hidden under it. */
+.maint-banner{height:46px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important}
+body:has(.maint-banner) nav.site-header{top:46px!important}
+body:has(.maint-banner){padding-top:104px!important}
+@media(max-width:900px){
+.maint-banner{height:54px!important}
+body:has(.maint-banner) nav.site-header{top:54px!important}
+body:has(.maint-banner){padding-top:calc(120px + env(safe-area-inset-top))!important}
+body:has(.maint-banner) nav.site-header.has-burger .hlinks{padding-top:calc(126px + env(safe-area-inset-top))!important}
+body:has(.maint-banner) .notify-panel{top:calc(120px + env(safe-area-inset-top))!important}
+}
