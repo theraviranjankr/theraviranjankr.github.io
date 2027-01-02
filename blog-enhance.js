@@ -349,3 +349,27 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+/* QA: render leftover **bold** / *italic* markdown in article text. */
+(function(){
+'use strict';
+function fix(){
+  var root=document.querySelector('main'); if(!root)return;
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  var nodes=[]; var node;
+  while((node=walker.nextNode())){
+    if(node.nodeValue.indexOf('*')===-1)continue;
+    if(node.parentElement&&node.parentElement.closest('code,pre,script,style,textarea'))continue;
+    nodes.push(node);
+  }
+  nodes.forEach(function(text){
+    var html=text.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g,'<em>$1</em>');
+    if(html===text.nodeValue)return;
+    var span=document.createElement('span'); span.innerHTML=html;
+    text.parentNode.replaceChild(span,text);
+  });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix); else fix();
+setTimeout(fix,600);
+})();
