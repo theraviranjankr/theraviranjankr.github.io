@@ -18,8 +18,8 @@
 <style>
 :root{--bg:#f5f7fa;--card:#ffffff;--fg:#16202b;--tx:#16202b;--mut:#526173;--line:#dde3ec;--acc:#0b7a4b;--on:#ffffff}html[data-theme="dark"]{--bg:#0b1220;--card:#111a2b;--fg:#e6edf3;--tx:#e6edf3;--mut:#9fb0c3;--line:#24344d;--acc:#2fd48c;--on:#06130c}body.light{--fg:#16202b;--on:#ffffff}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx,var(--fg));line-height:1.7}a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:14px 22px;background:var(--bg);border-bottom:1px solid var(--line)}.logo{font-weight:800;color:var(--fg);margin-right:auto}nav a{color:var(--fg);font-weight:600}.pill{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}main{max-width:860px;margin:0 auto;padding:110px 22px 60px;position:relative;z-index:1}h1{font-size:2.2rem;line-height:1.15;margin:0 0 8px}h2{margin:34px 0 8px;font-size:1.3rem;line-height:1.25}h3{margin:26px 0 6px;font-size:1.05rem}p,li{color:var(--mut)}p{margin:0 0 14px}ul{padding-left:22px;margin:0 0 14px}.muted,.meta{color:var(--mut);opacity:.85}address{font-style:normal;line-height:1.7;color:var(--fg)}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0}.card h2:first-child{margin-top:0}.rule{border:0;border-top:1px solid var(--line);margin:44px 0}footer{text-align:center;color:var(--mut);padding:28px 22px 40px;border-top:1px solid var(--line);position:relative;z-index:1}@media(max-width:640px){main{padding:96px 16px 48px}h1{font-size:1.9rem}.card{padding:18px}nav{padding:14px 16px}footer{padding:28px 16px 32px}}</style>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="stylesheet" href="header.css?v=20270102b">
-<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="header.css?v=20270102c">
+<link rel="stylesheet" href="footer.css?v=20270102c">
 <link rel="stylesheet" href="light-mode.css">
 <style>/*perf: reserve final layout, keep above-fold visible*/body>nav:not(.site-header){display:none!important}.hero.reveal,.hero .reveal,.stats.reveal,.stats .reveal{opacity:1!important;transform:none!important;transition:none!important}main>.hero,main>.stats{animation:none!important}.hero img.casual{display:none!important}img.casual{aspect-ratio:700/1105;height:auto}#posts,.t-blog{min-height:220px}.mut,.xmeta,.xrank{color:#a9bbae!important}.badge{color:#06281a!important;background:#7ee8b7!important}</style>
 </head>
@@ -81,7 +81,7 @@
 <section class="card"><h2>Telegram</h2><p data-en="On the German Hub page, the latest Telegram channel posts are updated automatically every hour and the latest post is embedded directly from t.me, so your browser connects to t.me when the German Hub page loads; Telegram may then receive your IP address and set cookies." data-de="Auf der German-Hub-Seite werden die neuesten Beiträge der Telegram-Kanäle stündlich aus der öffentlichen Telegram-Vorschau gespiegelt und erst nach Klick auf den Lade-Button angezeigt. Dabei wird keine Verbindung zu Telegram hergestellt. Erst wenn du einen Kanal- oder Beitragslink öffnest, verbindet sich dein Browser mit t.me; Telegram kann dann deine IP-Adresse erhalten und Cookies setzen.">On the German Hub page, the latest Telegram channel posts are updated automatically every hour and the latest post is embedded directly from t.me, so your browser connects to t.me when the German Hub page loads; Telegram may then receive your IP address and set cookies.</p></section>
 </main>
 <footer>© <span id="yr"></span><script>document.getElementById('yr').textContent=new Date().getFullYear();</script> Raviranjan Kumar</footer>
-<script src="cyber-bg.js" defer></script>
+<script src="cyber-bg.js?v=20270102c" defer></script>
 <script>
 var lang=localStorage.getItem('lang')||'de';
 var theme=localStorage.getItem('theme')||'dark';
@@ -92,8 +92,8 @@ function applyTheme(){document.documentElement.setAttribute('data-theme',theme);
 (document.getElementById('themeBtn')||{}).onclick=function(){theme=theme==='dark'?'light':'dark';applyTheme()};
 applyTheme();applyLang();
 </script>
-<script defer src="footer.js"></script>
-<script defer src="header.js?v=20270102"></script>
+<script defer src="footer.js?v=20270102c"></script>
+<script defer src="header.js?v=20270102c"></script>
 <script>syncLabels();</script>
 </body>
 </html>
