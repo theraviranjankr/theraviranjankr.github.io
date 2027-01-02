@@ -27,7 +27,7 @@ physics and cybersecurity, from India, now in Bavaria, Germany.
 - `feed.xml` — RSS feed, regenerated automatically from `posts.txt` (do not edit by hand)
 - `sitemap.xml` — regenerated automatically (do not edit by hand)
 - `manifest.webmanifest` — PWA manifest
-- `site-settings.txt` - site settings incl. `Maintenance: on/off`: slim dismissible banner (EN/DE, non-blocking); edit, commit, wait for deploy
+- `site-settings.txt` - site settings incl. `Maintenance: on/off` + `Maintenance-Until: YYYY-MM-DD`: slim dismissible EN/DE banner, on through that date then auto-off in header.js; edit, commit, wait for deploy
 - `recommendations.txt` - editable recommendations data for recommendations.html; optional 7th field `affiliate` marks sponsored links with a badge
 - `sw.js` — service worker (offline cache; bump `VERSION` when precached files change)
 - `header.css` / `site.css` / `site.js` — shared header, site styles and scripts
