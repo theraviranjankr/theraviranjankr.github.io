@@ -274,3 +274,6 @@ nav.site-header .hlinks{max-height:100dvh;overflow-y:auto!important;overscroll-b
 nav.site-header .hmore-menu{position:static!important;width:100%;min-width:0;max-width:none;max-height:52dvh;box-shadow:none}
 body.light nav.site-header.has-burger .hlinks,html[data-theme="light"] nav.site-header.has-burger .hlinks{background:rgba(255,255,255,.97)!important;color:#17202a!important}
 }
+
+@media(min-width:901px){nav.site-header .hburger,nav.site-header .rk-fallback{display:none!important}}
+
