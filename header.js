@@ -301,3 +301,35 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
 })();
+/* QA patch: dedupe controls, banner height sync, labels, duplicate back-to-top. */
+(function(){
+'use strict';
+function de(){try{return (localStorage.getItem('lang')||'en')==='de';}catch(e){return false;}}
+function dedupe(selector,keepId){
+  var items=[].slice.call(document.querySelectorAll(selector));
+  if(items.length<2)return;
+  var keep=items.filter(function(x){return x.id===keepId;})[0]||items[0];
+  items.forEach(function(x){if(x!==keep)x.remove();});
+}
+function fix(){
+  dedupe('#langBtn,.rk-lang','langBtn');
+  dedupe('#themeBtn,.rk-theme','themeBtn');
+  dedupe('.hburger,.rk-burger','');
+  if(document.getElementById('rk-bell'))document.querySelectorAll('.rk-bell').forEach(function(x){x.remove();});
+  var more=document.querySelector('nav.site-header .hmore summary');
+  if(more)more.textContent=de()?'Mehr':'More';
+  var theme=document.getElementById('themeBtn');
+  if(theme&&de())theme.textContent=(document.body.classList.contains('light')||document.documentElement.getAttribute('data-theme')==='light')?'Dunkel':'Hell';
+  var bar=document.getElementById('rk-maint');
+  var nav=document.querySelector('nav.site-header');
+  if(bar&&nav){
+    var h=bar.offsetHeight;
+    if(h>0){document.documentElement.style.setProperty('--maint-h',h+'px'); nav.style.top=h+'px';}
+  }
+  var tops=[].slice.call(document.querySelectorAll('a[href="#top"]'));
+  if(tops.length>1)tops.forEach(function(a){if(!a.closest('footer'))a.remove();});
+}
+var n=0; var timer=setInterval(function(){fix(); if(++n>40)clearInterval(timer);},400);
+window.addEventListener('resize',fix);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix); else fix();
+})();
