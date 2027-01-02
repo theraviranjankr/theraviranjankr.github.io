@@ -10,4 +10,4 @@ About photo: hide
 # Maintenance banner control:
 #   Maintenance: off  -> slim dismissible banner on every page (EN/DE); site stays usable
 #   Maintenance: off -> no banner (default when missing/unreadable)
-Maintenance: on
+Maintenance: off
