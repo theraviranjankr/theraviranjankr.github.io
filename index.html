@@ -183,7 +183,7 @@ nav .sp{flex:1}
 .share-menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .readmore{margin-top:6px}
 </style>
-<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="header.css?v=20270102">
 <link rel="stylesheet" href="footer.css">
 <link rel="stylesheet" href="light-mode.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/archivo.woff2">
@@ -565,7 +565,7 @@ setTimeout(teaser,700);setTimeout(teaser,2000);
 <script>(function(){function fix(){document.querySelectorAll('a[href*="blog.html#post-"]').forEach(function(a){var m=a.getAttribute('href').match(/#post-(.+)$/);if(m)a.href='post.html?post='+m[1]});document.querySelectorAll('.t-blog article,.t-blog .tile,#blog-teaser article').forEach(function(el){if(/HOW TO WRITE A POST/i.test(el.textContent))el.remove()})}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});setTimeout(fix,600);setTimeout(fix,2100)})();</script>
 <script>(function(){function fix(){document.querySelectorAll('.t-blog article').forEach(function(el){if(/HOW TO WRITE/i.test(el.textContent))el.remove()})}fix();new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 <script defer src="footer.js"></script>
-<script defer src="header.js"></script>
+<script defer src="header.js?v=20270102"></script>
 <style>
 /* Popular on X: the whole card opens the post, matching its hover lift. */
 .t-popularx .xgrid article{position:relative}

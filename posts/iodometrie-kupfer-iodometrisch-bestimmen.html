@@ -44,7 +44,7 @@ footer{text-align:center;color:var(--mut);padding:28px 20px 40px;border-top:1px 
 @media(max-width:640px){nav{flex-wrap:wrap;justify-content:center;gap:8px 14px;padding:10px 12px}.logo{width:100%;text-align:center;margin:0}nav a{font-size:.88rem}.pill{padding:5px 10px}main{padding:24px 18px 56px}}
 </style>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="header.css?v=20270102">
 <link rel="stylesheet" href="footer.css">
 <link rel="stylesheet" href="light-mode.css">
 <link rel="stylesheet" href="blog-media.css?v=20270101h">
@@ -128,5 +128,5 @@ fetch('posts.txt',{cache:'no-cache'}).then(function(r){return r.text()}).then(fu
 </body>
 </html>
 <script defer src="footer.js"></script>
-<script defer src="header.js"></script>
+<script defer src="header.js?v=20270102"></script>
 <script>(function(){var orig=loadGiscus;loadGiscus=function(){var box=document.getElementById('giscus');if(!box)return;var de=(typeof lang!=='undefined'&&lang==='de');box.innerHTML='<button type="button" id="loadComments" class="pill" style="padding:10px 18px">'+(de?'Kommentare laden':'Load comments')+'</button><p class="sub" style="margin-top:10px">'+(de?'Erst nach dem Klick werden Daten an giscus/GitHub übermittelt. Siehe <a href="/datenschutz.html" style="color:var(--acc);text-decoration:underline">Datenschutzerklärung</a>.':'Data is only sent to giscus/GitHub after you click. See the <a href="/datenschutz.html" style="color:var(--acc);text-decoration:underline">privacy policy</a>.')+'</p>';(document.getElementById('loadComments')||{}).onclick=function(){orig();var msg=document.createElement('p');msg.className='sub';msg.setAttribute('role','status');msg.textContent=de?'Kommentare werden geladen…':'Loading comments…';box.insertBefore(msg,box.firstChild);var mo=new MutationObserver(function(){var fr=box.querySelector('iframe.giscus-frame');if(fr){mo.disconnect();if(msg.parentNode)msg.parentNode.removeChild(msg)}});mo.observe(box,{childList:true,subtree:true})}}})();</script>

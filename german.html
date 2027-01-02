@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script defer src="/pwa.js"></script>
-<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="header.css?v=20270102">
 <link rel="stylesheet" href="footer.css">
 <link rel="stylesheet" href="light-mode.css">
 <style>
@@ -83,7 +83,7 @@ function applyLang(l){document.documentElement.lang=l;document.querySelectorAll(
 function toggleLang(){applyLang(document.documentElement.lang==='de'?'en':'de')}
 try{applyTheme(localStorage.getItem('theme')||'dark');applyLang(localStorage.getItem('lang')||'en')}catch(e){}
 </script>
-<script src="header.js"></script>
+<script src="header.js?v=20270102"></script>
 <script src="footer.js"></script>
 <script src="cyber-bg.js"></script>
 </body>
